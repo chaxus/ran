@@ -13,11 +13,7 @@
     "noImplicitAny": true,
     "useUnknownInCatchVariables": false,
     "inlineSourceMap": true,
-    "baseUrl": ".",    
-    "experimentalDecorators":true,   
-    // "paths": {
-    //   "@/lib/*": ["app/lib/*"],
-    // },              
+    "experimentalDecorators":true,            
   },
   "ts-node": {
       "esm": true,
