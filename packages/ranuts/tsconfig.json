@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "esModuleInterop": true,
+    "target": "ESNext",
+    "moduleResolution": "node",
+    "outDir": "dist",
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": false,
+    "strict": true,
+    "noImplicitAny": true,
+    "useUnknownInCatchVariables": false,
+    "inlineSourceMap": true,
+    "baseUrl": ".",    
+    "experimentalDecorators":true,   
+    "paths": {
+      "@/function/*": ["function/*"],
+    },              
+  },
+  "ts-node": {
+      "esm": true,
+      "experimentalSpecifierResolution":"node",
+  },
+  "include": ["**/*.ts", "**/*.tsx", "__mocks__/fs.js"],
+  "exclude": ["node_modules"]
+}
