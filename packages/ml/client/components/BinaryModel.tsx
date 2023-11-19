@@ -182,7 +182,8 @@ class BinaryModel {
             this.model,
             trainingFeatureTensor,
             trainingLabelTensor,
-            onEpochBegin
+            onEpochBegin,
+            300
         );
 
 
@@ -223,7 +224,6 @@ class BinaryModel {
             this.model = await tf.loadLayersModel(storageKey);
             this.model.summary();
             tfvis.show.modelSummary({ name: 'Modal summary' }, this.model);
-            await this.plotPredictionHotMap()
             // 更新 layer
             const layer = this.model.getLayer('', 0);
             tfvis.show.layer({ name: 'Layer 1' }, layer);
@@ -233,28 +233,27 @@ class BinaryModel {
             console.log('no model', storageID);
         }
     };
-    predict = async (input: number): Promise<void> => {
+    predict = async (square: number, price: number): Promise<void> => {
         tf.tidy(() => {
             if (!this.normaliseLabel || !this.normaliseFeature) return;
-            const inputTensor = tf.tensor1d([input]);
+            const inputTensor = tf.tensor2d([[square, price]]);
             const normaliseInput = normalise(
                 inputTensor,
                 this.normaliseFeature?.min,
                 this.normaliseLabel?.max,
             );
-            const normaliseOutputTensor = this.model?.predict(normaliseInput.tensor);
+            const normaliseOutputTensor = this.model?.predict(normaliseInput.tensor) as tf.Tensor<tf.Rank>
             const outputTensor =
-                normaliseOutputTensor &&
-                !Array.isArray(normaliseOutputTensor) &&
-                denormalise(
+                normaliseOutputTensor && denormalise(
                     normaliseOutputTensor,
                     this.normaliseLabel.min,
                     this.normaliseFeature.max,
                 );
             const outputValue = outputTensor && outputTensor.dataSync()[0];
+            console.log(outputValue); 
             console.log(
                 'predict success, the result: ',
-                outputValue && outputValue / 1000,
+                outputValue && outputValue * 100,
             );
         });
     };
@@ -329,17 +328,26 @@ const { loadData, train, test, save, loadModel, predict, openTfvis } =
     new BinaryModel();
 
 export const Binary = (): JSX.Element => {
-    const [state, setState] = useState('');
+    const [square, setSquare] = useState(`2000`);
+    const [price, setPrice] = useState(`1000000`);
+
     const memory = tfMemory();
-    const input = (e: { target: { value: React.SetStateAction<string> } }) => {
-        setState(e.target.value);
+    const changeSquare = (e: { target: { value: React.SetStateAction<string> } }) => {
+        setSquare(e.target.value);
+    };
+    const changePrice = (e: { target: { value: React.SetStateAction<string> } }) => {
+        setPrice(e.target.value);
     };
     const predictOut = () => {
-        const num = Number(state);
+        const num = Number(square);
+        const priceNum = Number(price)
         if (Object.is(num, NaN)) {
-            return message.warning('please input number');
+            return message.warning('please input square');
         }
-        predict(Number(state));
+        if (Object.is(priceNum, NaN)) {
+            return message.warning('please input price');
+        }
+        predict(num, priceNum);
     };
     return (
         <div>
@@ -356,7 +364,8 @@ export const Binary = (): JSX.Element => {
             <h2>加载模型</h2>
             <button onClick={() => loadModel()}>loadModel</button>
             <h2>预测</h2>
-            <Input onChange={input} />
+            <Input label="Square feet of living space" onChange={changeSquare} placeholder="2000" value="2000" />
+            <Input label="House price" onChange={changePrice} placeholder="1000000" value="1000000" />
             <button onClick={predictOut}>input number to predict result</button>
             <h2>打开tfvis视图</h2>
             <button onClick={openTfvis}>openTfvis</button>
