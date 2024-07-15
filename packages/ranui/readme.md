@@ -10,6 +10,8 @@ UI Component library based on `Web Component`
 <a href="https://github.com/chaxus/ran"><img src="https://img.badgesize.io/https:/unpkg.com/ranui/dist/umd/shadowless/shadowless.umd.cjs?label=brotli&compression=brotli" alt="brotli"></a>
 <a href="https://github.com/chaxus/ran"><img src="https://img.shields.io/badge/module%20formats-umd%2C%20esm-green.svg" alt="module formats: umd, esm"></a>
 
+**English** | [中文](./README.zh-CN.md)
+
 ## Feature
 
 1. **Cross-Framework Compatibility**: Works seamlessly with React, Vue, Preact, SolidJS, Svelte, and more. Integrates with any JavaScript project following W3C standards.
@@ -18,7 +20,7 @@ UI Component library based on `Web Component`
 4. **Open-Source**: Licensed under MIT, providing free access to all source code for personal or commercial use.
 5. **Interactive Documentation**: Offers detailed, interactive documentation with live examples for efficient learning.
 6. **Type-Checking**: Built on TypeScript with full type support, ensuring robust and maintainable code.
-7. **Stability and Durability**: Provides exceptional stability, avoiding disruptive updates and ensuring continuous project operation.
+7. **Stability and Durability**: Framework independent (React/vue), avoid disruptive updates, and ensure continuous project operation.
 
 ## Install
 
@@ -28,13 +30,9 @@ Using npm:
 npm install ranui --save
 ```
 
-## Document
+## Document and Example
 
 [See components and use examples](https://chaxus.github.io/ran/src/ranui/)
-
-## Example
-
-<https://github.com/chaxus/ran/blob/main/packages/ranui/index.html>
 
 ## Import
 
@@ -44,19 +42,40 @@ Support for on-demand import, which can reduce the size of loaded js
 import 'ranui/button';
 ```
 
-For global components like `preview` and `message`, you need to import global styles
+If there is a style problem, you can import the style manually
 
 ```js
-import 'ranui/preview';
 import 'ranui/style';
 ```
 
+If there is a type problem, you can manually import the type
+
+```ts
+import 'ranui/types';
+```
+
+Or
+
+```ts
+import 'ranui/dist/typings';
+```
+
 Support global import
+
+```ts
+import 'ranui';
+```
 
 - ES module
 
 ```js
 import 'ranui';
+```
+
+Or
+
+```js
+import 'ranui/button';
 ```
 
 - UMD, IIFE, CJS
