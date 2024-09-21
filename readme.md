@@ -23,15 +23,17 @@
 </p>
 <br/>
 
+English · [中文](./readme-zh_CN.md)
+
 This is a personal project. Before deploying to production, please be cautious.
 
 The source code is fully open-sourced and modifiable. Contributions to issues and pull requests are welcome.
 
-I've made the codes open-source, hoping they'll be a beneficial resource for all.
+I aspire to extend the benefits of open-sourcing my code, as I myself have been greatly influenced and aided by numerous open-source projects throughout my development and learning journey. By doing so, I hope to contribute to a wider community where everyone can learn, grow, and benefit.
 
 The project encompasses a diverse range of codes, encompassing web component libraries, machine learning capabilities, function libraries, select CSS fragments, web3 smart contracts, and numerous other elements.
 
-Thank you for showing interest by `star`...
+Thank you for expressing your interest by giving our repository a `star`—it means a lot to us and fuels our passion to continue creating valuable content.
 
 ## Packages
 
