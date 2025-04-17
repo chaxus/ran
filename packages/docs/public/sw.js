@@ -52,7 +52,7 @@ const updateCache = (fetchedResponse, request) => {
   }
 }
 /**
- * @description: 忽略 IGNORE_REQUEST_LIST 列表中的请求和非GET方法的请求
+ * @description: 忽略 IGNORE_REQUEST_LIST 列表中的请求和非 GET 方法的请求
  * @param {*} request
  * @return {*}
  */
@@ -80,7 +80,7 @@ const cacheFirst = async (request) => {
   } catch (error) {
     // 当缓存中也没有，请求也不可用的时候
     // 始终需要一个一个响应
-    // 甚至可以设置回落的请求，在catch中继续发起请求
+    // 甚至可以设置回落的请求，在 catch 中继续发起请求
     console.log('service worker cacheFirst error:', error, request)
     return new Response("Network error happened", {
       status: 408,
@@ -116,7 +116,7 @@ this.addEventListener(SERVICE_WORK.INSTALL, function (event) {
     // 创建了叫做 chaxus_ran 的新缓存
     caches.open(CACHE_NAME).then(function (cache) {
       // SERVICE_WORK_CACHE_FILE_PATHS 从 bin/build.sh 中生成注入，会去缓存所有的资源
-      // 不用 cache.addAll 避免一个请求失败，全部缓存失败，类似Promise.all
+      // 不用 cache.addAll 避免一个请求失败，全部缓存失败，类似 Promise.all
       // 可以使用 cache.add 但 Cache.add/Cache.addAll 不会缓存 Response.status 值不在 200 范围内的响应，
       // 而 cache.put 允许你存储任何请求/响应对。因此，Cache.add/Cache.addAll 不能用于不透明的响应，而 Cache.put 可以。
       return SERVICE_WORK_CACHE_FILE_PATHS.map(url =>
