@@ -8,14 +8,14 @@ constraints, conventions) read [../CLAUDE.md](../CLAUDE.md) first.
 Import from the **subpath** that owns the symbol, e.g. `import { debounce } from
 'ranuts/utils'`. The root `ranuts` barrel re-exports the utils + visual surface.
 
-**332 exports** across 5 entry points. Generated at 2026-07-25T07:53:47.430Z.
+**332 exports** across 5 entry points. Generated at 2026-07-25T10:16:00.338Z.
 
 ## Entry points
 
 - [`ranuts/utils`](#ranutsutils) — Browser and general-purpose utilities · _browser + node_ · 260 exports
 - [`ranuts/node`](#ranutsnode) — Node server utilities (fs / http / ws / middleware) · _node only_ · 26 exports
 - [`ranuts/visual`](#ranutsvisual) — 2D rendering engine (Canvas / WebGL / WebGPU) · _browser only_ · 12 exports
-- [`ranuts/i18n`](#ranutsin) — Framework-agnostic i18n engine (also re-exported from ranuts/utils) · _browser + node_ · 8 exports
+- [`ranuts/i18n`](#ranutsi18n) — Framework-agnostic i18n engine (also re-exported from ranuts/utils) · _browser + node_ · 8 exports
 - [`ranuts/vnode`](#ranutsvnode) — Snabbdom-style virtual DOM · _browser_ · 26 exports
 
 ## `ranuts/utils`
@@ -23,7 +23,7 @@ Import from the **subpath** that owns the symbol, e.g. `import { debounce } from
 Browser and general-purpose utilities · runtime: **browser + node** · source: `src/utils/index.ts`
 
 ```ts
-import {} from /* … */ 'ranuts/utils';
+import { /* … */ } from 'ranuts/utils';
 ```
 
 ### Functions
@@ -275,7 +275,7 @@ import {} from /* … */ 'ranuts/utils';
 ### Constants
 
 - `const ADOPTED_SHEET_MARKER: "data-adopted-sheet"`
-- `const ADOPTED_STYLE_MARKER: "data-adopted-style"` — Default marker attribute on the <style> fallback, identifying styles this module injected
+- `const ADOPTED_STYLE_MARKER: "data-adopted-style"` — Default marker attribute on the `<style>` fallback, identifying styles this module injected
 - `const BRIDGE_MARKER: "__ranuts_bridge__"`
 - `const bridgeManager: BridgeManager`
 - `const circ: SpeedType`
@@ -306,7 +306,7 @@ import {} from /* … */ 'ranuts/utils';
 Node server utilities (fs / http / ws / middleware) · runtime: **node only** · source: `src/node/index.ts`
 
 ```ts
-import {} from /* … */ 'ranuts/node';
+import { /* … */ } from 'ranuts/node';
 ```
 
 ### Functions
@@ -355,7 +355,7 @@ import {} from /* … */ 'ranuts/node';
 2D rendering engine (Canvas / WebGL / WebGPU) · runtime: **browser only** · source: `src/utils/visual/index.ts`
 
 ```ts
-import {} from /* … */ 'ranuts/visual';
+import { /* … */ } from 'ranuts/visual';
 ```
 
 ### Classes
@@ -387,7 +387,7 @@ import {} from /* … */ 'ranuts/visual';
 Framework-agnostic i18n engine (also re-exported from ranuts/utils) · runtime: **browser + node** · source: `src/utils/i18n.ts`
 
 ```ts
-import {} from /* … */ 'ranuts/i18n';
+import { /* … */ } from 'ranuts/i18n';
 ```
 
 ### Functions
@@ -415,7 +415,7 @@ import {} from /* … */ 'ranuts/i18n';
 Snabbdom-style virtual DOM · runtime: **browser** · source: `src/vnode/index.ts`
 
 ```ts
-import {} from /* … */ 'ranuts/vnode';
+import { /* … */ } from 'ranuts/vnode';
 ```
 
 ### Functions
@@ -461,3 +461,4 @@ import {} from /* … */ 'ranuts/vnode';
 ### Namespaces
 
 - `namespace is` — Type guards — array / string / primitive / VNode
+
