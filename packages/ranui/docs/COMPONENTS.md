@@ -6,6 +6,11 @@ shape), slots, and `::part()` names — extracted from source. For CSS variables
 (theming tokens) see [style-tokens-public.md](./style-tokens-public.md); for
 design rules see [DESIGN.md](./DESIGN.md).
 
+Each event states the options it is dispatched with: `bubbles`, `composed` (crosses the
+shadow boundary) and `cancelable` (`preventDefault()` vetoes it). **`element-only`** means
+none of the three — a delegated listener on an ancestor never sees that event, so bind to
+the element itself.
+
 40 custom elements.
 
 ## `<r-attachments>`
@@ -20,7 +25,9 @@ Source: `components/attachments/index.ts`
   - `maxCount: number` — Most files that may be staged at once; unlimited when unset.
   - `maxSize: number` — Largest file accepted, in bytes.
   - `sheet: string`
-- **Events**: —
+- **Events**:
+  - `attachmentrejected` · bubbles, composed · detail `{ file, reason }`
+  - `attachmentschange` · bubbles, composed · detail `{ attachments }`
 - **Slots**: —
 - **Parts**: `attachment`, `icon`, `list`, `name`, `remove`, `size`, `thumb`
 
@@ -60,7 +67,8 @@ Source: `components/checkbox/index.ts`
 
 - **Attributes**: `checked: boolean`, `disabled: boolean`, `required: boolean`, `sheet: string`, `value: string`
 - **Properties**: `checked: boolean`, `disabled: boolean`, `required: boolean`, `sheet: string`, `validationMessage: string`, `validity: ValidityState | undefined`, `value: string`
-- **Events**: `change` → detail `{ checked }`
+- **Events**:
+  - `change` · element-only · detail `{ checked }`
 - **Slots**: `default`
 - **Parts**: `checkbox`, `inner`, `input`, `label`, `wrapper`
 
@@ -68,9 +76,16 @@ Source: `components/checkbox/index.ts`
 
 Source: `components/colorpicker/index.ts`
 
-- **Attributes**: `disabled: boolean`, `sheet: string`, `value: string`
-- **Properties**: `disabled: boolean`, `sheet: string`, `value: string`
-- **Events**: `change`
+- **Attributes**: `alpha-label`, `disabled: boolean`, `hue-label`, `label: string`, `sheet: string`, `value: string`
+- **Properties**:
+  - `alphaLabel: string` — Accessible name of the opacity slider.
+  - `disabled: boolean`
+  - `hueLabel: string` — Accessible name of the hue slider.
+  - `label: string` — Accessible name of the swatch that opens the picker. An attribute rather than a
+  - `sheet: string`
+  - `value: string`
+- **Events**:
+  - `change` · bubbles, composed
 - **Slots**: —
 - **Parts**: `block`, `swatch`
 
@@ -80,7 +95,8 @@ Source: `components/popover/content/index.ts`
 
 - **Attributes**: —
 - **Properties**: —
-- **Events**: `change`
+- **Events**:
+  - `change` · element-only
 - **Slots**: `default`
 - **Parts**: —
 
@@ -96,7 +112,9 @@ Source: `components/conversation/index.ts`
   - `older: string` — Label for the paging affordance above the first row. Empty hides it.
   - `pinned: boolean` — Whether the view is currently following new content.
   - `sheet: string`
-- **Events**: `pinnedchange` → detail `{ pinned }`
+- **Events**:
+  - `olderrequest` · bubbles, composed
+  - `pinnedchange` · bubbles, composed · detail `{ pinned }`
 - **Slots**: `footer (named)`
 - **Parts**: `conversation`, `empty`, `footer`, `list`, `older`
 
@@ -113,7 +131,8 @@ Source: `components/disclosure-row/index.ts`
   - `sheet: string`
   - `summary: string` — The truncating right half. Empty drops the separator with it.
   - `tone: string` — `error` colours the summary; anything else is the ordinary tone.
-- **Events**: —
+- **Events**:
+  - `disclosuretoggle` · bubbles, composed
 - **Slots**: `default`, `leading (named)`
 - **Parts**: `body`, `disclosure`, `leading`, `row`, `separator`, `summary`, `title`
 
@@ -161,7 +180,8 @@ Source: `components/icon/index.ts`
 
 - **Attributes**: `aria-label`, `color: string`, `decorative: boolean`, `name: string`, `sheet: string`, `size: string`, `spin: boolean`
 - **Properties**: `ariaLabel: string`, `color: string`, `decorative: boolean`, `name: string`, `sheet: string`, `size: string`, `spin: boolean`
-- **Events**: `ranui-icon-registered` → detail `{ name }`
+- **Events**:
+  - `ranui-icon-registered` · element-only · detail `{ name }`
 - **Slots**: —
 - **Parts**: `ran-icon`
 
@@ -213,7 +233,9 @@ Source: `components/input/index.ts`
   - `validationMessage: string`
   - `validity: ValidityState | undefined`
   - `value: string` — input 的值
-- **Events**: `change` → detail `{ value }` · `input` → detail `{ value }`
+- **Events**:
+  - `change` · element-only · detail `{ value }`
+  - `input` · element-only · detail `{ value }`
 - **Slots**: —
 - **Parts**: `content`, `input`, `label`, `message`
 
@@ -223,7 +245,8 @@ Source: `components/link/index.ts`
 
 - **Attributes**: `href: string`, `replace: boolean`, `sheet: string`
 - **Properties**: `href: string`, `replace: boolean`, `sheet: string`
-- **Events**: `ran-navigate` → detail `{ path, replace }`
+- **Events**:
+  - `ran-navigate` · bubbles, composed · detail `{ path, replace }`
 - **Slots**: —
 - **Parts**: —
 
@@ -254,7 +277,11 @@ Source: `components/markdown/index.ts`
   - `mode: string`
   - `sheet: string`
   - `theme: string`
-- **Events**: —
+- **Events**:
+  - `copied` · bubbles, composed · detail `{ code, kind, language }`
+  - `download` · bubbles, composed · detail `{ filename, kind, language }`
+  - `error` · bubbles, composed · detail `{ message }`
+  - `render` · bubbles, composed · detail `{ blocks, changed }`
 - **Slots**: —
 - **Parts**: `block`, `body`, `error`, `markdown`
 
@@ -264,7 +291,11 @@ Source: `components/math/index.ts`
 
 - **Attributes**: `copy`, `display: string`, `download`, `font: string`, `latex: string`, `macros: Record<string, string> | undefined`, `sheet: string`, `wrap: 'none' | 'tex' | '=' | undefined`
 - **Properties**: `copyable: boolean`, `copyTarget: 'source' | 'mathml'`, `display: string`, `downloadable: boolean`, `font: string`, `latex: string`, `macros: Record<string, string> | undefined`, `sheet: string`, `wrap: 'none' | 'tex' | '=' | undefined`
-- **Events**: —
+- **Events**:
+  - `copied` · bubbles, composed · detail `{ kind }`
+  - `download` · bubbles, composed · detail `{ format }`
+  - `error` · bubbles, composed · detail `{ message }`
+  - `render` · bubbles, composed · detail `{ ok }`
 - **Slots**: —
 - **Parts**: `button`, `error`, `math`, `menu`, `render`, `toolbar`
 
@@ -274,7 +305,12 @@ Source: `components/mermaid/index.ts`
 
 - **Attributes**: `code: string`, `copy`, `download`, `fullscreen`, `sheet: string`, `theme: string`
 - **Properties**: `code: string`, `copyable: boolean`, `downloadable: boolean`, `fullscreenable: boolean`, `sheet: string`, `theme: string`
-- **Events**: —
+- **Events**:
+  - `copied` · bubbles, composed · detail `{ kind }`
+  - `download` · bubbles, composed · detail `{ format }`
+  - `error` · bubbles, composed · detail `{ message }`
+  - `fullscreenchange` · bubbles, composed · detail `{ open }`
+  - `render` · bubbles, composed · detail `{ ok }`
 - **Slots**: —
 - **Parts**: `button`, `diagram`, `error`, `menu`, `mermaid`, `toolbar`
 
@@ -303,7 +339,13 @@ Source: `components/modal/index.ts`
   - `maskClosable: boolean`
   - `open: boolean`
   - `sheet: string`
-- **Events**: `afterclose` → detail `{ trigger }` · `afteropen` · `beforeclose` → detail `{ trigger }` · `beforeopen` · `close` → detail `{ trigger }` · `open`
+- **Events**:
+  - `afterclose` · element-only · detail `{ trigger }`
+  - `afteropen` · element-only
+  - `beforeclose` · cancelable · detail `{ trigger }`
+  - `beforeopen` · cancelable
+  - `close` · element-only · detail `{ trigger }`
+  - `open` · element-only
 - **Slots**: `default`, `footer (named)`
 - **Parts**: `body`, `close`, `dialog`, `footer`, `header`, `mask`, `root`, `title`
 
@@ -340,7 +382,8 @@ Source: `components/player/index.ts`
   - `thumbnails: string` — URL of a WebVTT sprite-sheet manifest (cues whose text is
   - `tracks: PlayerTrackConfig[]` — 字幕/CC 轨道配置，imperative 属性而不是 attribute——player 会在每次
   - `volume: string`
-- **Events**: `change` → detail `{ currentTime, data, duration, tag, type }`
+- **Events**:
+  - `change` · element-only · detail `{ currentTime, data, duration, tag, type }`
 - **Slots**: —
 - **Parts**: —
 
@@ -355,7 +398,11 @@ Source: `components/popover/index.ts`
   - `placement: Placement` — Which side of the trigger the panel sits on, with an optional alignment.
   - `sheet: string`
   - `trigger: string`
-- **Events**: `after-hide` · `after-show` · `hide` · `show`
+- **Events**:
+  - `after-hide` · element-only
+  - `after-show` · element-only
+  - `hide` · element-only
+  - `show` · element-only
 - **Slots**: `default`
 - **Parts**: —
 
@@ -365,7 +412,8 @@ Source: `components/progress/index.ts`
 
 - **Attributes**: `drag`, `primary`
 - **Properties**: `dot: string`, `percent: string`, `sheet: string`, `total: string`, `type: string`
-- **Events**: `change` → detail `{ percent, total, value }`
+- **Events**:
+  - `change` · element-only · detail `{ percent, total, value }`
 - **Slots**: —
 - **Parts**: `dot`, `fill`, `track`
 
@@ -406,7 +454,8 @@ Source: `components/route/index.ts`
   - `path: string`
   - `sheet: string`
   - `src: string` — Module specifier for lazy, code-split, mount/unmount page rendering.
-- **Events**: `routematch` → detail `{ params, path }`
+- **Events**:
+  - `routematch` · bubbles · detail `{ params, path }`
 - **Slots**: `default`
 - **Parts**: —
 
@@ -416,7 +465,8 @@ Source: `components/router/index.ts`
 
 - **Attributes**: `base: string`, `mode: 'history' | 'hash'`, `sheet: string`
 - **Properties**: `base: string`, `mode: 'history' | 'hash'`, `sheet: string`
-- **Events**: `routechange` → detail `{ path }`
+- **Events**:
+  - `routechange` · bubbles · detail `{ path }`
 - **Slots**: `default`
 - **Parts**: —
 
@@ -461,7 +511,13 @@ Source: `components/select/index.ts`
   - `validationMessage: string`
   - `validity: ValidityState | undefined`
   - `value: string`
-- **Events**: `after-hide` · `after-show` · `change` → detail `{ label, value }` · `hide` · `search` → detail `{ value }` · `show`
+- **Events**:
+  - `after-hide` · element-only
+  - `after-show` · element-only
+  - `change` · element-only · detail `{ label, value }`
+  - `hide` · element-only
+  - `search` · element-only · detail `{ value }`
+  - `show` · element-only
 - **Slots**: `default`
 - **Parts**: `icon`, `label`, `search`, `select`, `selection`, `selection-item`
 
@@ -504,7 +560,8 @@ Source: `components/tab/index.ts`
 
 - **Attributes**: `active: string | null`, `align: string`, `effect: string | null`, `sheet: string`, `type: string`
 - **Properties**: `active: string | null`, `align: string`, `effect: string | null`, `sheet: string`, `type: string`
-- **Events**: `change` → detail `{ active }`
+- **Events**:
+  - `change` · element-only · detail `{ active }`
 - **Slots**: `default`
 - **Parts**: `content`, `content-wrap`, `header`, `indicator`, `nav`, `tabs`
 
@@ -516,7 +573,8 @@ Source: `components/theme-switch/index.ts`
 - **Properties**:
   - `sheet: string`
   - `value: RanThemeName` — Current selection; falls back to 'system' when nothing is forced.
-- **Events**: `change` → detail `{ theme }`
+- **Events**:
+  - `change` · bubbles, composed · detail `{ theme }`
 - **Slots**: —
 - **Parts**: `button ${choice}`, `switch`
 
@@ -547,7 +605,8 @@ Source: `components/tool-card/index.ts`
   - `result: ToolResultView | null` — The completed view. Replaces the pending one once set.
   - `sheet: string`
   - `status: ToolCardStatus` — Lifecycle of the call, reflected so styling can key off it.
-- **Events**: `locationclick` → detail `{ location }`
+- **Events**:
+  - `locationclick` · bubbles, composed · detail `{ location }`
 - **Slots**: —
 - **Parts**: `body`, `exit`, `file`, `hunk`, `io`, `io-text`, `line`, `location`, `locations`, `path`, `row`
 
@@ -567,7 +626,10 @@ Source: `components/voice-button/index.ts`
   - `listening: boolean` — Whether a capture is running. Reflected, so `:host([listening])` can style it.
   - `sheet: string`
   - `supported: boolean` — Whether this platform can recognize speech at all.
-- **Events**: —
+- **Events**:
+  - `voiceend` · bubbles, composed
+  - `voiceerror` · bubbles, composed
+  - `voiceresult` · bubbles, composed · detail `{ isFinal, transcript }`
+  - `voicestart` · bubbles, composed
 - **Slots**: —
 - **Parts**: `button`, `hint`, `icon`
-
