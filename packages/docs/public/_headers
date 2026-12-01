@@ -6,3 +6,19 @@
 # 又必须始终新鲜的文件，所以显式声明。
 /sw.js
   Cache-Control: no-cache
+
+# Agent & crawler discovery headers
+/
+  Link: </llms.txt>; rel="alternate"; type="text/plain", </meta.json>; rel="alternate"; type="application/json"
+/index.html
+  Link: </llms.txt>; rel="alternate"; type="text/plain", </meta.json>; rel="alternate"; type="application/json"
+/cn/
+  Link: </llms.txt>; rel="alternate"; type="text/plain", </meta.json>; rel="alternate"; type="application/json"
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+/meta.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
