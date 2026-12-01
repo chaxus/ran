@@ -1,0 +1,30 @@
+{
+  "schema": "https://ran.chaxus.com/meta.json",
+  "name": "ran",
+  "tagline": "ranui native Web Components library & ranuts TypeScript toolkit",
+  "description": "Zero-framework native Web Components UI library (ranui) and TypeScript utility toolkit (ranuts) with bilingual documentation and design guidelines.",
+  "url": "https://ran.chaxus.com/",
+  "repository": "https://github.com/chaxus/ran",
+  "license": "MIT",
+  "author": {
+    "name": "chaxus",
+    "url": "https://chaxus.com/",
+    "github": "https://github.com/chaxus"
+  },
+  "packages": [
+    {
+      "name": "ranui",
+      "description": "Native Web Components UI library usable across any framework or vanilla HTML"
+    },
+    {
+      "name": "ranuts",
+      "description": "TypeScript utility toolkit for browser and Node.js"
+    }
+  ],
+  "locales": ["en", "zh-CN", "ja", "es", "pt", "ko", "de", "fa"],
+  "links": {
+    "llms": "https://ran.chaxus.com/llms.txt",
+    "sitemap": "https://ran.chaxus.com/sitemap.xml",
+    "manifest": "https://ran.chaxus.com/manifest.json"
+  }
+}
