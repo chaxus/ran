@@ -28,6 +28,8 @@ export type {
 } from './types.ts';
 export type { ByteSource, ServerSentEvent } from './sse.ts';
 export { mapEventStream, parseEventStream } from './sse.ts';
+export type { TextOrByteSource } from './ndjson.ts';
+export { parseNdjsonStream } from './ndjson.ts';
 export type { StreamAccumulator, StreamSnapshot } from './accumulator.ts';
 export { createStreamAccumulator } from './accumulator.ts';
 export type { CompactionLimits, CompactionPlan } from './budget.ts';
