@@ -9,6 +9,13 @@ description: 'ranui에서 무엇이 바뀌었는지 — 추가·변경·수정·
 
 ::: v-pre
 
+## [0.5.7] — 2026-12-04
+
+Published to npm as [ranui@0.5.7](https://www.npmjs.com/package/ranui/v/0.5.7) on the `latest` tag.
+
+- **Security (`dompurify@^3.5.1`).** Upgraded `dompurify` from pinned `3.4.17` to `^3.5.1` ([#569](https://github.com/chaxus/ran/pull/569)), resolving the `SAFE_FOR_TEMPLATES` bypass advisories (`< 3.4.18`, `< 3.5.0`) and allowing downstream consumers to receive future 3.x security patches without workspace overrides. Narrowed the nullable `DocumentFragment | null` return type in `r-markdown` (`components/markdown/render.ts`).
+- **SSR button icon paint.** Fixed a double icon paint call during `r-button` server-side serialization (`components/button/index.ts`, [#565](https://github.com/chaxus/ran/pull/565)).
+
 ## [0.5.6] — 2026-11-16
 
 Published to npm as [ranui@0.5.6](https://www.npmjs.com/package/ranui/v/0.5.6) on the `latest` tag.
