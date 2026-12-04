@@ -255,7 +255,11 @@ export class Button extends RanElement {
     // SSR setAttribute does not run the icon's attributeChangedCallback — paint now.
     const nested = this._iconElement as HTMLElement & { _preSerialize?: () => void; setIcon?: () => void };
     if (typeof document === 'undefined') {
-      nested._preSerialize?.() ?? nested.setIcon?.();
+      if (typeof nested._preSerialize === 'function') {
+        nested._preSerialize();
+      } else {
+        nested.setIcon?.();
+      }
     }
   };
 
