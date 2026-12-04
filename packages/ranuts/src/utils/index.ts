@@ -1,4 +1,24 @@
 import { createBottomFollower } from './scroll';
+import {
+  CFB_DIFSECT,
+  CFB_DIR_ENTRY_SIZE,
+  CFB_ENDOFCHAIN,
+  CFB_FREESECT,
+  cfbSectorByteOffset,
+  followCfbChain,
+  isOleCompound,
+  listCfbEntries,
+  openCfb,
+  readCfbEntryName,
+  readCfbStream,
+  writeCfbEntryName,
+} from './cfb';
+import type { CfbDirectoryEntry, CfbLayout, MappedCfbStream } from './cfb';
+import { isBrokenChrmChunk, isBrokenIccpChunk, sanitizeEmbeddedPngs, sanitizePngChunks } from './png';
+import { nextXmlTag } from './xml';
+import type { XmlTagMatch } from './xml';
+import { fetchBounded, fetchWithRetry } from './request';
+import type { FetchBoundedOptions, FetchWithRetryOptions } from './request';
 import { diffLines } from './diff';
 import { SyncHook } from './subscribe';
 import {
@@ -530,6 +550,25 @@ export {
   fenceCode,
   slugify,
   csvEscape,
+  CFB_DIFSECT,
+  CFB_DIR_ENTRY_SIZE,
+  CFB_ENDOFCHAIN,
+  CFB_FREESECT,
+  cfbSectorByteOffset,
+  followCfbChain,
+  isOleCompound,
+  listCfbEntries,
+  openCfb,
+  readCfbEntryName,
+  readCfbStream,
+  writeCfbEntryName,
+  isBrokenChrmChunk,
+  isBrokenIccpChunk,
+  sanitizeEmbeddedPngs,
+  sanitizePngChunks,
+  nextXmlTag,
+  fetchBounded,
+  fetchWithRetry,
 };
 
 export type {
@@ -619,4 +658,10 @@ export type {
   DiffLine,
   DiffLineKind,
   DiffOptions,
+  CfbDirectoryEntry,
+  CfbLayout,
+  MappedCfbStream,
+  XmlTagMatch,
+  FetchBoundedOptions,
+  FetchWithRetryOptions,
 };

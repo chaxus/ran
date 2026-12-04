@@ -1,6 +1,6 @@
 ---
 title: ranuts API 参考
-description: 'ranuts 导出的全部符号 — 7 个入口点，共 437 个导出，含签名与描述。'
+description: 'ranuts 导出的全部符号 — 7 个入口点，共 464 个导出，含签名与描述。'
 ---
 
 # ranuts API（自动生成）
@@ -12,16 +12,16 @@ description: 'ranuts 导出的全部符号 — 7 个入口点，共 437 个导�
 请从符号所属的**子路径**导入，例如 `import { debounce } from
 'ranuts/utils'`。根入口 `ranuts` 重新导出 utils + visual 的全部符号。
 
-**437 个导出**，共 7 个入口点。
+**464 个导出**，共 7 个入口点。
 
 ## 入口点
 
-- [`ranuts/utils`](#ranuts-utils) — 浏览器与通用工具函数 · _浏览器 + node_ · 348 个导出
+- [`ranuts/utils`](#ranuts-utils) — 浏览器与通用工具函数 · _浏览器 + node_ · 373 个导出
 - [`ranuts/sw`](#ranuts-sw) — Service Worker 缓存策略与预缓存协议 · _仅 service worker_ · 9 个导出
 - [`ranuts/visual`](#ranuts-visual) — 2D 渲染引擎（Canvas / WebGL / WebGPU） · _仅浏览器_ · 16 个导出
 - [`ranuts/i18n`](#ranuts-i18n) — 框架无关的 i18n 引擎（也从 ranuts/utils 再导出） · _浏览器 + node_ · 9 个导出
 - [`ranuts/vnode`](#ranuts-vnode) — Snabbdom 风格的虚拟 DOM · _浏览器_ · 26 个导出
-- [`ranuts/stream`](#ranuts-stream) — Server-Sent Events 解析与厂商中立的模型流折叠 · _浏览器 + node_ · 20 个导出
+- [`ranuts/stream`](#ranuts-stream) — Server-Sent Events 解析与厂商中立的模型流折叠 · _浏览器 + node_ · 22 个导出
 - [`ranuts/conversation`](#ranuts-conversation) — 将只追加的事件日志投影为可渲染的对话节点 · _浏览器 + node_ · 9 个导出
 
 ## `ranuts/utils`
@@ -52,6 +52,7 @@ import { /* … */ } from 'ranuts/utils';
 - `buildOffsets(lengths: readonly number[]) => number[]` — The global start offset of every chunk in the concatenated coordinate
 - `bytesToBase64(data: Uint8Array | ArrayBuffer) => string` — Encode bytes as base64 without blowing the call stack.
 - `bytesToBase64Url(data: Uint8Array | ArrayBuffer) => string` — Encode bytes as base64url — the URL- and filename-safe alphabet from RFC 4648
+- `cfbSectorByteOffset(sector: number, sectorSize: number, headerSize: number) => number` — Compute the absolute byte offset of a regular CFB sector.
 - `checkEncoding(uint8Array: Uint8Array) => string`
 - `clamp(value: number, min: number, max: number) => number` — Clamp `value` into the inclusive range `[min, max]`.
 - `clearBr(str?: string) => string` — Strip whitespace, line breaks and HTML tags out of a string
@@ -95,9 +96,12 @@ import { /* … */ } from 'ranuts/utils';
 - `escapeHtml(string?: string | number | null) => string`
 - `fanShapedByArc(ctx: CanvasRenderingContext2D, maxRadius: number, start: number, end: number, gutter: number) => void` — Trace a pie slice with arc(), including the gutter between slices.
 - `fenceCode(body: string, lang?: string) => string` — Wrap text in a Markdown code fence long enough to survive backticks inside it.
+- `fetchBounded<T>(url: string, init: RequestInit, options: FetchBoundedOptions, consume: (response: Response, chunks: AsyncIterable<Uint8Array>, signal: AbortSig…` — Execute `fetch` under one combined timeout and byte budget, streaming
 - `fetchMaybeGzip(input: RequestInfo | URL, init?: RequestInit) => Promise<Uint8Array>` — Fetch a resource that may be delivered gzipped or already
+- `fetchWithRetry(url: string, options?: FetchWithRetryOptions) => Promise<Response>` — Fetch a URL, retrying only on network rejections or transient HTTP statuses
 - `filterObj(obj: Record<string, unknown>, list: Array<string>) => Record<string, unknown>` — Return a new object without the listed keys — typically used to drop fields before sending an object on
 - `fit(value: number, a1: number, a2: number, b1: number, b2: number) => number` — Remap `value` from `[a1, a2]` onto `[b1, b2]` and clamp to the output range — the shader `fit`.
+- `followCfbChain(fat: Uint32Array, start: number, maxSectors: number) => number[] | null` — Follow a FAT / MiniFAT sector chain; returns null if it walks out of bounds or loops.
 - `formatBytes(bytes: number) => string` — Format a byte count for a person to read.
 - `formatDate(value?: DateInput, pattern?: string) => string` — Format a date with a token pattern. Accepts a timestamp, a date string, a
 - `formatDuration(seconds: number) => string` — Format an elapsed number of **seconds** as a colon-separated clock duration,
@@ -143,12 +147,15 @@ import { /* … */ } from 'ranuts/utils';
 - `indexForOffset(offsets: readonly number[], offset: number) => number` — Binary-search which chunk a global offset falls into — the last index
 - `inflateRaw(data: Uint8Array) => Promise<Uint8Array>` — Decompress raw DEFLATE bytes (no zlib or gzip wrapper) — the form ZIP
 - `inverseLerp(a: number, b: number, value: number) => number` — Inverse of `lerp` — where `value` sits between `a` and `b`, as 0..1. Returns 0 when `a === b`. Not clamped.
+- `isBrokenChrmChunk(data: Uint8Array) => boolean` — Return true when a `cHRM` chunk has invalid length, out-of-range coordinates,
+- `isBrokenIccpChunk(data: Uint8Array) => boolean` — Return true when an `iCCP` chunk has an empty/missing keyword, unsupported
 - `isEqual(value: any, other: any, seen?: Map<any, any>) => boolean` — Deep-compare two values.
 - `isGzip(bytes: Uint8Array) => boolean` — Whether the bytes start with the gzip magic number (1f 8b).
 - `isHtmlDocument(bytes: Uint8Array) => boolean` — Whether the bytes are an HTML document rather than the binary
 - `isImageSize(file: File, width?: number, height?: number) => Promise<boolean>` — Check an image's dimensions against a given width / height. When both are
 - `isInIframe() => boolean` — Whether this page is running inside an iframe. Returns false under SSR.
 - `isMobile() => boolean` — Whether this is a mobile device
+- `isOleCompound(bytes: Uint8Array) => boolean` — Return true when `bytes` starts with the 8-byte OLE2 / MS-CFB signature.
 - `isSafari() => boolean | undefined | string`
 - `isSpeechRecognitionSupported() => boolean` — Whether this runtime can recognize speech. Checked at call time, so it is safe
 - `isString(obj: unknown) => boolean`
@@ -158,6 +165,7 @@ import { /* … */ } from 'ranuts/utils';
 - `lerp(a: number, b: number, t: number) => number` — Linear interpolation from `a` to `b` by `t` (t=0 → a, t=1 → b). Not clamped.
 - `linearstep(edge0: number, edge1: number, x: number) => number` — Linear ramp — 0 below `edge0`, 1 above `edge1`, a straight line between (the shader `linearstep`, no smoothing).
 - `linearToSrgb(c: number) => number` — Convert one linear-light channel (0..1) to sRGB.
+- `listCfbEntries(layout: CfbLayout) => CfbDirectoryEntry[]` — List all allocated directory entries in a parsed CFB layout.
 - `loadScript({ type, content }: LoadScriptOptions) => Promise<{ success: boolean; }>` — Inject one script dynamically, de-duplicated by content.
 - `localStorageGetItem(name: string) => string` — Read a string from localStorage, or `''` when missing or unavailable.
 - `localStorageRemoveItem(name: string) => void` — Remove a key from localStorage. Silently does nothing when storage is unavailable.
@@ -170,10 +178,12 @@ import { /* … */ } from 'ranuts/utils';
 - `navigatorLanguage() => TextLanguage` — Map the browser UI language into the same buckets (the default when there is
 - `networkAllowsDownload(options?: NetworkAllowanceOptions) => boolean` — Whether the current network and user settings allow proactively downloading
 - `networkSpeed(options: Options) => Promise<ReturnType>` — Measure the network's ping by timing requests
+- `nextXmlTag(xml: string, from: number, tagName: string) => XmlTagMatch | null` — Find the next opening, closing, or self-closing XML tag for `tagName`
 - `noop() => void`
 - `observeEntry(element: Element, { line, onEnter }: EntryOptions) => () => void` — Calls `onEnter` once, when `element` first scrolls past `line`, then stops observing.
 - `once<T extends Func>(fn: T | unknown) => ((...args: Parameters<T>) => ReturnType<T>)` — Run once — evaluate on the first call, cache the result, and return that
 - `opacity(img: ImgSource, opacity: number) => ImgSource` — Apply an overall opacity to an image, returning an offscreen canvas.
+- `openCfb(input: Uint8Array) => CfbLayout | null` — Parse the MS-CFB header, FAT, and directory sector list. Returns null when
 - `openPortBridge({ targetWindow, targetOrigin, name, }: OpenPortBridgeOptions) => PortBridge` — Initiator: create a MessageChannel, hand one port to the target window and keep the other.
 - `paginateText(text: string, box: TextBox, metrics: TextGridMetrics, options?: PaginateOptions) => PaginateResult` — Cut text into pages that fit `box`, given the type metrics.
 - `parseChineseNumber(value: string) => number | null` — Chinese numerals to Arabic — unit forms (「十五」「一百零三」「三万」「一亿」),
@@ -196,6 +206,8 @@ import { /* … */ } from 'ranuts/utils';
 - `randomColor() => Color`
 - `randomString(len?: number) => string` — A short random-ish string prefixed with the current timestamp.
 - `range(num: number, min?: number, max?: number) => number` — Clamp a value between a minimum and a maximum
+- `readCfbEntryName(view: DataView, entryOffset: number) => string | null` — Decode a UTF-16LE directory entry name from a CFB DataView.
+- `readCfbStream(layout: CfbLayout, startSector: number, size: number) => MappedCfbStream | null` — Read a CFB stream into a contiguous `Uint8Array` and expose an O(1) mapper
 - `readFileAsArrayBuffer(blob: Blob) => Promise<ArrayBuffer>` — Read a File / Blob as an ArrayBuffer
 - `readFileAsDataURL(blob: Blob) => Promise<string>` — Read a File / Blob as a data: URL (image previews and the like)
 - `readFileAsText(blob: Blob, encoding?: string) => Promise<string>` — Read a File / Blob as text
@@ -219,6 +231,8 @@ import { /* … */ } from 'ranuts/utils';
 - `rollText(host: HTMLElement, next: string, { rise }?: RollOptions) => void` — Writes `next` into `host`, rolling in only the characters that changed.
 - `roundRectByArc(ctx: CanvasRenderingContext2D, ...[x, y, w, h, r]: number[]) => void` — Trace a rounded rectangle with arc(). A corner radius larger than half the
 - `safeEqual(a: string | Uint8Array, b: string | Uint8Array) => boolean` — Compare two secrets in time that does not depend on where they first differ.
+- `sanitizeEmbeddedPngs(input: Uint8Array) => Uint8Array` — Scan an arbitrary binary blob for embedded PNG images and sanitize broken
+- `sanitizePngChunks(png: Uint8Array) => Uint8Array | null` — Strip broken `cHRM`/`iCCP` chunks from a PNG buffer.
 - `saturation(color: RGB, amount: number) => RGB` — Adjust saturation by mixing toward the colour's luminance. `amount` 0 = greyscale, 1 = unchanged, >1 = more saturated. Channels in 0..1.
 - `saveFileToDisk(data: Blob | Uint8Array, fileName: string, options?: SaveFileOptions) => Promise<boolean>` — Save bytes to disk: a real "Save as" dialog through the File
 - `scriptOnLoad(urls: string[], append?: HTMLElement, callback?: () => void) => Promise<void>` — Insert script/link tags dynamically
@@ -250,6 +264,7 @@ import { /* … */ } from 'ranuts/utils';
 - `whenIdle(callback: () => void, options?: WhenIdleOptions) => (() => void)` — Run a callback while the browser is idle, falling back to setTimeout where
 - `withTimeout<T>(promise: Promise<T>, ms: number, options?: { message?: string; onTimeout?: () => void; }) => Promise<T>` — Reject if a promise has not settled within `ms`. The returned promise
 - `withTimeoutFallback<T>(promise: Promise<T>, ms: number, fallback: T, onTimeout?: () => void) => Promise<T>` — Resolve to a fallback value instead of rejecting when `ms` elapses. For
+- `writeCfbEntryName(view: DataView, entryOffset: number, name: string) => void` — Write a UTF-16LE directory entry name of the same length in place.
 - `zipHasEntry(bytes: Uint8Array, name: string) => boolean` — Whether the archive contains an entry with exactly this name. Cheaper than
 
 ### 类
@@ -284,6 +299,8 @@ import { /* … */ } from 'ranuts/utils';
 - `interface BridgeManagerOptions`
 - `interface BroadcastPayload`
 - `interface CallToPayload`
+- `interface CfbDirectoryEntry`
+- `interface CfbLayout`
 - `interface ComputedPlacement`
 - `interface ComputePlacementOptions`
 - `interface Debounced`
@@ -294,6 +311,8 @@ import { /* … */ } from 'ranuts/utils';
 - `interface DoubleTapDetector`
 - `interface DoubleTapDetectorOptions`
 - `interface EntryOptions`
+- `interface FetchBoundedOptions`
+- `interface FetchWithRetryOptions`
 - `interface FormatRelativeOptions`
 - `interface Handoff`
 - `interface HandoffOptions`
@@ -306,6 +325,7 @@ import { /* … */ } from 'ranuts/utils';
 - `interface LocalePath`
 - `interface LocalePathConfig`
 - `interface LocaleRoute` — URL maths for a multi-language site (pure functions, no global state, no DOM).
+- `interface MappedCfbStream`
 - `interface MessageData`
 - `interface MessageHandler`
 - `interface NetworkAllowanceOptions`
@@ -344,6 +364,7 @@ import { /* … */ } from 'ranuts/utils';
 - `interface WorkerHandlerContext` — Handed to the handler so it can stream progress for the request it is currently serving
 - `interface WorkerRequestBase` — A request always carries the id the client stamped on it
 - `interface WorkerResponseBase` — A response must at least echo the request id so the two can be paired
+- `interface XmlTagMatch` — Quote-aware, regex-free XML tag scanner for lightweight streaming or
 - `interface ZipEntry` — One entry as described by the archive's central directory.
 
 ### 类型
@@ -373,6 +394,10 @@ import { /* … */ } from 'ranuts/utils';
 - `const ADOPTED_STYLE_MARKER: "data-adopted-style"` — Default marker attribute on the `<style>` fallback, identifying styles this module injected
 - `const BRIDGE_MARKER: "__ranuts_bridge__"`
 - `const bridgeManager: BridgeManager`
+- `const CFB_DIFSECT: 4294967292`
+- `const CFB_DIR_ENTRY_SIZE: 128`
+- `const CFB_ENDOFCHAIN: 4294967294`
+- `const CFB_FREESECT: 4294967295`
 - `const circ: SpeedType`
 - `const Client: { connect: ({ id, targetWindow, targetOrigin, channel, }: BridgeManagerOptions) => { bridge: PostMessageBridge; id: string; }; remove: (id: strin…`
 - `const cubic: SpeedType`
@@ -550,6 +575,7 @@ import { /* … */ } from 'ranuts/stream';
 - `estimateTokens(text: string) => number` — Estimates how many tokens a string costs.
 - `mapEventStream(source: ByteSource, map: (event: ServerSentEvent) => readonly StreamChunk[]) => AsyncGenerator<StreamChunk>` — Maps SSE events onto StreamChunk values using a caller-supplied vendor mapping.
 - `parseEventStream(source: ByteSource) => AsyncGenerator<ServerSentEvent>` — Parses a byte stream as `text/event-stream`.
+- `parseNdjsonStream<T = unknown>(source: TextOrByteSource) => AsyncGenerator<T>` — Parse a newline-delimited JSON stream, yielding each non-empty JSON record
 - `planCompaction(sizes: readonly number[], limits: CompactionLimits) => CompactionPlan` — Decides how much of a history no longer fits.
 
 ### 接口
@@ -571,6 +597,7 @@ import { /* … */ } from 'ranuts/stream';
 - `type ContentBlockType` — Discriminator for the content a block accumulates.
 - `type FinishReason` — Why the response ended.
 - `type StreamChunk` — One normalized event from a streamed response.
+- `type TextOrByteSource`
 
 ## `ranuts/conversation`
 
