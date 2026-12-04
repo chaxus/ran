@@ -2,6 +2,13 @@
 
 `ranui` 的所有重要变更都记录在本文件中。
 
+## [0.5.7] — 2026-12-04
+
+[ranui@0.5.7](https://www.npmjs.com/package/ranui/v/0.5.7) 已正式发布到 npm 的 `latest` 标签。
+
+- **安全依赖升级（`dompurify@^3.5.1`）。** 将 `dompurify` 从精确锁定的 `3.4.17` 升级为 `^3.5.1`（[#569](https://github.com/chaxus/ran/pull/569)），修复 `< 3.4.18` 与 `< 3.5.0` 的 `SAFE_FOR_TEMPLATES` 绕过漏洞，并让下游消费方无需再通过 workspace `overrides` 覆盖版本；同步适配 `r-markdown`（`components/markdown/render.ts`）中 `DOMPurify.sanitize` 返回 `DocumentFragment | null` 的类型收窄。
+- **修复 `r-button` SSR 图标重复绘制。** 消除 `components/button/index.ts` 服务端序列化时的图标双重调用问题（[#565](https://github.com/chaxus/ran/pull/565)）。
+
 ## [0.5.6] — 2026-11-16
 
 [ranui@0.5.6](https://www.npmjs.com/package/ranui/v/0.5.6) 已正式发布到 npm 的 `latest` 标签。
