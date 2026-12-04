@@ -63,6 +63,63 @@ describe('whenIdle', () => {
       vi.useRealTimers();
     }
   });
+
+  it('invokes requestIdleCallback and cancelIdleCallback with window as receiver', () => {
+    const win = {
+      requestIdleCallback(this: unknown, _cb: () => void) {
+        if (this !== win) throw new TypeError('Illegal invocation');
+        return 42;
+      },
+      cancelIdleCallback(this: unknown, handle: number) {
+        if (this !== win) throw new TypeError('Illegal invocation');
+        cancelled = handle;
+      },
+    };
+    let cancelled = 0;
+    restore = stub({ window: win });
+    const cancel = whenIdle(() => {}, { timeout: 500 });
+    cancel();
+    expect(cancelled).toBe(42);
+  });
+
+  it('runs once via timeout guard when requestIdleCallback never fires', () => {
+    vi.useFakeTimers();
+    try {
+      let idleCb: (() => void) | undefined;
+      const cancelIdleCallback = vi.fn();
+      const requestIdleCallback = vi.fn((cb: () => void) => {
+        idleCb = cb;
+        return 7;
+      });
+      restore = stub({ window: { requestIdleCallback, cancelIdleCallback } });
+      const cb = vi.fn();
+      whenIdle(cb, { timeout: 200 });
+      vi.advanceTimersByTime(200);
+      expect(cb).toHaveBeenCalledTimes(1);
+      expect(cancelIdleCallback).toHaveBeenCalledWith(7);
+      idleCb?.();
+      expect(cb).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('cancels both idle callback and timeout guard on cleanup', () => {
+    vi.useFakeTimers();
+    try {
+      const cancelIdleCallback = vi.fn();
+      const requestIdleCallback = vi.fn(() => 9);
+      restore = stub({ window: { requestIdleCallback, cancelIdleCallback } });
+      const cb = vi.fn();
+      const cancel = whenIdle(cb, { timeout: 200 });
+      cancel();
+      vi.advanceTimersByTime(500);
+      expect(cb).not.toHaveBeenCalled();
+      expect(cancelIdleCallback).toHaveBeenCalledWith(9);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe('networkAllowsDownload', () => {
