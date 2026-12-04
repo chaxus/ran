@@ -1,0 +1,45 @@
+/* Teaching illustrations are schematics, not new component surfaces or density defaults. */
+.ran-design-illustrations {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ran-space-6);
+  margin: 0;
+}
+.ran-design-illustrations .ran-design-note {
+  margin: 0;
+  color: var(--ran-color-text-secondary);
+  font-size: var(--ran-text-copy-2);
+}
+.ran-design-illustrations .ran-design-figure {
+  display: grid;
+  /* Artwork and caption wrap by their available column, not the viewport. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: center;
+  gap: var(--ran-space-6);
+  margin: 0;
+}
+.ran-design-illustrations figcaption h3 {
+  margin-block: 0 var(--ran-space-2);
+}
+.ran-design-illustrations figcaption p {
+  margin-block: 0 var(--ran-space-3);
+}
+.ran-design-illustrations figcaption code {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  background: none;
+  color: var(--ran-color-text-secondary);
+  font-size: var(--ran-text-label-2);
+}
+.ran-design-illustrations figcaption code span {
+  white-space: nowrap;
+}
+.ran-design-illustrations .ran-design-canvas {
+  min-width: 0;
+}
+.ran-design-illustrations .ran-design-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

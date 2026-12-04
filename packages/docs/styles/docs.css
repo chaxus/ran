@@ -1,0 +1,2991 @@
+/*
+ * The documentation site's stylesheet.
+ *
+ * Three columns on a wide screen — sidebar, article, outline — collapsing to one with a
+ * drawer on a narrow one. The drawer is a checkbox and a label, not script: navigation
+ * that only exists after a bundle loads is navigation a crawler never sees.
+ *
+ * Theming follows ranui's contract: `setTheme()` stamps `data-ran-theme` on <html> and
+ * leaves it unstamped in "system" mode, so there are three states and the unstamped one
+ * is the default. Tokens are declared once on bare `:root` and only redefined after.
+ */
+
+/* Geist ships as two variable woff2 files in public/fonts. `swap` keeps text on first paint
+   in the fallback face; CJK and Arabic have no glyphs here and fall through to system fonts.
+   Geist Mono is `optional`: inline code sits inside running text, so a late swap rewraps the
+   paragraph and pushes everything below it (measured 0.098 shift on /ranui/select/). If it
+   misses first paint, the page keeps the fallback until the next navigation. */
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: optional;
+}
+
+/* Code outside the article (the home install line, package facts) otherwise falls back to the
+   browser's monospace, which is Courier on most systems. */
+code,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+/*
+ * The palette is ranui's, not a second one.
+ *
+ * These names stay because ~1,000 selectors below use them, but every value now resolves
+ * from `--ran-*`, which ranui's own stylesheet defines and which `setTheme()` already
+ * flips between light and dark. A product with two token systems has two sources of
+ * truth that drift silently — the docs site would keep its own blue while the components
+ * on the same page moved to another.
+ *
+ * The fallbacks are what the site used before ranui's stylesheet loads, and what it
+ * falls back to if that request fails. They are not a second palette; they are the same
+ * values written once.
+ */
+:root {
+  --bg: var(--ran-color-bg, var(--ran-background-100, #ffffff));
+  --bg-soft: var(--ran-color-bg-subtle, var(--ran-background-200, #f7f7f8));
+  --bg-code: var(--ran-color-bg-muted, var(--ran-gray-100, #f0f0f2));
+  --fg: var(--ran-color-text, var(--ran-gray-1000, #111113));
+  --fg-muted: var(--ran-color-text-secondary, var(--ran-gray-900, #55555e));
+  --fg-faint: var(--ran-color-text-disabled, var(--ran-gray-700, #8a8a94));
+  --rule: var(--ran-color-border-secondary, var(--ran-gray-300, #e2e2e6));
+  --rule-strong: var(--ran-color-border, var(--ran-gray-400, #e4e4e8));
+  --accent: var(--ran-color-primary, var(--ran-gray-1000, #111113));
+  --accent-hover: var(--ran-color-primary-hover, var(--ran-gray-900, #2a2a2e));
+  --accent-wash: var(--ran-color-bg-hover, var(--ran-gray-200, #ebebee));
+  /*
+   * ranui reserves a blue for links and the focus ring; `--ran-color-primary` is
+   * near-black and means commitment, not prose. Using primary for links made every link
+   * in the body the same colour as the text around it.
+   */
+  --link: var(--ran-color-link, var(--ran-blue-900, #0a5bd8));
+
+  --callout-note: var(--ran-color-text-secondary, var(--ran-gray-900, #4b5563));
+  --callout-tip: var(--ran-color-success, var(--ran-green-900, #0a7d4f));
+  --callout-warning: var(--ran-color-warning, var(--ran-amber-900, #9a6206));
+  --callout-danger: var(--ran-color-danger, var(--ran-red-900, #b23a2f));
+
+  /* Geist and Geist Mono load from public/fonts (the @font-face rules above). The CJK and
+     Arabic fallbacks are the docs site's own concern; no web font is loaded for them,
+     because a face covering CJK is megabytes. */
+  --font-sans:
+    var(--ran-font-family, system-ui), -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Noto Sans Arabic', sans-serif;
+  --font-mono: var(--ran-font-mono, ui-monospace), SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  /*
+   * Spacing comes from ranui's scale — 4/8/12/16/24/32/40/64/96 — so the page's rhythm
+   * and its components' internal rhythm are the same rhythm. Layout dimensions that are
+   * not spacing (a sidebar width, a header height) stay literal.
+   */
+  --header-h: 60px;
+  --sidebar-w: 272px;
+  --toc-w: 224px;
+  /* Header capsule + layout grid share this ceiling (was 1440 — too narrow on ≥1920). */
+  --shell-max: 1600px;
+  /* The docs column width, shared by text, tables and code so they end on one edge.
+     42rem is about 85 Geist characters a line and 42 CJK characters. */
+  --measure: 42rem;
+  --pad: var(--ran-space-4, 16px);
+  --column-gap: var(--ran-space-10, 40px);
+  /* Where a docs page's text starts inside the layout: past the sidebar column. Pages with
+     no sidebar keep the same x so the content does not jump between top-level pages. */
+  --spine-docs: calc(var(--sidebar-w) + var(--column-gap));
+  /*
+   * The landing's content edge, as an inline inset inside the landing column. The percentage
+   * resolves against the element it is used on, so it is only valid as the padding or margin
+   * of a full-width child of `.doc` — the landing sections and the home footer.
+   * 1120px is the landing's content width.
+   */
+  --spine-landing: max(var(--ran-space-6, 24px), (100% - 1120px) / 2);
+
+  /*
+   * Type roles — one size per role, shared with the landing. Equal ranui tokens are reused;
+   * the display sizes and the code size have no ranui counterpart.
+   */
+  --type-display-1: 56px;
+  --type-display-2: 44px;
+  --type-display-weight: 600;
+  --type-display-tracking: -0.035em;
+  --type-display-leading: 1.1;
+  --type-heading-1: var(--ran-text-heading-1, 32px);
+  --type-heading-2: var(--ran-text-heading-2, 24px);
+  --type-heading-3: var(--ran-text-heading-3, 20px);
+  --type-heading-4: var(--ran-text-heading-4, 16px);
+  --type-heading-weight: 600;
+  --type-heading-tracking: -0.02em;
+  --type-copy-1: var(--ran-text-copy-1, 16px);
+  --type-copy-1-leading: 1.65;
+  --type-copy-2: var(--ran-text-copy-2, 14px);
+  --type-label-1: var(--ran-text-label-1, 14px);
+  --type-label-2: var(--ran-text-label-2, 13px);
+  --type-label-3: var(--ran-text-label-3, 12px);
+  --type-label-weight: var(--ran-text-label-weight, 500);
+  --type-code: 13px;
+
+  color-scheme: light;
+}
+
+/*
+ * Dark is ranui's too. `setTheme()` stamps `data-ran-theme` on <html>, ranui's dark
+ * token block answers it, and everything above follows — so only `color-scheme` is
+ * restated here, for the form controls and scrollbars the browser paints itself.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-ran-theme='light']) {
+    --bg: var(--ran-color-bg, var(--ran-background-100, #0a0a0b));
+    --bg-soft: var(--ran-color-bg-subtle, var(--ran-background-200, #111113));
+    --bg-code: var(--ran-color-bg-muted, var(--ran-gray-100, #1c1c20));
+    --fg: var(--ran-color-text, var(--ran-gray-1000, #ededef));
+    --fg-muted: var(--ran-color-text-secondary, var(--ran-gray-900, #a1a1aa));
+    --fg-faint: var(--ran-color-text-disabled, var(--ran-gray-700, #71717a));
+    --rule: var(--ran-color-border-secondary, var(--ran-gray-300, #2c2c32));
+    --rule-strong: var(--ran-color-border, var(--ran-gray-400, #26262b));
+    --accent: var(--ran-color-primary, var(--ran-gray-1000, #ededef));
+    --accent-hover: var(--ran-color-primary-hover, var(--ran-gray-900, #d4d4d8));
+    --accent-wash: var(--ran-color-bg-hover, var(--ran-gray-200, #232328));
+    --link: var(--ran-color-link, var(--ran-blue-900, #5b9dff));
+    color-scheme: dark;
+  }
+}
+
+:root[data-ran-theme='dark'] {
+  --bg: var(--ran-color-bg, var(--ran-background-100, #0a0a0b));
+  --bg-soft: var(--ran-color-bg-subtle, var(--ran-background-200, #111113));
+  --bg-code: var(--ran-color-bg-muted, var(--ran-gray-100, #1c1c20));
+  --fg: var(--ran-color-text, var(--ran-gray-1000, #ededef));
+  --fg-muted: var(--ran-color-text-secondary, var(--ran-gray-900, #a1a1aa));
+  --fg-faint: var(--ran-color-text-disabled, var(--ran-gray-700, #71717a));
+  --rule: var(--ran-color-border-secondary, var(--ran-gray-300, #2c2c32));
+  --rule-strong: var(--ran-color-border, var(--ran-gray-400, #26262b));
+  --accent: var(--ran-color-primary, var(--ran-gray-1000, #ededef));
+  --accent-hover: var(--ran-color-primary-hover, var(--ran-gray-900, #d4d4d8));
+  --accent-wash: var(--ran-color-bg-hover, var(--ran-gray-200, #232328));
+  --link: var(--ran-color-link, var(--ran-blue-900, #5b9dff));
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* Anchored headings must clear the sticky header instead of hiding under it. */
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--type-copy-1);
+  line-height: var(--type-copy-1-leading);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The surfaces the browser draws still belong to the site: selection and the caret take
+   its own colours instead of the platform's blue. */
+::selection {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+input,
+textarea {
+  caret-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/*
+ * Chrome links are not underlined; prose links are, and say so themselves.
+ *
+ * Without this base the UA default applies and every button-shaped link in the page
+ * furniture renders underlined — which is how the home page's two call-to-action pills
+ * shipped with a line through their labels. The nav, sidebar and pager each used to
+ * turn it off individually, which is the shape of a missing base rule.
+ */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/*
+ * Visually hidden until focused.
+ *
+ * Not `left: -9999px`: in a right-to-left document the origin flips, so a far-negative
+ * offset extends the scrollable area instead of leaving it — the Persian pages scrolled
+ * 10,000px sideways because of this one rule. Clipping takes it out of the layout in
+ * both directions.
+ */
+.skip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  inset-inline-start: 16px;
+  top: 8px;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  padding: 12px 16px;
+  overflow: visible;
+  clip-path: none;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+}
+
+/*
+ * Docs glass pigments. They stay fixed: specular white must not flip with the
+ * theme, and this cool plate is the site atmosphere, not the control frost in
+ * --ran-surface-glass-* and not a --ran-color-* role.
+ */
+:root {
+  --glass-white: #ffffff; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-black: #000000; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-ink: #1c3056; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-night: #090b11; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-inset-cool: #6e8cb9; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-plate: #eef3fa; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-rim-tint: #b7cef0; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-depth-ink: #9eb6de; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-inset-side: #8ca5c8; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-glow-night: #3a64b2; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-glow-dusk: #62488c; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-glow-tide: #28646e; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-night-top: #0d1119; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-night-bottom: #10141c; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-blue: #78a0dc; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-grid: #8caadc; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-night-blue: #466eaa; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-night-lilac: #785082; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-night-0: #141820; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-night-1: #12141a; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-night-2: #16121c; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-sky: #e3eaf3; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-glow-sky: #769edc; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-glow-lilac: #948ac6; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-glow-mist: #82afc6; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-sky-top: #e8eef6; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-sky-mid: #e5e8f1; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-sky-bottom: #e9eef5; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-slate: #1a2030; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-rim-night: #8aa4d4; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-spot: #283c64; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-hatch: #5a78aa; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-wash: #78aae6; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-blush: #b496c8; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-0: #e4ebf5; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-1: #efeaf4; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+  --glass-demo-2: #e8ebf2; /* design-ok: bare-colour fixed glass pigment, not theme ink */
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+/*
+ * Solid Graphite chrome is opaque and flat. Glass must read as a different
+ * surface language — do not put blur on the solid header or the two styles collapse.
+ */
+.site-header {
+  position: sticky;
+  top: 0;
+  /*
+   * Above page glass plates (hero-live backdrop-filter, sidebar). Menus hang below the
+   * bar as absolute children; a lower z-index lets those plates paint over the list.
+   * Search dialog stays at 50; portaled r-dropdown uses --ran-z-dropdown (1100).
+   */
+  z-index: 40;
+  height: var(--header-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+/*
+ * Liquid glass (Apple WWDC25): chrome floats ABOVE content as Regular glass.
+ * No glass-on-glass; content stays readable; solid vs glass must be obvious.
+ */
+:root[data-ran-surface='glass'] {
+  /* Floating capsule + sidebar inset need more room than the flat 60px strip. */
+  --header-h: 72px;
+  --glass-chrome-radius: 20px;
+  --glass-control-radius: 999px;
+  --glass-ease: var(--ran-motion-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
+  --glass-duration: var(--ran-motion-duration-fast, 160ms);
+  /* Shared Regular glass recipe — clearer plate, cool rim, soft depth. */
+  --glass-fill: color-mix(in srgb, var(--glass-plate) 22%, transparent);
+  --glass-fill-strong: color-mix(in srgb, var(--glass-white) 30%, transparent);
+  --glass-rim: color-mix(in srgb, var(--glass-white) 78%, transparent);
+  --glass-rim-cool: color-mix(in srgb, var(--glass-rim-tint) 45%, transparent);
+  --glass-specular: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--glass-white) 72%, transparent) 0%,
+    color-mix(in srgb, var(--glass-white) 18%, transparent) 32%,
+    color-mix(in srgb, var(--glass-white) 2%, transparent) 58%,
+    transparent 72%
+  );
+  --glass-depth:
+    0 0 0 0.5px color-mix(in srgb, var(--glass-depth-ink) 35%, transparent),
+    0 1px 0 color-mix(in srgb, var(--glass-white) 70%, transparent),
+    0 8px 20px -12px color-mix(in srgb, var(--glass-ink) 28%, transparent),
+    0 22px 48px -24px color-mix(in srgb, var(--glass-ink) 34%, transparent);
+  --glass-inset:
+    inset 0 1.5px 0 color-mix(in srgb, var(--glass-white) 92%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--glass-inset-cool) 14%, transparent),
+    inset 1px 0 0 color-mix(in srgb, var(--glass-white) 35%, transparent),
+    inset -1px 0 0 color-mix(in srgb, var(--glass-inset-side) 10%, transparent);
+  /* Library overlays (r-dropdown / select menus) share the site overlay recipe. */
+  --ran-surface-glass-overlay-blur: 28px;
+  --ran-surface-glass-overlay-fill: var(--glass-fill-strong);
+  --ran-surface-glass-overlay-specular: var(--glass-specular);
+  --ran-surface-glass-overlay-border: var(--glass-rim);
+  --ran-surface-glass-overlay-shadow: var(--glass-depth), var(--glass-inset);
+}
+
+:root[data-ran-surface='glass'] body {
+  /* Cool mist, not candy blobs — glass needs quiet atmosphere to look expensive. */
+  background-color: var(--glass-sky);
+  background-image:
+    radial-gradient(
+      ellipse 85% 55% at 8% -14%,
+      color-mix(in srgb, var(--glass-glow-sky) 38%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 70% 48% at 92% 0%,
+      color-mix(in srgb, var(--glass-glow-lilac) 22%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 55% 40% at 42% 110%,
+      color-mix(in srgb, var(--glass-glow-mist) 16%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(180deg, var(--glass-sky-top) 0%, var(--glass-sky-mid) 48%, var(--glass-sky-bottom) 100%);
+  background-attachment: fixed;
+}
+:root[data-ran-theme='dark'][data-ran-surface='glass'] body {
+  background-color: var(--glass-night);
+  background-image:
+    radial-gradient(
+      ellipse 85% 55% at 8% -14%,
+      color-mix(in srgb, var(--glass-glow-night) 42%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 70% 48% at 92% 0%,
+      color-mix(in srgb, var(--glass-glow-dusk) 28%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 55% 40% at 42% 110%,
+      color-mix(in srgb, var(--glass-glow-tide) 18%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(180deg, var(--glass-night-top) 0%, var(--glass-night) 48%, var(--glass-night-bottom) 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-ran-theme='light']):not([data-ran-theme='dark'])[data-ran-surface='glass'] body {
+    background-color: var(--glass-night);
+    background-image:
+      radial-gradient(
+        ellipse 85% 55% at 8% -14%,
+        color-mix(in srgb, var(--glass-glow-night) 42%, transparent),
+        transparent 62%
+      ),
+      radial-gradient(
+        ellipse 70% 48% at 92% 0%,
+        color-mix(in srgb, var(--glass-glow-dusk) 28%, transparent),
+        transparent 58%
+      ),
+      radial-gradient(
+        ellipse 55% 40% at 42% 110%,
+        color-mix(in srgb, var(--glass-glow-tide) 18%, transparent),
+        transparent 55%
+      ),
+      linear-gradient(180deg, var(--glass-night-top) 0%, var(--glass-night) 48%, var(--glass-night-bottom) 100%);
+  }
+}
+
+:root[data-ran-theme='dark'][data-ran-surface='glass'],
+:root:not([data-ran-theme='light'])[data-ran-surface='glass'] {
+  --glass-fill: color-mix(in srgb, var(--glass-slate) 48%, transparent);
+  --glass-fill-strong: color-mix(in srgb, var(--glass-white) 14%, transparent);
+  --glass-rim: color-mix(in srgb, var(--glass-white) 20%, transparent);
+  --glass-rim-cool: color-mix(in srgb, var(--glass-rim-night) 28%, transparent);
+  --glass-specular: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--glass-white) 16%, transparent) 0%,
+    color-mix(in srgb, var(--glass-white) 4%, transparent) 38%,
+    transparent 62%
+  );
+  --glass-depth:
+    0 1px 0 color-mix(in srgb, var(--glass-white) 8%, transparent),
+    0 14px 36px -14px color-mix(in srgb, var(--glass-black) 55%, transparent),
+    0 28px 56px -28px color-mix(in srgb, var(--glass-black) 40%, transparent);
+  --glass-inset:
+    inset 0 1px 0 color-mix(in srgb, var(--glass-white) 20%, transparent),
+    inset 0 -0.5px 0 color-mix(in srgb, var(--glass-black) 35%, transparent),
+    inset 0 0 0 0.5px color-mix(in srgb, var(--glass-white) 8%, transparent);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-ran-theme='dark'])[data-ran-surface='glass'] {
+    --glass-fill: color-mix(in srgb, var(--glass-plate) 22%, transparent);
+    --glass-fill-strong: color-mix(in srgb, var(--glass-white) 30%, transparent);
+    --glass-rim: color-mix(in srgb, var(--glass-white) 78%, transparent);
+    --glass-rim-cool: color-mix(in srgb, var(--glass-rim-tint) 45%, transparent);
+    --glass-specular: linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--glass-white) 72%, transparent) 0%,
+      color-mix(in srgb, var(--glass-white) 18%, transparent) 32%,
+      color-mix(in srgb, var(--glass-white) 2%, transparent) 58%,
+      transparent 72%
+    );
+    --glass-depth:
+      0 0 0 0.5px color-mix(in srgb, var(--glass-depth-ink) 35%, transparent),
+      0 1px 0 color-mix(in srgb, var(--glass-white) 70%, transparent),
+      0 8px 20px -12px color-mix(in srgb, var(--glass-ink) 28%, transparent),
+      0 22px 48px -24px color-mix(in srgb, var(--glass-ink) 34%, transparent);
+    --glass-inset:
+      inset 0 1.5px 0 color-mix(in srgb, var(--glass-white) 92%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--glass-inset-cool) 14%, transparent),
+      inset 1px 0 0 color-mix(in srgb, var(--glass-white) 35%, transparent),
+      inset -1px 0 0 color-mix(in srgb, var(--glass-inset-side) 10%, transparent);
+  }
+}
+
+/* Shell is clear; the inner bar is the single Regular glass plate. */
+:root[data-ran-surface='glass'] .site-header {
+  height: var(--header-h);
+  padding: 12px var(--pad) 0;
+  overflow: visible;
+  background: transparent;
+  border-bottom: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+:root[data-ran-surface='glass'] .site-header__inner {
+  /*
+   * Frost lives on ::before, not on this box. backdrop-filter on the same element as
+   * chrome menus (portaled r-select panels) need overflow visible — frost on this box
+   * would clip them under the hero. Children keep overflow: visible and paint above the plate.
+   */
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+  height: 50px;
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: 0 8px 0 12px;
+  gap: 4px;
+  border: 1px solid transparent;
+  border-radius: var(--glass-chrome-radius);
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+:root[data-ran-surface='glass'] .site-header__inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  border: 1px solid var(--glass-rim);
+  background: var(--glass-specular), var(--glass-fill);
+  -webkit-backdrop-filter: blur(36px) saturate(190%) brightness(1.06);
+  backdrop-filter: blur(36px) saturate(190%) brightness(1.06);
+  box-shadow: var(--glass-depth), var(--glass-inset);
+  pointer-events: none;
+}
+:root[data-ran-surface='glass'] .site-header__inner > * {
+  position: relative;
+  z-index: 1;
+}
+:root[data-ran-surface='glass'] .wordmark {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 10px;
+  letter-spacing: -0.03em;
+  transition: background var(--glass-duration) var(--glass-ease);
+}
+:root[data-ran-surface='glass'] .wordmark:hover {
+  background: var(--glass-fill-strong);
+}
+
+:root[data-ran-surface='glass'] .sidebar {
+  top: var(--header-h);
+  background: var(--glass-specular), var(--glass-fill);
+  -webkit-backdrop-filter: blur(26px) saturate(175%) brightness(1.04);
+  backdrop-filter: blur(26px) saturate(175%) brightness(1.04);
+  border-inline-end: none;
+  box-shadow: var(--glass-inset);
+  scrollbar-color: color-mix(in srgb, var(--fg-muted) 38%, transparent) transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+  :root[data-ran-surface='glass'] .sidebar::-webkit-scrollbar {
+    width: 6px;
+  }
+  :root[data-ran-surface='glass'] .sidebar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  :root[data-ran-surface='glass'] .sidebar::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--fg-muted) 32%, transparent);
+    border-radius: var(--ran-radius-full);
+  }
+}
+
+/*
+ * Interactive states on glass must still pass the guide: hover ≠ selected, and state is
+ * never colour alone. Against frosted chrome a faint wash disappears — use opaque chips
+ * for hover, denser chips + weight (and the sidebar rail) for the current page.
+ */
+/*
+ * Light glass: hover is a quiet ink wash; selected is a brighter frost lift + weight —
+ * darkening the chip reads as Graphite, not liquid glass. Dark glass stays on white
+ * vibrancy, selected a step denser than hover. No rim or drop shadow on either.
+ */
+:root[data-ran-surface='glass'] {
+  /*
+   * Pin interactive washes on the glass root so site chrome and portaled menus agree
+   * even when the Vite-bundled ranui.css lags a token rebuild. Values match
+   * packages/ranui/theme/tokens.less (light) / dark.less.
+   */
+  --ran-surface-glass-hover: color-mix(in srgb, var(--ran-gray-1000, var(--glass-ink)) 8%, transparent);
+  --ran-surface-glass-selected: color-mix(in srgb, var(--ran-gray-100, var(--glass-white)) 58%, transparent);
+  --glass-hover: var(--ran-surface-glass-hover);
+  --glass-selected: var(--ran-surface-glass-selected);
+}
+:root[data-ran-theme='dark'][data-ran-surface='glass'] {
+  --ran-surface-glass-hover: color-mix(in srgb, var(--ran-gray-1000, var(--glass-white)) 18%, transparent);
+  --ran-surface-glass-selected: color-mix(in srgb, var(--ran-gray-1000, var(--glass-white)) 28%, transparent);
+  --glass-hover: var(--ran-surface-glass-hover);
+  --glass-selected: var(--ran-surface-glass-selected);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-ran-theme='light']):not([data-ran-theme='dark'])[data-ran-surface='glass'] {
+    --ran-surface-glass-hover: color-mix(in srgb, var(--ran-gray-1000, var(--glass-white)) 18%, transparent);
+    --ran-surface-glass-selected: color-mix(in srgb, var(--ran-gray-1000, var(--glass-white)) 28%, transparent);
+    --glass-hover: var(--ran-surface-glass-hover);
+    --glass-selected: var(--ran-surface-glass-selected);
+  }
+}
+
+/* Controls on the glass bar: vibrancy fills — not a second blur plate. */
+:root[data-ran-surface='glass'] .nav {
+  /* design-ok: spacing-scale hairline between capsule links, under the 4px step */
+  gap: 1px;
+}
+:root[data-ran-surface='glass'] .nav__link {
+  border-radius: var(--glass-control-radius);
+  border: 1px solid transparent;
+  /* Same 32× box as language / search / selects — hover fill height must match. */
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  transition:
+    background var(--glass-duration) var(--glass-ease),
+    color var(--glass-duration) var(--glass-ease),
+    border-color var(--glass-duration) var(--glass-ease),
+    box-shadow var(--glass-duration) var(--glass-ease);
+}
+:root[data-ran-surface='glass'] .nav__link:hover {
+  /* Wash only — no second rim inside the glass plate. */
+  background: var(--glass-hover);
+  color: var(--fg);
+  border-color: transparent;
+  box-shadow: none;
+}
+:root[data-ran-surface='glass'] .nav__link[aria-current='page'] {
+  color: var(--fg);
+  font-weight: 600;
+  background: var(--glass-selected);
+  border-color: transparent;
+  /* One soft specular — material, not a Graphite inset stack. */
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-white) 70%, transparent);
+}
+:root[data-ran-surface='glass'] .header-tools {
+  margin-inline-start: auto;
+}
+/* Utilities stay ghost on the plate — icon / label carry the affordance (no chevron). */
+:root[data-ran-surface='glass'] .search-open,
+:root[data-ran-surface='glass'] .header-github {
+  position: relative;
+  border-radius: var(--glass-control-radius);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  transition:
+    background var(--glass-duration) var(--glass-ease),
+    border-color var(--glass-duration) var(--glass-ease),
+    box-shadow var(--glass-duration) var(--glass-ease);
+}
+/* Quiet spine between primary nav and the utility cluster. */
+:root[data-ran-surface='glass'] .search-open::before {
+  content: '';
+  position: absolute;
+  inset-block: 8px;
+  inset-inline-start: -12px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in srgb, var(--fg) 12%, transparent) 35%,
+    color-mix(in srgb, var(--fg) 12%, transparent) 65%,
+    transparent
+  );
+  pointer-events: none;
+}
+:root[data-ran-surface='glass'] .search-open:hover,
+:root[data-ran-surface='glass'] .header-github:hover {
+  background: var(--glass-hover);
+  border-color: transparent;
+}
+:root[data-ran-surface='glass'] .search-open__kbd {
+  border-radius: 6px;
+  background: transparent;
+  border-color: color-mix(in srgb, var(--fg-muted) 28%, transparent);
+  color: var(--fg-muted);
+}
+:root[data-ran-theme='dark'][data-ran-surface='glass'] .search-open:hover,
+:root[data-ran-theme='dark'][data-ran-surface='glass'] .header-github:hover {
+  background: var(--glass-hover);
+  border-color: transparent;
+}
+:root[data-ran-theme='dark'][data-ran-surface='glass'] .nav__link:hover {
+  background: var(--glass-hover);
+  border-color: transparent;
+  box-shadow: none;
+}
+:root[data-ran-theme='dark'][data-ran-surface='glass'] .nav__link[aria-current='page'] {
+  background: var(--glass-selected);
+  border-color: transparent;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-white) 18%, transparent);
+}
+:root[data-ran-surface='glass'] .header-primary {
+  /* Product links stay a tight capsule on the glass plate. */
+  gap: 4px;
+}
+:root[data-ran-surface='glass'] .header-tools,
+:root[data-ran-surface='glass'] .header-utils,
+:root[data-ran-surface='glass'] .appearance {
+  /* Same 8px chrome rhythm as Graphite — language / theme / surface are peers. */
+  gap: 8px;
+}
+:root[data-ran-surface='glass'] .hu__hover {
+  background: var(--glass-hover);
+  border-radius: var(--glass-control-radius);
+}
+:root[data-ran-surface='glass'] .header-primary[data-hover-fill] .wordmark:hover,
+:root[data-ran-surface='glass'] .header-primary[data-hover-fill] .nav__link:hover,
+:root[data-ran-surface='glass'] .header-tools[data-hover-fill] .search-open:hover,
+:root[data-ran-surface='glass'] .header-tools[data-hover-fill] .header-github:hover {
+  /* Sliding pill owns the wash; controls stay rimless. */
+  background: transparent;
+}
+:root[data-ran-surface='glass'] .header-utils .lang-switch,
+:root[data-ran-surface='glass'] .appearance .theme-switch,
+:root[data-ran-surface='glass'] .appearance .surface-switch {
+  /* Same ghost triggers as Graphite — the outer plate is already the glass. */
+  --ran-theme-switch-background: transparent;
+  --ran-surface-switch-background: transparent;
+  --ran-theme-switch-border-color: transparent;
+  --ran-surface-switch-border-color: transparent;
+  --ran-theme-switch-radius: var(--glass-control-radius);
+  --ran-surface-switch-radius: var(--glass-control-radius);
+  --ran-theme-switch-trigger-min-height: 32px;
+  --ran-surface-switch-trigger-min-height: 32px;
+  --ran-theme-switch-width: fit-content;
+  --ran-surface-switch-width: fit-content;
+  --ran-select-background-color: transparent;
+  --ran-select-border: 1px solid transparent;
+  --ran-select-border-radius: var(--glass-control-radius);
+  --ran-select-hover-border: 1px solid transparent;
+  --ran-select-focus-border: 1px solid transparent;
+  /* Match Graphite + search: muted idle ink; glass wash on hover (not Graphite grey). */
+  --ran-select-color: var(--fg-muted);
+  --ran-select-hover-background-color: var(--glass-hover);
+  --ran-select-icon-color: var(--fg-muted);
+}
+/*
+ * Theme/surface portaled panels use dropdownclass=ran-chrome-menu (vars on .appearance
+ * do not reach body). Set vars on the items: slotted nodes inherit from the flat-tree
+ * slot, so host-only vars on r-dropdown may not reach the item shadow. Match language:
+ * weight for selected, no check. Forms keep the library check.
+ */
+r-dropdown.ran-chrome-menu r-dropdown-item {
+  --ran-dropdown-option-selected-check-display: none;
+  --ran-dropdown-option-selected-font-weight: 600;
+  --ran-dropdown-option-selected-padding-inline-end: var(--ran-space-3, 12px);
+}
+/* Glass chrome is already dense — icon + kbd is enough; label fights the selects. */
+:root[data-ran-surface='glass'] .search-open__text,
+:root[data-ran-surface='glass'] .header-github__text {
+  display: none;
+}
+:root[data-ran-surface='glass'] .search-open,
+:root[data-ran-surface='glass'] .header-github {
+  min-width: 0;
+  height: 32px;
+  /* Same 12px insets as language / theme / surface triggers — one utility rhythm. */
+  padding: 0 12px;
+  gap: 8px;
+}
+
+/*
+ * Transient panels — one overlay language via library tokens (glass root remaps
+ * --ran-surface-glass-overlay-* to the site recipe above). Same path as r-dropdown frost.
+ */
+:root[data-ran-surface='glass'] .search {
+  background: var(--ran-surface-glass-overlay-specular), var(--ran-surface-glass-overlay-fill);
+  -webkit-backdrop-filter: blur(var(--ran-surface-glass-overlay-blur, 28px)) saturate(180%);
+  backdrop-filter: blur(var(--ran-surface-glass-overlay-blur, 28px)) saturate(180%);
+  border: 1px solid var(--ran-surface-glass-overlay-border, var(--glass-rim));
+  border-radius: 16px;
+  box-shadow: var(--ran-surface-glass-overlay-shadow, var(--glass-depth), var(--glass-inset));
+}
+/* Radius only — fill/blur/shadow already come from library overlay frost + token remap. */
+:root[data-ran-surface='glass'] r-dropdown:not([surface='solid'])::part(dropdown) {
+  border-radius: 16px;
+}
+
+/* Reading column: solid enough to read; quieter plate so chrome stays the hero. */
+:root[data-ran-surface='glass'] .doc {
+  margin-block: 4px 28px;
+  padding: 32px 32px 96px;
+  background: color-mix(in srgb, var(--ran-color-bg, var(--bg)) 88%, transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--glass-white) 32%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--glass-white) 55%, transparent),
+    0 16px 40px -28px color-mix(in srgb, var(--glass-ink) 24%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--glass-white) 60%, transparent);
+}
+:root[data-ran-theme='dark'][data-ran-surface='glass'] .doc {
+  background: color-mix(in srgb, var(--ran-color-bg, var(--bg)) 90%, transparent);
+  border-color: color-mix(in srgb, var(--glass-white) 10%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--glass-white) 6%, transparent),
+    0 18px 44px -28px color-mix(in srgb, var(--glass-black) 48%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--glass-white) 8%, transparent);
+}
+:root[data-ran-surface='glass'] .doc:has(> .landing) {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+:root[data-ran-surface='glass'] .prose {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Outline: quieter than header/sidebar — secondary chrome, not a third hero plate. */
+:root[data-ran-surface='glass'] .toc {
+  margin-block: 8px 16px;
+  padding: 12px 12px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--glass-white) 14%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid color-mix(in srgb, var(--glass-white) 28%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-white) 40%, transparent);
+}
+:root[data-ran-theme='dark'][data-ran-surface='glass'] .toc {
+  background: color-mix(in srgb, var(--glass-white) 5%, transparent);
+  border-color: color-mix(in srgb, var(--glass-white) 10%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-white) 8%, transparent);
+}
+:root[data-ran-surface='glass'] .toc__label {
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+}
+:root[data-ran-surface='glass'] .toc {
+  border-inline-start: none;
+  padding-inline-start: 12px;
+}
+:root[data-ran-surface='glass'] .toc__link {
+  margin-inline: -4px;
+  padding-inline: 8px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  transition:
+    background var(--glass-duration) var(--glass-ease),
+    color var(--glass-duration) var(--glass-ease),
+    border-color var(--glass-duration) var(--glass-ease);
+}
+:root[data-ran-surface='glass'] .toc__link:hover {
+  color: var(--fg);
+  background: var(--glass-hover);
+  border-color: color-mix(in srgb, var(--glass-white) 40%, transparent);
+}
+:root[data-ran-surface='glass'] .toc__link[data-active] {
+  color: var(--fg);
+  font-weight: 600;
+  background: var(--glass-selected);
+  border-color: transparent;
+  box-shadow: none;
+}
+:root[data-ran-surface='glass'] .mobile-toc {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/*
+ * Sidebar: Graphite keeps current = rail + weight (hover owns the fill). On glass the
+ * frosted plate swallows a thin rail, so current also gets a denser translucent wash —
+ * distinct from hover by opacity and weight, without a rim that reads as solid chrome.
+ */
+:root[data-ran-surface='glass'] .sb__link,
+:root[data-ran-surface='glass'] .sb__label {
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+:root[data-ran-surface='glass'] .sb__link:hover {
+  color: var(--fg);
+  background: var(--glass-hover);
+}
+:root[data-ran-surface='glass'] .sb__hover {
+  border-radius: 8px;
+  background: var(--glass-hover);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-white) 55%, transparent);
+}
+:root[data-ran-surface='glass'] .sb__link[aria-current='page'] {
+  border-radius: 8px;
+  color: var(--fg);
+  font-weight: 600;
+  background: var(--glass-selected);
+  border-color: transparent;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-white) 70%, transparent);
+}
+:root[data-ran-theme='dark'][data-ran-surface='glass'] .sb__link[aria-current='page'] {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-white) 16%, transparent);
+}
+:root[data-ran-surface='glass'] .sb__list--d1,
+:root[data-ran-surface='glass'] .sb__list--d2 {
+  border-inline-start-color: color-mix(in srgb, var(--rule) 55%, transparent);
+}
+:root[data-ran-surface='glass'] .sb__rail {
+  width: 2px;
+  border-radius: 1px;
+  background: var(--ran-color-primary, var(--fg));
+  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--glass-white) 40%, transparent);
+}
+
+:root[data-ran-surface='glass'] ran-demo:has(+ figure.code) {
+  border-radius: 12px 12px 0 0;
+}
+:root[data-ran-surface='glass'] ran-demo + figure.code {
+  border-radius: 0 0 12px 12px;
+  border-color: color-mix(in srgb, var(--rule) 70%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ran-surface='glass'] .nav__link,
+  :root[data-ran-surface='glass'] .search-open,
+  :root[data-ran-surface='glass'] .header-github,
+  :root[data-ran-surface='glass'] .wordmark {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-ran-surface='glass'] .site-header__inner::before,
+  :root[data-ran-surface='glass'] .sidebar,
+  :root[data-ran-surface='glass'] .toc,
+  :root[data-ran-surface='glass'] .search {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--ran-surface-glass-solid-fallback, var(--ran-color-bg-elevated, var(--bg)));
+    box-shadow: var(--ran-surface-glass-solid-shadow, none);
+  }
+  :root[data-ran-surface='glass'] body {
+    background-image: none;
+    background-color: var(--ran-color-bg, var(--bg));
+  }
+}
+
+/*
+ * Theme + style selects sit as peers — no outer box. Both Graphite and glass use
+ * ghost triggers (borderless at rest); glass only remaps hover wash and radius.
+ */
+/* Wordmark + product links: same sliding hover fill as the trailing tools. */
+.header-primary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  min-width: 0;
+}
+/* Search + chrome utils + GitHub: one tools cluster for a shared hover fill.
+   Order is search → language/theme/surface → GitHub (outbound last). */
+.header-tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* 8px between peers — same step across the trailing tools row. */
+  gap: 8px;
+  flex: none;
+  margin-inline-start: auto;
+}
+/* Language + theme + surface share the same 8px rhythm as search. */
+.header-utils {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  /*
+   * Build-time Declarative Shadow DOM paints the full select chrome inside the
+   * host before upgrade. Without clipping, that shadow content expands
+   * scrollWidth on narrow no-JS loads (layout-audit / drawer specs).
+   * Portaled menus attach to `document.body`, so host overflow does not clip them.
+   */
+  overflow: hidden;
+}
+.appearance {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+.theme-switch,
+.surface-switch {
+  flex: none;
+}
+.header-utils .lang-switch,
+.appearance .theme-switch,
+.appearance .surface-switch {
+  overflow: hidden;
+  max-width: 100%;
+}
+/*
+ * Before the deferred module upgrades the switches, empty hosts collapse and the
+ * language control jumps beside them. Reserve the same trigger footprint as the
+ * upgraded select (32px tall, longest-option floors) with a quiet ghost shell —
+ * no second hover grey; this is a static pre-upgrade plate only.
+ * Skip `[data-ran-dsd]`: closed Declarative Shadow DOM already paints the trigger.
+ */
+.appearance .theme-switch:not(:defined):not([data-ran-dsd]),
+.appearance .surface-switch:not(:defined):not([data-ran-dsd]) {
+  display: inline-block;
+  box-sizing: border-box;
+  height: 32px;
+  min-height: 32px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  vertical-align: middle;
+}
+.appearance .theme-switch:not(:defined):not([data-ran-dsd]) {
+  /* Hug the current label; panel min-width covers longer options. */
+  min-width: 4.5rem;
+}
+.appearance .surface-switch:not(:defined):not([data-ran-dsd]) {
+  min-width: 5.5rem;
+}
+:root[data-ran-surface='glass'] .header-utils .lang-switch:not(:defined):not([data-ran-dsd]),
+:root[data-ran-surface='glass'] .appearance .theme-switch:not(:defined):not([data-ran-dsd]),
+:root[data-ran-surface='glass'] .appearance .surface-switch:not(:defined):not([data-ran-dsd]) {
+  border-radius: var(--glass-control-radius, 10px);
+}
+@media (max-width: 720px) {
+  .appearance .theme-switch:not(:defined):not([data-ran-dsd]) {
+    min-width: 6rem;
+  }
+}
+/*
+ * No-JS / very narrow: a 6rem FOUC plate plus search and language overflows 320px
+ * (layout-audit). Keep a 32px square shell so the row does not jump when the
+ * deferred module upgrades, without claiming the longest-option floor.
+ */
+@media (max-width: 480px) {
+  .appearance .theme-switch:not(:defined):not([data-ran-dsd]) {
+    min-width: 32px;
+    width: 32px;
+  }
+}
+.appearance .theme-switch,
+.appearance .surface-switch {
+  --ran-theme-switch-background: transparent;
+  --ran-surface-switch-background: transparent;
+  --ran-theme-switch-border-color: transparent;
+  --ran-surface-switch-border-color: transparent;
+  --ran-theme-switch-radius: 5px;
+  --ran-surface-switch-radius: 5px;
+  --ran-theme-switch-trigger-min-height: 32px;
+  --ran-surface-switch-trigger-min-height: 32px;
+  --ran-theme-switch-font-size: var(--type-label-1);
+  --ran-surface-switch-font-size: var(--type-label-1);
+  /*
+   * Hug the current label so header peers share one visual rhythm. Longer options
+   * (System / Liquid glass) size the portaled panel via ::part(dropdown) min-width
+   * instead of padding empty space into every trigger.
+   *
+   * Spacing strategy: one 8px box gap + 12px trigger insets for every peer. Do not
+   * kern gaps by label length — short labels (Light) must not keep the 80px select
+   * floor or the empty pad reads as a wider gap before Graphite.
+   */
+  --ran-theme-switch-width: fit-content;
+  --ran-theme-switch-min-width: 0;
+  --ran-theme-switch-max-width: none;
+  --ran-surface-switch-width: fit-content;
+  --ran-surface-switch-min-width: 0;
+  --ran-surface-switch-max-width: none;
+  /* Pierce into the inner r-select :host min-width (theme/surface wrap a select). */
+  --ran-select-min-width: 0;
+  --ran-select-item-left: 12px;
+  --ran-select-item-right: 12px;
+  --ran-select-icon-inset-inline-end: 8px;
+  /* Header menus open on hover — drop the chevron; label alone is the affordance. */
+  --ran-select-icon-display: none;
+  /* Select hover/focus inherit into the shadow tree. */
+  --ran-select-hover-border: 1px solid transparent;
+  --ran-select-hover-background-color: var(--bg-soft);
+  --ran-select-focus-border: 1px solid transparent;
+  --ran-select-color: var(--fg-muted);
+  /* Match language trigger weight. */
+  --ran-select-font-weight: 400;
+  --ran-select-icon-color: var(--fg-muted);
+  /* Same soft pill feedback as language and sidebar rows (design: hover ≤100ms). */
+  --ran-select-transition:
+    background-color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease),
+    color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease),
+    border-color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease);
+}
+/*
+ * Surface lives beside theme once the header has room for both. Below ~1100px the
+ * product nav, search and language control already fill the row — keep only theme.
+ * (Hiding it also stops 320px layout from overflowing by ~125px.)
+ */
+@media (max-width: 1099px) {
+  /* Match :not(:defined) specificity so the FOUC plate cannot keep the row open. */
+  .appearance .surface-switch,
+  .appearance .surface-switch:not(:defined),
+  .appearance .surface-switch:not(:defined):not([data-ran-dsd]) {
+    display: none;
+  }
+}
+/*
+ * Surface already hides below 1100px, so the utility cluster is search + language +
+ * theme only. Keep the same 8px peer gap as desktop — hug triggers leave enough room
+ * at 320 without tightening the rhythm.
+ */
+/* One fill slides between header tools — same motion language as `.sb__hover`. */
+.hu__hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: 5px;
+  background: var(--bg-soft);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  /* Transform/size only — opacity snaps (same contract as menubar / select wash). */
+  transition:
+    transform var(--ran-motion-duration-slow) var(--ran-motion-ease-standard),
+    width var(--ran-motion-duration-slow) var(--ran-motion-ease-standard),
+    height var(--ran-motion-duration-slow) var(--ran-motion-ease-standard);
+}
+.hu__hover[data-instant] {
+  transition: none;
+}
+.header-primary > :not(.hu__hover),
+.header-tools > :not(.hu__hover) {
+  position: relative;
+  z-index: 1;
+}
+.header-primary[data-hover-fill] .wordmark:hover,
+.header-primary[data-hover-fill] .nav__link:hover,
+.header-tools[data-hover-fill] .search-open:hover,
+.header-tools[data-hover-fill] .header-github:hover {
+  background: transparent;
+}
+.header-tools[data-hover-fill] .header-utils .lang-switch,
+.header-tools[data-hover-fill] .appearance .theme-switch,
+.header-tools[data-hover-fill] .appearance .surface-switch {
+  --ran-select-hover-background-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hu__hover {
+    transition: none;
+  }
+}
+.site-header__inner {
+  height: 100%;
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  display: flex;
+  align-items: center;
+  /* Tight within the utility cluster; search's auto margin separates nav from tools. */
+  gap: 8px;
+}
+
+.wordmark {
+  font-family: var(--font-mono);
+  font-size: var(--type-heading-4);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  text-decoration: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 5px;
+  transition: background-color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease);
+}
+.wordmark:hover {
+  background: var(--bg-soft);
+}
+
+/*
+ * The gap goes between the navigation and the controls, not straight after the wordmark.
+ * `margin-inline-end: auto` on the wordmark pushed everything else against the right edge
+ * and left ~800px of nothing beside the logo — the nav read as belonging to the search box
+ * rather than to the site.
+ */
+/* `.header-tools` owns the trailing margin; search no longer pushes alone. */
+
+.nav {
+  display: none;
+  gap: 4px;
+}
+.nav__link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  /* Match header tools (32px) so left/right hover fills share one height. */
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 5px;
+  /* Same ink as body; wordmark leads by weight (600), not by washed-out nav. */
+  color: var(--fg);
+  font-weight: 400;
+  text-decoration: none;
+  font-size: var(--type-label-1);
+  white-space: nowrap;
+  transition:
+    background-color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease),
+    color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease);
+}
+/* Lowercase beside the lowercase product names; root DESIGN.md records the exception.
+   Header only, and not German, where lowercasing a noun is a spelling mistake. */
+:root:not(:lang(de)) .site-header .nav__link {
+  text-transform: lowercase;
+}
+.nav__link:hover {
+  color: var(--fg);
+  background: var(--bg-soft);
+}
+.nav__link[aria-current='page'] {
+  color: var(--fg);
+  font-weight: 600;
+  background: transparent;
+}
+
+/* Language is an r-select peer of theme/surface — same chrome recipe. */
+.header-utils .lang-switch {
+  flex: none;
+  width: fit-content;
+  min-width: 0;
+  --ran-select-min-width: 0;
+  --ran-select-min-height: 32px;
+  --ran-select-font-size: var(--type-label-1);
+  --ran-select-border-radius: 5px;
+  --ran-select-background-color: transparent;
+  --ran-select-border: 1px solid transparent;
+  --ran-select-item-left: 12px;
+  --ran-select-item-right: 12px;
+  --ran-select-icon-display: none;
+  --ran-select-hover-border: 1px solid transparent;
+  --ran-select-hover-background-color: var(--bg-soft);
+  --ran-select-focus-border: 1px solid transparent;
+  --ran-select-color: var(--fg-muted);
+  --ran-select-font-weight: 400;
+  --ran-select-icon-color: var(--fg-muted);
+  --ran-select-transition:
+    background-color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease),
+    color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease),
+    border-color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease);
+}
+.header-utils .lang-switch:not(:defined):not([data-ran-dsd]) {
+  display: inline-block;
+  box-sizing: border-box;
+  height: 32px;
+  min-height: 32px;
+  min-width: 3.5rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  vertical-align: middle;
+}
+@media (max-width: 480px) {
+  .header-utils .lang-switch:not(:defined):not([data-ran-dsd]) {
+    min-width: 32px;
+    width: 32px;
+  }
+}
+/*
+ * Language / theme / surface chrome menus: soft enter/exit from idle.
+ * Width is owned by r-select (trigger floor + content, locked in px). Do not
+ * force `::part(dropdown) { width: 100% }` here — that looped with overflow-y
+ * and clipped longer labels (“Liquid glass”). Hosts only cap height.
+ * Horizontal hops: `<r-menubar>` shared viewport (shell morph + directional
+ * content slide; native `ran-chrome-menu` portals are suppressed while open).
+ */
+r-dropdown.ran-chrome-menu {
+  --ran-dropdown-animation-duration: 0.28s;
+  --ran-dropdown-animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  max-height: calc(100dvh - var(--header-h, 60px) - var(--pad, 16px));
+  /* Y scroll only when the short-viewport cap hits; X must not clip labels. */
+  overflow-x: visible;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+r-dropdown.ran-chrome-menu::part(dropdown) {
+  /* Let the library’s --ran-dropdown-width (max-content → 100% after lock) win. */
+  max-height: inherit;
+  box-sizing: border-box;
+}
+
+/* ── Drawer (no script) ──────────────────────────────────────────────────── */
+
+.drawer__toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.drawer__toggle:focus-visible + .drawer__button {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.mobile-nav {
+  display: grid;
+  gap: var(--ran-space-1);
+  padding-block-end: var(--ran-space-4);
+  margin-block-end: var(--ran-space-4);
+  border-block-end: 1px solid var(--rule);
+}
+.mobile-nav .nav__link {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: 44px;
+  padding-block: 10px;
+}
+.drawer__button {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex: none;
+}
+.drawer__button span {
+  display: block;
+  height: 2px;
+  background: var(--fg-muted);
+  border-radius: 1px;
+}
+.drawer__button:hover {
+  background: var(--bg-soft);
+}
+.drawer__scrim {
+  display: none;
+}
+
+/* ── Search ──────────────────────────────────────────────────────────────── */
+
+.search-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 32px;
+  min-height: 32px;
+  /* Match language / select trigger insets — hug content, no 180px dead band. */
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--fg-muted);
+  font: inherit;
+  font-size: var(--type-label-1);
+  cursor: pointer;
+  flex: none;
+  transition:
+    background-color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease),
+    color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease),
+    border-color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease);
+}
+.search-open:hover {
+  background: var(--bg-soft);
+  border-color: transparent;
+  color: var(--fg);
+}
+.search-open__text {
+  display: none;
+}
+.search-open__kbd {
+  font-family: var(--font-mono);
+  font-size: var(--type-label-3);
+  padding: 0 4px;
+  border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg-muted);
+}
+
+/*
+ * Repository jump — same 32px ghost peer as search. Icon carries the mark on
+ * narrow widths; the word shows beside search's label from 720px up.
+ */
+.header-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--fg-muted);
+  font: inherit;
+  font-size: var(--type-label-1);
+  text-decoration: none;
+  flex: none;
+  transition:
+    background-color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease),
+    color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease),
+    border-color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease);
+}
+.header-github:hover {
+  background: var(--bg-soft);
+  border-color: transparent;
+  color: var(--fg);
+}
+.header-github__icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.header-github__text {
+  display: none;
+}
+
+/*
+ * `display` belongs on `[open]`, not on the dialog itself.
+ *
+ * A `<dialog>` is `display: none` until opened — a flat `display: flex` here overrides
+ * that, so the closed search panel stayed in the layout at the end of the document. It
+ * added 177px of scroll to every page and appeared, floating and unreachable, below the
+ * footer of any full-page capture.
+ */
+.search {
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(70vh, 560px);
+  margin-top: 12vh; /* design-ok: spacing-scale hero clearance is viewport-relative */
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 24px 64px -24px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.search[open] {
+  display: flex;
+  flex-direction: column;
+}
+.search::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+}
+.search__form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.search__input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--type-copy-1);
+  outline: none;
+  transition:
+    border-color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease),
+    background-color var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, ease);
+}
+/*
+ * Search field sits ON the glass panel — vibrancy fill only, never a second blur
+ * (SURFACE: no glass-on-glass). Form inputs in the page stay solid.
+ */
+:root[data-ran-surface='glass'] .search__input {
+  background: color-mix(in srgb, var(--glass-white) 48%, transparent);
+  border-color: color-mix(in srgb, var(--glass-white) 35%, transparent);
+}
+:root[data-ran-surface='glass'] .search__input:focus,
+:root[data-ran-surface='glass'] .search__input:focus-visible {
+  background: color-mix(in srgb, var(--glass-white) 68%, transparent);
+  border-color: var(--glass-rim);
+}
+:root[data-ran-surface='glass'] .search__close {
+  background: color-mix(in srgb, var(--glass-white) 42%, transparent);
+  border-color: color-mix(in srgb, var(--glass-white) 40%, transparent);
+}
+:root[data-ran-surface='glass'] .search-hit:hover,
+:root[data-ran-surface='glass'] .search-hit[data-active] {
+  background: var(--glass-hover);
+}
+:root[data-ran-surface='glass'] .search__form {
+  border-bottom-color: color-mix(in srgb, var(--glass-white) 28%, transparent);
+}
+.search__input::-webkit-search-cancel-button {
+  display: none;
+}
+/* Accent outline is near-black on Graphite and reads as a hard frame — keep a quiet rule. */
+.search__input:focus,
+.search__input:focus-visible {
+  outline: none;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+}
+.search__close {
+  flex: none;
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--bg-soft);
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--type-label-3);
+  cursor: pointer;
+}
+.search__status {
+  margin: 0;
+  padding: 16px;
+  color: var(--fg-muted);
+  font-size: var(--type-copy-2);
+}
+.search__status:empty {
+  display: none;
+}
+.search__results {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.search-hit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  text-decoration: none;
+  color: var(--fg);
+}
+.search-hit:hover,
+.search-hit[data-active] {
+  background: var(--accent-wash);
+}
+.search-hit__title {
+  font-weight: 600;
+  font-size: var(--type-label-1);
+}
+.search-hit__page {
+  font-size: var(--type-label-3);
+  color: var(--fg-muted);
+}
+.search-hit__text {
+  font-size: var(--type-label-2);
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+.search-hit mark {
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (min-width: 720px) {
+  .search-open__text,
+  .header-github__text {
+    display: inline;
+  }
+}
+
+/*
+ * Package facts — one line, the site's own voice.
+ *
+ * This replaced five shields.io images: the only saturated colour on the page, in a
+ * visual language belonging to nobody, fetched from two external hosts on every view.
+ * Mono at label size, separated by the same hairline the stats row uses, so it reads as
+ * metadata rather than as decoration competing with the title above it.
+ */
+.prose .pkg-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--type-label-3);
+  color: var(--fg-muted);
+}
+.pkg-facts__item {
+  padding: var(--ran-space-1, 4px) var(--ran-space-3, 12px);
+  border-inline-start: 1px solid var(--rule);
+}
+.pkg-facts__item:first-child {
+  padding-inline-start: 0;
+  border-inline-start: none;
+}
+.prose a.pkg-facts__item {
+  color: var(--fg);
+  text-decoration: none;
+}
+.prose a.pkg-facts__item:hover {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/*
+ * Code is left-to-right in every language.
+ *
+ * A Persian page sets `direction: rtl` on the document, and every fence, inline span and
+ * snippet inherits it: bidi then right-aligns the block and reorders any line that mixes
+ * scripts. A tag with a Persian label inside came out as
+ * `<r-button/>اصلی<"r-button type="primary>` — the characters are all there and the markup
+ * is unreadable. Pure-ASCII code merely ends up right-aligned, which is wrong but survives,
+ * so this stayed invisible until a demo put translated text inside a tag.
+ */
+.prose figure.code,
+.prose figure.code pre,
+.prose code,
+.prose kbd,
+.code-group {
+  direction: ltr;
+  text-align: start;
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+
+.layout {
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--column-gap);
+  align-items: start;
+}
+
+.doc {
+  min-width: 0;
+  padding: 32px 0 96px;
+}
+
+/*
+ * The landing page is full-bleed and brings its own vertical rhythm, so the doc column
+ * must not add a second helping. Stacked, the header, this padding and the landing's own
+ * left 280px of empty space above the first line of content.
+ */
+.doc:has(> .landing) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* ── Page transitions ────────────────────────────────────────────────────── */
+
+/*
+ * Moving between docs pages cross-fades the content while the header and the sidebar hold
+ * still, so a click reads as the page changing, not the whole window reloading. Browsers
+ * without cross-document view transitions navigate as before.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  /* Graphite: short fade — long cross-fades feel like a full reload next to glass's cut. */
+  animation-duration: var(--ran-motion-duration-fast, 0.14s);
+}
+/*
+ * Glass chrome is backdrop-filter plates. A named capture freezes them as opaque solids;
+ * when the transition ends the live blur remounts — a flash on every product-nav hop.
+ * Skip the cross-fade on glass so the swap is a hard cut with no solid plate in between.
+ */
+:root[data-ran-surface='glass']::view-transition-old(root),
+:root[data-ran-surface='glass']::view-transition-new(root) {
+  animation-duration: 0s;
+}
+/* The sidebar is named so its own pixels stay put between docs pages. The header is not:
+   it is identical on both pages, so the cross-fade leaves it unchanged, and a named header
+   would be captured without its backdrop blur. Only real docs sidebars (`body.has-sidebar`)
+   are named — home and agents keep a `.sidebar--mobile-only` that is `display: none` here,
+   and naming that (or naming a sidebar that has no pair on the next page) left a frosted
+   glass snapshot fading across the landing. Glass un-names them for the same solid-plate
+   flash reason as the root cut above. */
+@media (min-width: 900px) {
+  body.has-sidebar .sidebar:not(.sidebar--mobile-only) {
+    view-transition-name: sidebar;
+  }
+  /* Captured apart from the sidebar, so the current-page marker slides from the old row to
+     the new one instead of cutting. */
+  body.has-sidebar .sb__rail {
+    view-transition-name: sb-rail;
+  }
+  :root[data-ran-surface='glass'] body.has-sidebar .sidebar:not(.sidebar--mobile-only),
+  :root[data-ran-surface='glass'] body.has-sidebar .sb__rail {
+    view-transition-name: none;
+  }
+}
+/*
+ * Keep the sidebar column from morphing, but never show old and new snapshots together.
+ * `animation: none` on both left two full-opacity captures stacked for the whole
+ * transition (extended by the slow sb-rail morph) — product-nav hops then double the
+ * labels and leave the captured scrollbar as a dark spine. Drop the outgoing snapshot
+ * immediately; the incoming one holds the column. Same cut clears an unpaired
+ * docs→landing sidebar so it cannot flash over the home hero.
+ */
+::view-transition-old(sidebar) {
+  animation: none;
+  opacity: 0;
+  mix-blend-mode: normal;
+}
+::view-transition-new(sidebar) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-group(sidebar) {
+  animation-duration: 0s;
+}
+/*
+ * The rail is captured apart from the sidebar so a same-tree row change can slide.
+ * An unpaired old rail (deep docs → product overview / home) used the slow group
+ * duration as a fade and read as a dark 2px spine over the new page. Hide the
+ * outgoing snapshot; the group morph still carries a paired new rail.
+ */
+::view-transition-old(sb-rail) {
+  animation: none;
+  opacity: 0;
+  mix-blend-mode: normal;
+}
+::view-transition-new(sb-rail) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-group(sb-rail) {
+  animation-duration: var(--ran-motion-duration-slow);
+  animation-timing-function: var(--ran-motion-ease-standard);
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────────────── */
+
+.sidebar {
+  /* Off-canvas by default; the checkbox slides it in. Width is fixed so the transform
+     is a known distance rather than a percentage of a shifting box. */
+  position: fixed;
+  inset-block: var(--header-h) 0;
+  inset-inline-start: 0;
+  z-index: 25;
+  width: var(--sidebar-w);
+  padding: 24px 16px 64px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--fg-muted) var(--bg-soft);
+  overscroll-behavior: contain;
+  background: var(--bg);
+  border-inline-end: 1px solid var(--rule);
+  transition: transform 0.2s ease;
+}
+/* Use a persistent track in browsers with overlay scrollbars so overflowing
+   navigation remains discoverable even before the pointer enters the column. */
+@supports selector(::-webkit-scrollbar) {
+  .sidebar {
+    scrollbar-color: auto;
+  }
+  .sidebar::-webkit-scrollbar {
+    width: 8px;
+  }
+  .sidebar::-webkit-scrollbar-track {
+    background: var(--bg-soft);
+  }
+  .sidebar::-webkit-scrollbar-thumb {
+    background: var(--fg-muted);
+    border-radius: var(--ran-radius-full);
+  }
+}
+/* Off-canvas only where the drawer exists. Declaring the transform unconditionally and
+   resetting it in the wide-screen block does not work: `[dir='rtl'] .sidebar` outranks a
+   bare `.sidebar` no matter which media query it sits in, so the Persian sidebar stayed
+   pushed 272px off the side and the page scrolled horizontally. */
+@media (max-width: 899px) {
+  .sidebar {
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+  [dir='rtl'] .sidebar {
+    transform: translateX(100%);
+  }
+}
+.drawer__toggle:checked ~ .layout .sidebar,
+body:has(.drawer__toggle:checked) .sidebar {
+  transform: none;
+  visibility: visible;
+}
+body:has(.drawer__toggle:checked) .drawer__scrim {
+  display: block;
+  position: fixed;
+  inset: var(--header-h) 0 0;
+  z-index: 24;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.sb__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sb__list--d1,
+.sb__list--d2 {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--rule);
+  margin-inline-start: 6px;
+}
+.sb__item {
+  margin: 0;
+}
+.sb__link,
+.sb__label {
+  position: relative;
+  display: block;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: var(--type-label-1);
+  line-height: 1.5;
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+.sb__label {
+  color: var(--fg-muted);
+  font-size: var(--type-label-3);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sb__item > .sb__label {
+  padding-top: 16px;
+}
+.sb__link:hover {
+  color: var(--fg);
+  background: var(--bg-soft);
+}
+/*
+ * Rows stay full column width so short labels (e.g. "i18n") keep a hittable hover
+ * wash and tap target — fit-content hugged the glyphs and made them hard to aim.
+ * The sliding `.sb__hover` measures the link box, so width here is the wash width.
+ */
+.sb__link {
+  width: 100%;
+  box-sizing: border-box;
+}
+/* With script, one fill slides between rows (client/sidebar.ts) instead of each row
+   painting its own. It is the sidebar's first child and unstacked, so the positioned
+   links paint over it. */
+.sidebar[data-hover-fill] .sb__link:hover {
+  background: transparent;
+}
+.sb__hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: 5px;
+  background: var(--bg-soft);
+  opacity: 0;
+  pointer-events: none;
+  /* Transform/size only — opacity snaps (same contract as header / select wash). */
+  transition:
+    transform var(--ran-motion-duration-slow) var(--ran-motion-ease-standard),
+    width var(--ran-motion-duration-slow) var(--ran-motion-ease-standard),
+    height var(--ran-motion-duration-slow) var(--ran-motion-ease-standard);
+}
+.sb__hover[data-instant] {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb__hover {
+    transition: none;
+  }
+}
+/*
+ * Selection is persistent state and must read differently from hover, which is transient.
+ * A fill alone is what hover already uses, so the current page is marked with a rule on
+ * the leading edge and a weight change instead.
+ */
+.sb__link[aria-current='page'] {
+  color: var(--fg);
+  font-weight: 600;
+  border-radius: 0;
+  background: transparent;
+}
+/*
+ * The marker sits *on* the group rail, not beside it.
+ *
+ * `box-shadow: inset 2px 0 0` drew at the link's own leading edge, 13px inboard of the
+ * rail the group already draws — two vertical lines, 13px apart, both claiming to mark the
+ * same row. Now the selected row simply darkens and thickens the rail where it passes, so
+ * there is one line and one meaning. The offset is the group's `padding-inline-start` plus
+ * its 1px border.
+ */
+.sb__rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -13px;
+  width: 2px;
+  background: var(--ran-color-primary, var(--fg));
+}
+.sb__summary {
+  list-style: none;
+  cursor: pointer;
+}
+.sb__summary::-webkit-details-marker {
+  display: none;
+}
+/* The arrow is a flex item beside the label, so the two share one centre line whatever the
+   label's size. The group's top spacing sits on the summary, not in the label, for the same
+   reason: padding inside the label would pull the centre down. */
+.sb__summary {
+  display: flex;
+  align-items: center;
+  margin-top: var(--ran-space-2);
+}
+.sb__summary::after {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-inline: auto var(--ran-space-2);
+  border-right: 1.5px solid var(--fg-faint);
+  border-bottom: 1.5px solid var(--fg-faint);
+  /* A rotated corner draws in one half of its box; the shift puts the drawn chevron, not
+     the box, on the centre line. */
+  transform: translateY(-1.5px) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+.sb__details[open] > .sb__summary::after {
+  transform: translateY(1.5px) rotate(-135deg);
+}
+/* A group header opens and closes rather than navigating, so it answers hover with ink, not
+   the fill that marks a link. */
+@media (hover: hover) {
+  .sb__summary:hover > .sb__label {
+    color: var(--fg);
+  }
+  .sb__summary:hover::after {
+    border-color: var(--fg-muted);
+  }
+}
+
+/* ── Outline ─────────────────────────────────────────────────────────────── */
+
+.toc {
+  display: none;
+  position: sticky;
+  top: calc(var(--header-h) + var(--ran-space-8));
+  max-height: calc(100vh - var(--header-h) - 56px);
+  overflow-y: auto;
+  padding-inline-start: var(--ran-space-4);
+  border-inline-start: 1px solid var(--rule);
+  font-size: var(--type-label-2);
+}
+.toc__label {
+  margin: 0 0 var(--ran-space-2);
+  font-size: var(--type-label-3);
+  font-weight: var(--type-label-weight);
+  color: var(--fg-muted);
+}
+.toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.toc__item--h3 {
+  padding-inline-start: var(--ran-space-3);
+}
+/* Stacked links need a 24px target (WCAG 2.5.8); the row height replaces the old 4px gap, so
+   the rhythm stays where it was. */
+.toc__link {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--fg-muted);
+  text-decoration: none;
+  line-height: 1.5;
+}
+.toc__link:hover {
+  color: var(--accent);
+}
+.toc__link[data-active] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ── Prose ───────────────────────────────────────────────────────────────── */
+
+/* Give undefined heavy demo elements a box for viewport observation. The component
+   owns its layout after registration; inline formulas keep their inline placement. */
+.prose :is(r-markdown, r-mermaid, r-player):not(:defined) {
+  display: block;
+  min-height: 96px;
+}
+.prose r-math:not(:defined) {
+  display: inline-block;
+  min-width: 1em;
+  min-height: 1.5em;
+}
+.prose r-math:not(:defined):not([display='inline']) {
+  display: block;
+}
+
+/* Hanzi, kana and hangul fill every cell of a line, so running text in those scripts needs more
+   room between lines than Latin does. */
+.prose:is(:lang(zh), :lang(ja), :lang(ko)) {
+  line-height: 1.75;
+}
+.prose {
+  /* Named because it is referenced again: a child that has to cancel this gap must use
+     the same value, and two hand-copied numbers drift. */
+  --prose-gap: var(--ran-space-4);
+  font-size: var(--type-copy-1);
+  font-weight: var(--ran-text-copy-weight);
+  display: flex;
+  flex-direction: column;
+  gap: var(--prose-gap);
+  overflow-wrap: anywhere;
+}
+.prose {
+  max-width: var(--measure);
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose figure,
+.prose .table-wrap,
+.prose aside {
+  margin: 0;
+}
+
+/* The deck introduces the topic quietly; section rhythm comes from type and space. */
+.prose > h1 + p:not(.component-facts),
+.prose > h1 + .component-facts + p {
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+
+/* A component's element names, then where its API, tokens and source live. */
+.prose > .component-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ran-space-2, 8px) var(--ran-space-4, 16px);
+  font-size: var(--type-label-2);
+}
+.component-facts code {
+  color: var(--fg);
+}
+.component-facts__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--ran-space-4, 16px);
+}
+/* They sit right under the heading's own link, so each needs a full 24px target (WCAG 2.5.8). */
+.component-facts__links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.prose h1 {
+  margin: 0;
+  font-size: clamp(var(--type-heading-2), 4vw, var(--type-heading-1));
+  font-weight: var(--type-heading-weight);
+  line-height: 1.25;
+  letter-spacing: var(--type-heading-tracking);
+  text-wrap: balance;
+}
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin: 0;
+  font-weight: var(--type-heading-weight);
+  line-height: 1.35;
+  letter-spacing: var(--type-heading-tracking);
+  text-wrap: balance;
+}
+.prose h2 {
+  margin-block-start: var(--ran-space-6);
+  font-size: var(--type-heading-2);
+}
+.prose h3 {
+  margin-block-start: var(--ran-space-4);
+  font-size: var(--type-heading-3);
+}
+.prose h4 {
+  margin-block-start: var(--ran-space-2);
+  font-size: var(--type-heading-4);
+}
+
+.prose .anchor {
+  color: inherit;
+  text-decoration: none;
+}
+.prose .anchor::after {
+  content: '#';
+  margin-inline-start: 0.4em;
+  color: var(--fg-faint);
+  opacity: 0;
+  font-weight: 400;
+  transition: opacity 0.15s ease;
+}
+.prose h2:hover .anchor::after,
+.prose h3:hover .anchor::after,
+.prose .anchor:focus-visible::after {
+  opacity: 1;
+}
+
+.prose a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+}
+.prose a:hover {
+  color: var(--link);
+  text-decoration-color: currentColor;
+}
+
+.prose ul,
+.prose ol {
+  padding-inline-start: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em; /* design-ok: spacing-scale inline code chip tracking follows em */
+}
+.prose li::marker {
+  color: var(--fg-faint);
+}
+.prose blockquote {
+  padding-inline-start: 18px;
+  border-inline-start: 2px solid var(--rule-strong);
+  color: var(--fg-muted);
+}
+.prose hr {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 0.4em 0; /* design-ok: spacing-scale list rhythm follows em */
+}
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  /* Mono reads smaller than the text around it; 12px is the floor for text a reader needs. */
+  font-size: max(0.875em, 12px);
+  /* `overflow-wrap`, not `word-break`: this breaks a token only when it genuinely
+     cannot fit, instead of breaking every long identifier mid-word. */
+  overflow-wrap: break-word;
+}
+
+/* ── Code ────────────────────────────────────────────────────────────────── */
+
+/*
+ * A code block is a quiet surface, not a card: a fill and a hairline, no border box and
+ * no radius. Both design references land on the same rule — establish structure with
+ * spacing and hairlines before reaching for a container, and do not give every block its
+ * own outline. A reference page alternating bordered demo, bordered code, bordered demo
+ * down its whole length is what makes a documentation page tiring to read.
+ */
+/*
+ * Code sits on the page's alignment spine, and the hairlines are the only boundary.
+ *
+ * The fill was a second delimiter doing the same job as the rules, which is what made a
+ * page of examples read as a stack of grey slabs — and it is the most repeated element on
+ * the site, so it set the tone everywhere. Dropping it also lets the horizontal padding
+ * go, which is what mattered: code was inset 20px while every paragraph and heading
+ * started at 328px, so no code block on the site stood on the same spine as the prose
+ * around it. Mono type and syntax colour distinguish code perfectly well on their own.
+ */
+.prose figure.code {
+  position: relative;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.prose figure.code::after {
+  content: attr(data-lang);
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 0;
+  font-family: var(--font-mono);
+  font-size: var(--type-label-3);
+  font-weight: var(--type-label-weight);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+.prose figure.code pre {
+  margin: 0;
+  /* The language label exists before JavaScript adds the copy command. */
+  padding: var(--ran-space-8) 0 var(--ran-space-4);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--type-code);
+  font-weight: var(--ran-text-mono-weight-regular);
+  line-height: 1.7;
+  background: transparent !important;
+}
+
+/* shiki writes both themes as custom properties per token and, with
+   `defaultColor: false`, no concrete color. Each theme picks its side here, so one copy
+   of the markup serves both and switching repaints without re-rendering. */
+/* The enclosing code surface owns its background. Inherited Shiki background
+   variables must not paint individual lines or tokens. */
+.prose figure.code .shiki,
+.prose figure.code .shiki code,
+.prose figure.code .shiki span {
+  background-color: transparent;
+}
+.shiki,
+.shiki span {
+  color: var(--code-light, var(--shiki-light));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-ran-theme='light']) .shiki,
+  :root:not([data-ran-theme='light']) .shiki span {
+    color: var(--code-dark, var(--shiki-dark));
+  }
+}
+:root[data-ran-theme='dark'] .shiki,
+:root[data-ran-theme='dark'] .shiki span {
+  color: var(--code-dark, var(--shiki-dark));
+}
+/*
+ * The GitHub themes' tag green and variable orange (light) and comment grey (dark) fall
+ * under 4.5:1 on the code surfaces. shiki writes its colours inline, so a token is matched
+ * by the light value it carries (the text before `;--shiki-dark`) and moved one step along
+ * ranui's own ladder. Both themes colour comments the same grey, so the light value names it.
+ */
+.shiki span[style*='22863A;--shiki-dark' i] {
+  --code-light: var(--ran-green-900);
+}
+.shiki span[style*='E36209;--shiki-dark' i] {
+  --code-light: var(--ran-amber-900);
+}
+.shiki span[style*='6A737D;--shiki-dark' i] {
+  --code-dark: var(--fg-muted);
+}
+
+/* ── Code groups ─────────────────────────────────────────────────────────── */
+
+.code-group {
+  border: 1px solid var(--rule);
+  border-radius: var(--ran-radius-sm, 6px);
+  overflow: hidden;
+  background: var(--bg-code);
+}
+.code-group__tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 8px 0;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--rule);
+}
+.code-group__tab {
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--ran-radius-sm, 6px) var(--ran-radius-sm, 6px) 0 0;
+  background: transparent;
+  color: var(--fg-muted);
+  font: inherit;
+  font-size: var(--type-label-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.code-group__tab:hover {
+  color: var(--fg);
+}
+.code-group__tab[aria-selected='true'] {
+  color: var(--accent);
+  background: var(--bg);
+  font-weight: 600;
+}
+.code-group__pane figure.code {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* ── Tables & callouts ───────────────────────────────────────────────────── */
+
+.table-wrap {
+  overflow-x: auto;
+  /* The header fill and the row rules already separate it; an outer box is a third
+     boundary doing the same job. */
+  border-top: 1px solid var(--rule);
+}
+/* The table fills the column and sentence cells wrap. Cells use `break-word`, not the prose's
+   `anywhere`: only `anywhere` lowers a cell's minimum width, which let auto layout squeeze
+   identifiers into "disable d", "boolea n". The wrapper scrolls only when the code alone
+   is wider than the column. */
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--type-copy-2);
+}
+/* A single identifier stays whole (ranpress marks it `code-word`); code with spaces, such as a
+   signature, wraps at its spaces so it does not force the table wider than the column. */
+.prose td code,
+.prose th code {
+  white-space: normal;
+  overflow-wrap: normal;
+}
+.prose :is(td, th) .code-word {
+  white-space: nowrap;
+}
+.prose th,
+.prose td {
+  overflow-wrap: break-word;
+  text-align: start;
+  padding: var(--ran-space-2) var(--ran-space-4);
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.prose :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+.prose :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+.prose th {
+  font-weight: var(--type-label-weight);
+  color: var(--fg-muted);
+  background: transparent;
+  border-bottom-color: var(--rule-strong);
+}
+.prose tr:last-child td {
+  border-bottom: none;
+}
+
+.callout {
+  --callout-color: var(--callout-note);
+  padding: 16px;
+  border-inline-start: 3px solid var(--callout-color);
+  border-radius: 0 6px 6px 0;
+  background: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em; /* design-ok: spacing-scale label cluster follows em */
+}
+.callout--tip {
+  --callout-color: var(--callout-tip);
+}
+.callout--warning {
+  --callout-color: var(--callout-warning);
+}
+.callout--danger {
+  --callout-color: var(--callout-danger);
+}
+.callout__label {
+  margin: 0;
+  font-size: var(--type-label-3);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--callout-color);
+}
+
+/* ── Demos ───────────────────────────────────────────────────────────────── */
+
+/* `<ran-demo>` is a zero-JavaScript custom element: nothing registers it, it is styled
+   from here, and because nothing upgrades it the demo markup is in the server-rendered
+   HTML. `isolation` contains a demo that embeds something with its own high z-index —
+   an always-open dropdown shown as content — so it cannot paint over page chrome. */
+/*
+ * A demo and the fence under it are one thing — the example and its source. They were
+ * two separate boxes with a gap, which doubled the count and said they were unrelated.
+ * Joined into a single framed unit with a hairline between them: half the boxes, and the
+ * relationship is now what the layout expresses.
+ */
+ran-demo:has(+ figure.code) {
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  /*
+   * `.prose` spaces its children with `gap`, which no margin on the child can cancel —
+   * so the radii claimed these two were one object while an 18px channel ran between
+   * them saying the opposite. Pull the fence back up by exactly the gap.
+   */
+  margin-bottom: calc(-1 * var(--prose-gap));
+}
+/* Inside a box, code is inset again — the spine it aligns to is the box's, not the
+   page's. Only a standalone fence stands on the prose spine. */
+/* `.prose figure.code pre` is (0,2,2); these have to out-specify it or the inset silently
+   loses and the code sits flush against the box edge. */
+.prose ran-demo + figure.code pre,
+.prose .code-group figure.code pre {
+  padding-block-start: var(--ran-space-4);
+  padding-inline: var(--ran-space-4, 16px);
+}
+
+ran-demo + figure.code {
+  margin-top: 0;
+  border: 1px solid var(--rule);
+  border-top: 1px solid var(--rule);
+  border-radius: 0 0 8px 8px;
+  background: var(--bg-code);
+}
+
+ran-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin: 4px 0;
+  padding: 24px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  isolation: isolate;
+}
+/*
+ * Glass demos: media-ish field so Regular glass controls read as frost (Apple:
+ * glass needs something behind it; flat white makes it a pale box). Still one
+ * solid stage — not a second glass plate.
+ */
+:root[data-ran-surface='glass'] ran-demo {
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--rule) 80%, transparent);
+  background:
+    radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--glass-white) 55%, transparent) 0 18%, transparent 19%),
+    radial-gradient(
+      circle at 78% 28%,
+      color-mix(in srgb, var(--glass-demo-spot) 14%, transparent) 0 14%,
+      transparent 15%
+    ),
+    radial-gradient(circle at 58% 78%, color-mix(in srgb, var(--glass-white) 40%, transparent) 0 16%, transparent 17%),
+    repeating-linear-gradient(
+      -18deg,
+      transparent 0 10px,
+      color-mix(in srgb, var(--glass-demo-hatch) 7%, transparent) 10px 12px
+    ),
+    radial-gradient(
+      ellipse 90% 80% at 16% 18%,
+      color-mix(in srgb, var(--glass-demo-wash) 38%, transparent),
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse 80% 70% at 84% 82%,
+      color-mix(in srgb, var(--glass-demo-blush) 28%, transparent),
+      transparent 48%
+    ),
+    linear-gradient(155deg, var(--glass-demo-0) 0%, var(--glass-demo-1) 55%, var(--glass-demo-2) 100%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-white) 55%, transparent);
+}
+:root[data-ran-theme='dark'][data-ran-surface='glass'] ran-demo {
+  background:
+    radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--glass-white) 12%, transparent) 0 18%, transparent 19%),
+    radial-gradient(
+      circle at 78% 28%,
+      color-mix(in srgb, var(--glass-demo-blue) 20%, transparent) 0 14%,
+      transparent 15%
+    ),
+    radial-gradient(circle at 58% 78%, color-mix(in srgb, var(--glass-white) 8%, transparent) 0 16%, transparent 17%),
+    repeating-linear-gradient(
+      -18deg,
+      transparent 0 10px,
+      color-mix(in srgb, var(--glass-demo-grid) 8%, transparent) 10px 12px
+    ),
+    radial-gradient(
+      ellipse 90% 80% at 16% 18%,
+      color-mix(in srgb, var(--glass-demo-night-blue) 40%, transparent),
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse 80% 70% at 84% 82%,
+      color-mix(in srgb, var(--glass-demo-night-lilac) 30%, transparent),
+      transparent 48%
+    ),
+    linear-gradient(155deg, var(--glass-demo-night-0) 0%, var(--glass-demo-night-1) 55%, var(--glass-demo-night-2) 100%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-white) 10%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-ran-theme='light']):not([data-ran-theme='dark'])[data-ran-surface='glass'] ran-demo {
+    background:
+      radial-gradient(
+        circle at 12% 20%,
+        color-mix(in srgb, var(--glass-white) 12%, transparent) 0 18%,
+        transparent 19%
+      ),
+      radial-gradient(
+        circle at 78% 28%,
+        color-mix(in srgb, var(--glass-demo-blue) 20%, transparent) 0 14%,
+        transparent 15%
+      ),
+      radial-gradient(circle at 58% 78%, color-mix(in srgb, var(--glass-white) 8%, transparent) 0 16%, transparent 17%),
+      repeating-linear-gradient(
+        -18deg,
+        transparent 0 10px,
+        color-mix(in srgb, var(--glass-demo-grid) 8%, transparent) 10px 12px
+      ),
+      radial-gradient(
+        ellipse 90% 80% at 16% 18%,
+        color-mix(in srgb, var(--glass-demo-night-blue) 40%, transparent),
+        transparent 52%
+      ),
+      radial-gradient(
+        ellipse 80% 70% at 84% 82%,
+        color-mix(in srgb, var(--glass-demo-night-lilac) 30%, transparent),
+        transparent 48%
+      ),
+      linear-gradient(
+        155deg,
+        var(--glass-demo-night-0) 0%,
+        var(--glass-demo-night-1) 55%,
+        var(--glass-demo-night-2) 100%
+      );
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-white) 10%, transparent);
+  }
+}
+ran-demo[align='start'] {
+  align-items: flex-start;
+}
+ran-demo[align='end'] {
+  align-items: flex-end;
+}
+ran-demo[column] {
+  flex-direction: column;
+  align-items: stretch;
+}
+/* A real, fixed-position overlay has to escape the isolation — but only while it is
+   actually open, and through the fade-out too: `close()` removes `open` synchronously
+   while the mask keeps painting for the length of its transition, and `r-modal` reflects
+   `closing` for exactly that tail. */
+ran-demo:has(r-modal[open]),
+ran-demo:has(r-modal[closing]) {
+  position: relative;
+  z-index: 100;
+}
+ran-demo p {
+  display: contents;
+  margin: 0;
+}
+
+/* ── Footer: what is reachable but not the product ───────────────────────── */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ran-space-2, 8px) var(--ran-space-6, 24px);
+  margin-top: var(--ran-space-10, 40px);
+  padding-block: var(--ran-space-6, 24px);
+  border-top: 1px solid var(--rule);
+  font-size: var(--type-label-2);
+}
+/* The home footer stands on the landing's spine, not on the layout's edge. */
+.doc:has(> .landing) > .site-footer {
+  margin-inline: var(--spine-landing);
+}
+.site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-block: var(--ran-space-1, 4px);
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+.site-footer__link:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+.site-footer__link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+/* In the drawer the secondary links follow the product ones, quieter and set apart. */
+.mobile-nav__secondary {
+  display: contents;
+}
+.mobile-nav__secondary .nav__link {
+  color: var(--fg-muted);
+}
+.mobile-nav__secondary .nav__link:first-child {
+  margin-top: var(--ran-space-3, 12px);
+  padding-top: var(--ran-space-3, 12px);
+  /*
+   * A border-top on a rounded nav chip reads as a short capsule floating above the
+   * label (radius clips the stroke). Draw a full-bleed rule that ignores radius.
+   */
+  border-top: none;
+  box-shadow: 0 -1px 0 var(--rule);
+  border-radius: 0;
+}
+
+/* ── Pager ───────────────────────────────────────────────────────────────── */
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  max-width: var(--measure);
+}
+.pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  text-decoration: none;
+  color: var(--fg);
+}
+.pager__link:hover .pager__text {
+  text-decoration: underline;
+}
+.pager__link--next {
+  text-align: end;
+  grid-column: 2;
+}
+.pager__dir {
+  font-size: var(--type-label-3);
+  color: var(--fg-muted);
+}
+.pager__text {
+  font-weight: 600;
+  color: var(--accent);
+  font-size: var(--type-label-1);
+}
+
+/* ── Wide screens ────────────────────────────────────────────────────────── */
+
+@media (min-width: 900px) {
+  .nav {
+    display: flex;
+  }
+  .drawer__button {
+    display: none;
+  }
+  .drawer__toggle,
+  .mobile-nav,
+  .sidebar--mobile-only {
+    display: none;
+  }
+  body.has-sidebar .layout {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  }
+  /* A sidebar-less docs page (Agents, not found) keeps the docs spine. */
+  body:not(.has-sidebar) .doc:not(:has(> .landing)) {
+    padding-inline-start: var(--spine-docs);
+  }
+  .sidebar {
+    position: sticky;
+    inset-inline-start: auto;
+    /* Keep the block-start inset: resetting both block insets to auto disables
+       sticky positioning and lets the navigation leave a blank column on scroll. */
+    inset-block: var(--header-h) auto;
+    height: calc(100vh - var(--header-h));
+    transform: none;
+    background: transparent;
+    border-inline-end: none;
+    padding-inline-start: 0;
+  }
+  /*
+   * Liquid glass: float the rail as its own Regular plate so wallpaper shows in the
+   * gutters. Solid keeps the flush transparent column above.
+   */
+  :root[data-ran-surface='glass'] .sidebar {
+    margin-block: 8px 16px;
+    margin-inline-end: 8px;
+    height: calc(100vh - var(--header-h) - 24px);
+    padding: 16px 12px 40px;
+    border-radius: var(--glass-chrome-radius);
+    border: 1px solid var(--glass-rim);
+    background: var(--glass-specular), var(--glass-fill);
+    -webkit-backdrop-filter: blur(26px) saturate(175%) brightness(1.04);
+    backdrop-filter: blur(26px) saturate(175%) brightness(1.04);
+    box-shadow:
+      var(--glass-depth),
+      var(--glass-inset),
+      0 0 0 1px var(--glass-rim-cool);
+  }
+  :root[data-ran-surface='glass'] body.has-sidebar .layout {
+    gap: 0 24px;
+  }
+  body:has(.drawer__toggle:checked) .drawer__scrim {
+    display: none;
+  }
+}
+
+@media (min-width: 1240px) {
+  /*
+   * One inset for the header and the sidebar — they are siblings and §9 asks siblings to
+   * share a content inset. 16px against a wide shell read as flush; this moves both
+   * together, so the wordmark still lines up with the sidebar exactly.
+   */
+  :root {
+    --pad: var(--ran-space-6, 24px);
+  }
+  /*
+   * The outline column is reserved only when there is an outline to put in it. `.toc` is
+   * rendered per page — the landing has none — and a column declared unconditionally is
+   * still a column: the home page laid out as `1144px 224px` and left 280px of dead space
+   * down its whole right edge, which read as the entire site being off-centre.
+   *
+   * The doc column takes the spare width (`1fr`); `.prose` still caps at `--measure`, so
+   * reading length holds and the outline sits on the layout's trailing edge instead of
+   * leaving a dead strip after the TOC.
+   */
+  body.has-sidebar .layout:has(.toc) {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--toc-w);
+  }
+  body:not(.has-sidebar) .layout:has(.toc) {
+    grid-template-columns: minmax(0, 1fr) var(--toc-w);
+  }
+  .toc {
+    display: block;
+  }
+}
+
+@media (max-width: 620px) {
+  :root {
+    --pad: var(--ran-space-4);
+  }
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pager__link--next {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
+}
+
+/* Progressive controls: explicit icons on small screens, generous touch areas. */
+.search-open__icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+@media (max-width: 719px) {
+  .search-open__kbd {
+    display: none;
+  }
+  .search-open {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+  /*
+   * Drawer secondary already lists GitHub. Drop the header peer under 720 so
+   * drawer + wordmark + search + language + theme still fit 320.
+   */
+  .header-github {
+    display: none;
+  }
+  /* Glass densifies search at 12px insets above — reset so the 44× icon target stays centered. */
+  :root[data-ran-surface='glass'] .search-open {
+    padding: 0;
+  }
+}
+.drawer__button {
+  width: 44px;
+  height: 44px;
+}
+body.drawer-open {
+  overflow: hidden;
+}
+.mobile-toc {
+  display: none;
+  margin-bottom: var(--ran-space-6, 24px);
+  border-bottom: 1px solid var(--rule);
+}
+.mobile-toc summary {
+  cursor: pointer;
+  padding-block: var(--ran-space-3, 12px);
+  color: var(--fg-muted);
+}
+.mobile-toc .toc__list {
+  padding-bottom: var(--ran-space-4, 16px);
+}
+.mobile-toc .toc__link {
+  padding-block: var(--ran-space-2, 8px);
+}
+@media (max-width: 1239px) {
+  .mobile-toc {
+    display: block;
+  }
+}
+@media (pointer: coarse) {
+  .sb__link,
+  .search__close {
+    min-height: 44px;
+  }
+  .sb__summary {
+    min-height: 44px;
+  }
+}
+.search__retry {
+  align-self: start;
+  margin-inline: var(--ran-space-4, 16px);
+  margin-bottom: var(--ran-space-4, 16px);
+  padding: var(--ran-space-2, 8px) var(--ran-space-3, 12px);
+  border: 1px solid var(--rule);
+  border-radius: var(--ran-radius-sm, 6px);
+  background: var(--bg-soft);
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+.search-hit__kind {
+  color: var(--fg-muted);
+  font-weight: 600;
+}
+.prose figure.code::after {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+}
+.prose .code-group figure.code::after,
+.prose ran-demo + figure.code::after {
+  /* Source already belongs to its demo or named code-group pane. */
+  content: none;
+}
+/* Room for the copy button, reserved before first paint. Keyed to the button itself, the
+   space opened only once the client script inserted it, and every code block on screen jumped
+   16px: on a slow load that was a 0.09 layout shift. The head script sets `js` before paint. */
+.js .prose figure.code pre {
+  padding-top: var(--ran-space-8, 32px);
+}
+.code-copy {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  min-height: 32px;
+  padding: var(--ran-space-1, 4px) var(--ran-space-2, 8px);
+  border: none;
+  border-radius: var(--ran-radius-sm, 6px);
+  background: transparent;
+  color: var(--fg-muted);
+  font: inherit;
+  font-size: var(--type-label-3);
+  cursor: pointer;
+}
+.code-copy:hover {
+  color: var(--fg);
+  background: var(--bg-soft);
+}
+.code-copy.done {
+  color: var(--fg);
+}
+.code-copy[aria-disabled='true'] {
+  cursor: wait;
+}
+.code-copy__status {
+  display: block;
+  padding-block: var(--ran-space-2);
+  color: var(--fg-muted);
+  font-size: var(--type-label-2);
+}
+.code-copy__status:empty {
+  display: none;
+}
+@media (pointer: coarse) {
+  .code-copy {
+    min-height: 44px;
+  }
+  .js .prose figure.code pre {
+    padding-top: var(--ran-space-10, 40px);
+  }
+}
+.copy-status {
+  position: fixed;
+  inset-block-end: var(--ran-space-6, 24px);
+  inset-inline-start: var(--ran-space-4, 16px);
+  z-index: 50;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: var(--ran-space-3, 12px) var(--ran-space-4, 16px);
+  border: 1px solid var(--rule);
+  border-radius: var(--ran-radius-sm, 6px);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: var(--type-copy-2);
+}
+.copy-status:empty {
+  display: none;
+}
+@media (max-width: 620px) {
+  .site-header__inner {
+    gap: var(--ran-space-2, 8px);
+  }
+}
+@media (max-width: 380px) {
+  .site-header__inner {
+    gap: var(--ran-space-1, 4px);
+    padding-inline: var(--ran-space-2, 8px);
+  }
+  /* Drawer + wordmark + search + lang + theme must fit 320; cap chrome selects. */
+  .header-utils .lang-switch {
+    max-width: 4.5rem;
+  }
+  .appearance .theme-switch {
+    --ran-theme-switch-width: fit-content;
+    --ran-theme-switch-min-width: 0;
+    --ran-theme-switch-max-width: 4.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav__link,
+  .search-open,
+  .header-github {
+    transition: none;
+  }
+  .header-utils .lang-switch,
+  .appearance .theme-switch,
+  .appearance .surface-switch {
+    --ran-select-transition: none;
+  }
+}
+
+/* Code examples remain readable before the tab interaction is available. */
+.code-group:not([data-enhanced]) .code-group__tabs {
+  display: none;
+}
+.code-group__fallback {
+  padding: var(--ran-space-3, 12px) var(--ran-space-4, 16px) 0;
+  font-size: var(--type-label-2);
+  font-weight: 600;
+}
+.code-group[data-enhanced] .code-group__fallback {
+  display: none;
+}
+.code-group__tab {
+  min-height: 36px;
+  padding: var(--ran-space-2, 8px) var(--ran-space-3, 12px);
+}
+.code-group__tab:focus-visible,
+.code-group__pane:focus-visible {
+  outline-offset: -3px;
+}
+@media (pointer: coarse) {
+  .code-group__tab {
+    min-height: 44px;
+  }
+}
+
+/* The not-found page's search command sits in the prose, not in the header. */
+.prose .search-open--inline {
+  align-self: start;
+  margin-inline-start: 0;
+  min-height: 44px;
+  padding-inline: var(--ran-space-3, 12px) var(--ran-space-2, 8px);
+  color: var(--fg);
+  font-size: var(--type-label-1);
+}
+
+/*
+ * Persian is a joined script: letter-spacing pulls its cursive joins apart, and the
+ * uppercase eyebrows and negative heading tracking were set for Latin.
+ */
+:lang(fa) :is(.sb__label, .callout__label, .prose h1, .prose h2, .prose h3, .prose h4),
+:lang(fa) .prose figure.code::after {
+  letter-spacing: 0;
+}

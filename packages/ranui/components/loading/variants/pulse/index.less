@@ -1,0 +1,38 @@
+.ran-loading {
+  .pulse {
+    --_ran-loading-units: 60;
+    width: var(--loading-pulse-width, 120em);
+    display: var(--loading-pulse-display, flex);
+    justify-content: var(--loading-pulse-justify-content, space-between);
+    align-items: var(--loading-pulse-align-items, center);
+
+    &-bubble {
+      width: var(--loading-pulse-bubble-width, 20em);
+      height: var(--loading-pulse-bubble-height, 20em);
+      border-radius: var(--loading-pulse-bubble-border-radius, 50%);
+      background: var(--loading-pulse-bubble-background, var(--ran-color-text));
+      @keyframes pulse {
+        from {
+          opacity: var(--loading-pulse-bubble-keyframes-from-opacity, 1);
+          transform: var(--loading-pulse-bubble-keyframes-from-transform, scale(1));
+        }
+        to {
+          opacity: var(--loading-pulse-bubble-keyframes-to-opacity, 0.25);
+          transform: var(--loading-pulse-bubble-keyframes-to-transform, scale(0.75));
+        }
+      }
+      &-1 {
+        animation: var(--loading-pulse-bubble-1-animation, pulse 0.4s ease 0s infinite alternate);
+        animation-play-state: var(--loading-pulse-bubble-1-animation-play-state, running);
+      }
+      &-2 {
+        animation: var(--loading-pulse-bubble-2-animation, pulse 0.4s ease 0.2s infinite alternate);
+        animation-play-state: var(--loading-pulse-bubble-2-animation-play-state, running);
+      }
+      &-3 {
+        animation: var(--loading-pulse-bubble-3-animation, pulse 0.4s ease 0.4s infinite alternate);
+        animation-play-state: var(--loading-pulse-bubble-3-animation-play-state, running);
+      }
+    }
+  }
+}

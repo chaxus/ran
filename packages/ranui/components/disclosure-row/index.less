@@ -1,0 +1,250 @@
+:host {
+  display: block;
+  min-width: 0;
+  color: var(--ran-disclosure-color, var(--ran-color-text));
+  font-size: var(--ran-disclosure-font-size, var(--ran-text-copy-2));
+  /* Where the title column starts: the leading box plus the gap after it. Slotted bodies
+     (r-reasoning, r-tool-card) indent by this so they sit on the title's spine. */
+  --ran-disclosure-body-indent: calc(
+    var(--ran-disclosure-leading-size, 16px) + var(--ran-disclosure-gap, var(--ran-space-2))
+  );
+}
+
+.ran-disclosure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* One line, always. A summary row that wraps stops being scannable, which is the whole
+   reason a run of these reads as a list rather than as a wall. */
+.ran-disclosure-row {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: var(--ran-disclosure-gap, var(--ran-space-2));
+  border-radius: var(--ran-disclosure-radius, var(--ran-radius-sm));
+  min-width: 0;
+  height: var(--ran-disclosure-row-height, 24px);
+}
+
+/* 24px is the WCAG 2.5.8 minimum exactly, and rows stack with no gap, so on a touch screen
+   every target sits flush against its neighbours with nothing to spare. The hit area cannot
+   be grown past the row without overlapping the row above, which trades a small target for
+   a wrong one — the height itself has to go up. A caller that sets the token keeps its own
+   value on every input type. */
+@media (pointer: coarse) {
+  .ran-disclosure-row {
+    height: var(--ran-disclosure-row-height, var(--ran-size-7, 32px));
+  }
+}
+
+:host([expandable]) .ran-disclosure-row {
+  cursor: pointer;
+}
+
+/* The fill reaches 8px past the chevron and the summary while the text stays on the column
+   spine. Two sideways shadows, not padding plus a negative margin: a shadow takes no layout
+   and adds no scrollable overflow, so the row still never widens its container. */
+:host([expandable]) .ran-disclosure-row:hover {
+  box-shadow:
+    calc(-1 * var(--ran-space-2)) 0 0 0 var(--ran-disclosure-hover-background, var(--ran-color-bg-hover)),
+    var(--ran-space-2) 0 0 0 var(--ran-disclosure-hover-background, var(--ran-color-bg-hover));
+  background: var(--ran-disclosure-hover-background, var(--ran-color-bg-hover));
+}
+
+.ran-disclosure-row:focus-visible {
+  outline: 2px solid var(--ran-color-focus);
+  outline-offset: 2px;
+}
+
+/* The leading slot holds two things in the same 16px box: whatever the caller put there
+   at rest, and a chevron that fades in on hover. Stacking them in one grid cell means the
+   swap costs no layout, so the title never shifts under the pointer. */
+.ran-disclosure-leading {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--ran-disclosure-leading-size, 16px);
+  height: var(--ran-disclosure-leading-size, 16px);
+  color: var(--ran-disclosure-leading-color, var(--ran-color-text-secondary));
+}
+
+.ran-disclosure-icon,
+.ran-disclosure-chevron {
+  grid-area: 1 / 1;
+  transition: opacity var(--ran-disclosure-transition, var(--ran-motion-duration-fast)) var(--ran-motion-ease-standard);
+}
+
+.ran-disclosure-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ran-disclosure-chevron {
+  width: var(--ran-disclosure-chevron-size, 12px);
+  height: var(--ran-disclosure-chevron-size, 12px);
+  /* Closed points right, open points down. The rotation is the only thing that tells a
+     reader which state the row is in, so it is the thing that has to animate. */
+  transform: rotate(-90deg);
+  transition:
+    opacity var(--ran-disclosure-transition, var(--ran-motion-duration-fast)) var(--ran-motion-ease-standard),
+    transform var(--ran-disclosure-toggle-duration, var(--ran-motion-duration-base)) var(--ran-motion-ease-standard);
+}
+
+:host([open]) .ran-disclosure-chevron {
+  transform: rotate(0deg);
+}
+
+/* Nothing to open, so no affordance to draw. */
+:host(:not([expandable])) .ran-disclosure-chevron {
+  display: none;
+}
+
+/* With nothing slotted into `leading`, the chevron is the row's only affordance: revealing
+   it on hover would leave an expandable row indistinguishable from plain text until the
+   pointer happened to cross it. `has-leading` is set from `slotchange` — CSS has no way to
+   ask whether a slot is empty. */
+.ran-disclosure.has-leading .ran-disclosure-chevron {
+  opacity: 0;
+}
+
+/* With leading content the two share one grid cell: the state icon at rest, the chevron on
+   hover, on focus, or while open. Sharing the cell means the swap costs no layout, so the
+   title never shifts under the pointer. */
+:host([expandable]) .has-leading .ran-disclosure-row:hover .ran-disclosure-icon,
+:host([expandable]) .has-leading .ran-disclosure-row:focus-visible .ran-disclosure-icon,
+:host([expandable][open]) .has-leading .ran-disclosure-icon {
+  opacity: 0;
+}
+
+:host([expandable]) .has-leading .ran-disclosure-row:hover .ran-disclosure-chevron,
+:host([expandable]) .has-leading .ran-disclosure-row:focus-visible .ran-disclosure-chevron,
+:host([expandable][open]) .has-leading .ran-disclosure-chevron {
+  opacity: 1;
+}
+
+.ran-disclosure-title {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: var(--ran-disclosure-title-weight, 400);
+  /* Slotted markup must not push the line taller than the row it sits on. */
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* A 2px dot between title and summary. Dropped with an empty summary, so a row that is
+   only its title shows no trailing punctuation. */
+.ran-disclosure-sep {
+  flex: none;
+  border-radius: 50%;
+  background: var(--ran-disclosure-sep-color, var(--ran-color-text-disabled));
+  width: 2px;
+  height: 2px;
+}
+
+.ran-disclosure-summary {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ran-disclosure-summary-color, var(--ran-color-text-secondary));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A long tool name must not consume the outcome. Reserve a short readable phrase
+   for an existing summary, bounded by half the row. Short titles still hug their text,
+   and title-only rows keep the full available measure. Both texts retain their complete accessible content. */
+.has-summary .ran-disclosure-summary {
+  min-width: min(50%, 16ch);
+}
+
+:host([tone='error']) .ran-disclosure-summary {
+  color: var(--ran-disclosure-error-color, var(--ran-color-danger));
+}
+
+/* A shimmer band gliding across the row while its work is still running. A spinner says
+   something somewhere is happening; a sweep over the row says *this* row is the one still
+   working, and it costs no layout because it is a pseudo-element over the existing line. */
+:host([busy]) .ran-disclosure-row::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--ran-disclosure-sweep-color, color-mix(in srgb, var(--ran-color-bg) 65%, transparent)) 55%,
+    transparent 100%
+  );
+  width: var(--ran-disclosure-sweep-width, 12rem);
+  animation: ran-disclosure-sweep var(--ran-disclosure-sweep-duration, 2.6s) ease-out infinite;
+  pointer-events: none;
+}
+
+/* Ends at 90% and holds: without the hold each pass starts the instant the last one ends,
+   which reads as a stutter rather than a beat. */
+@keyframes ran-disclosure-sweep {
+  0% {
+    left: -12rem;
+  }
+  90%,
+  100% {
+    left: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* A stopped sweep is not a quieter sweep: it parks a page-coloured veil over the title
+     and drops the text to about 2:1. Busy is still said by the leading state dot or text. */
+  :host([busy]) .ran-disclosure-row::after {
+    display: none;
+  }
+}
+
+/* Opening animates `grid-template-rows` from `0fr` to `1fr`, which is the only CSS-only way
+   to transition to a height nobody measured. `display: none` cannot animate at all, and a
+   `max-height` guess has to be wrong in one direction: too small clips a long body, too
+   large spends most of the duration animating through empty space. */
+.ran-disclosure-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  min-width: 0;
+  transition: grid-template-rows var(--ran-disclosure-toggle-duration, var(--ran-motion-duration-base))
+    var(--ran-motion-ease-standard);
+}
+
+:host([open]) .ran-disclosure-body {
+  grid-template-rows: 1fr;
+}
+
+/* The clip has to be on the row's own element: `overflow` on the grid container would be
+   resolved against the track, which is what is being animated. */
+.ran-disclosure-body-inner {
+  min-width: 0;
+  overflow: hidden;
+  /* A closed body is still in the DOM, so without this the browser lays out and paints
+     content nobody can see — once per row, and a transcript has many rows.
+     `content-visibility: hidden` skips that work; `allow-discrete` is what keeps the
+     collapse animating, because the property flips to visible at the start of the opening
+     transition and back to hidden only at the end of the closing one. */
+  content-visibility: hidden;
+  transition: content-visibility var(--ran-disclosure-toggle-duration, var(--ran-motion-duration-base)) allow-discrete;
+}
+
+:host([open]) .ran-disclosure-body-inner {
+  content-visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ran-disclosure-icon,
+  .ran-disclosure-chevron,
+  .ran-disclosure-body,
+  .ran-disclosure-body-inner {
+    transition: none;
+  }
+}

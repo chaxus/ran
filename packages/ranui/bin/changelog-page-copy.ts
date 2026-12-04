@@ -1,0 +1,193 @@
+import type { DocLocaleDir } from './doc-site-locales.ts';
+
+/**
+ * One language's chrome for the generated changelog page.
+ *
+ * Only Chinese has a translated changelog source (`CHANGELOG.zh-CN.md`); every other
+ * language falls back to the English entries, and `generatedNote` says so in that language
+ * rather than leaving the reader to guess why the list below is in English. Translating
+ * entries at generation time was rejected for Chinese too — the wording is reviewed by a
+ * person — and the same reasoning holds here.
+ */
+export interface ChangelogPageCopy {
+  title: string;
+  description: string;
+  heading: string;
+  /** @param translated whether this language has its own changelog source. */
+  generatedNote: (translated: boolean) => string;
+  alphaTitle: string;
+  alphaBody: string[];
+  notesHeading: string;
+  notesIntro: string[];
+  /** Column headers: `[date, ranui notes, repository-wide notes]`. */
+  tableHeaders: [string, string, string];
+  footer: (releases: string, npm: string) => string[];
+}
+
+export const CHANGELOG_PAGE_COPY: Record<DocLocaleDir, ChangelogPageCopy> = {
+  '': {
+    title: 'ranui changelog',
+    description:
+      'What changed in ranui — added, changed, fixed and removed, with the reasoning, plus the dated engineering notes behind each batch.',
+    heading: 'Changelog',
+    generatedNote: () => 'Generated from the repository changelog, `packages/ranui/CHANGELOG.md`.',
+    alphaTitle: 'ranui is pre-release',
+    alphaBody: [
+      'Alpha, beta and RC versions may include breaking changes. Pin an exact version and read this page before upgrading.',
+    ],
+    notesHeading: 'Engineering notes',
+    notesIntro: [
+      'Longer-form notes on why a batch of changes happened, kept beside the code rather than',
+      'summarised here. They are the reasoning behind the entries above.',
+    ],
+    tableHeaders: ['Date', 'ranui', 'Repository-wide'],
+    footer: (releases, npm) => [
+      `Releases and tags are on [GitHub](${releases}), and every`,
+      `published version is on [npm](${npm}).`,
+    ],
+  },
+  cn: {
+    title: 'ranui 更新日志',
+    description: 'ranui 的变更记录——新增、变更、修复与移除及其原因，以及每一批改动背后的工程记录。',
+    heading: 'Changelog 更新日志',
+    generatedNote: (translated) =>
+      translated
+        ? '内容来自仓库中的 `packages/ranui/CHANGELOG.zh-CN.md`，与英文版一同维护。'
+        : '内容来自仓库中的 `packages/ranui/CHANGELOG.md`，条目保留英文。',
+    alphaTitle: 'ranui 处于预发布阶段',
+    alphaBody: ['Alpha、Beta 和 RC 版本可能包含破坏性变更。请锁定确切版本，并在升级前阅读本页。'],
+    notesHeading: '工程记录',
+    notesIntro: ['每一批改动为什么发生的长文记录，与代码放在一起，不在此处摘要。它们是上面这些条目背后的推理过程。'],
+    tableHeaders: ['日期', 'ranui', '仓库整体'],
+    footer: (releases, npm) => [`发布与标签见 [GitHub](${releases})，已发布的每个版本见`, `[npm](${npm})。`],
+  },
+  ja: {
+    title: 'ranui 更新履歴',
+    description: 'ranui の変更点——追加・変更・修正・削除とその理由、そして各バッチの背景にある日付つきの技術メモ。',
+    heading: '更新履歴',
+    generatedNote: () => 'リポジトリの `packages/ranui/CHANGELOG.md` から生成しています。項目は英語の原文です。',
+    alphaTitle: 'ranui はプレリリース段階です',
+    alphaBody: [
+      'Alpha、Beta、RC には破壊的変更が含まれる場合があります。バージョンを固定し、更新前にこのページを確認してください。',
+    ],
+    notesHeading: '技術メモ',
+    notesIntro: [
+      'まとまった変更がなぜ起きたのかを書いた長めのメモです。ここで要約せず、コードのそばに置いています。',
+      '上の項目の背景にある考え方がそこにあります。',
+    ],
+    tableHeaders: ['日付', 'ranui', 'リポジトリ全体'],
+    footer: (releases, npm) => [
+      `リリースとタグは [GitHub](${releases})、公開済みの各バージョンは`,
+      `[npm](${npm}) にあります。`,
+    ],
+  },
+  es: {
+    title: 'Registro de cambios de ranui',
+    description:
+      'Qué cambió en ranui: lo añadido, lo modificado, lo corregido y lo eliminado, con su razonamiento, además de las notas técnicas fechadas detrás de cada tanda.',
+    heading: 'Registro de cambios',
+    generatedNote: () =>
+      'Generado desde `packages/ranui/CHANGELOG.md` del repositorio. Las entradas conservan el original en inglés.',
+    alphaTitle: 'ranui está en fase de prelanzamiento',
+    alphaBody: [
+      'Las versiones alpha, beta y RC pueden incluir cambios incompatibles. Fija una versión exacta y lee esta página antes de actualizar.',
+    ],
+    notesHeading: 'Notas técnicas',
+    notesIntro: [
+      'Notas más extensas sobre por qué ocurrió una tanda de cambios, guardadas junto al código en',
+      'lugar de resumidas aquí. Son el razonamiento detrás de las entradas anteriores.',
+    ],
+    tableHeaders: ['Fecha', 'ranui', 'Todo el repositorio'],
+    footer: (releases, npm) => [
+      `Las publicaciones y etiquetas están en [GitHub](${releases}), y cada versión`,
+      `publicada está en [npm](${npm}).`,
+    ],
+  },
+  pt: {
+    title: 'Registro de alterações do ranui',
+    description:
+      'O que mudou no ranui: adicionado, alterado, corrigido e removido, com o raciocínio, além das notas técnicas datadas por trás de cada lote.',
+    heading: 'Registro de alterações',
+    generatedNote: () =>
+      'Gerado a partir de `packages/ranui/CHANGELOG.md` do repositório. As entradas mantêm o original em inglês.',
+    alphaTitle: 'ranui está em pré-lançamento',
+    alphaBody: [
+      'Versões alpha, beta e RC podem incluir mudanças incompatíveis. Fixe uma versão exata e leia esta página antes de atualizar.',
+    ],
+    notesHeading: 'Notas técnicas',
+    notesIntro: [
+      'Notas mais longas sobre por que um lote de mudanças aconteceu, mantidas junto ao código em vez',
+      'de resumidas aqui. São o raciocínio por trás das entradas acima.',
+    ],
+    tableHeaders: ['Data', 'ranui', 'Todo o repositório'],
+    footer: (releases, npm) => [
+      `Lançamentos e tags estão no [GitHub](${releases}), e cada versão`,
+      `publicada está no [npm](${npm}).`,
+    ],
+  },
+  ko: {
+    title: 'ranui 변경 이력',
+    description:
+      'ranui에서 무엇이 바뀌었는지 — 추가·변경·수정·제거와 그 이유, 그리고 각 묶음 뒤에 있는 날짜별 엔지니어링 노트.',
+    heading: '변경 이력',
+    generatedNote: () => '저장소의 `packages/ranui/CHANGELOG.md`에서 생성합니다. 항목은 영어 원문을 유지합니다.',
+    alphaTitle: 'ranui는 사전 출시 단계입니다',
+    alphaBody: [
+      'Alpha, Beta, RC 버전에는 호환성을 깨는 변경이 포함될 수 있습니다. 정확한 버전을 고정하고 업데이트 전에 이 페이지를 확인하세요.',
+    ],
+    notesHeading: '엔지니어링 노트',
+    notesIntro: [
+      '한 묶음의 변경이 왜 일어났는지 적은 긴 글입니다. 여기서 요약하지 않고 코드 옆에 둡니다.',
+      '위 항목들 뒤에 있는 판단 과정이 거기에 있습니다.',
+    ],
+    tableHeaders: ['날짜', 'ranui', '저장소 전체'],
+    footer: (releases, npm) => [
+      `릴리스와 태그는 [GitHub](${releases})에, 배포된 모든 버전은`,
+      `[npm](${npm})에 있습니다.`,
+    ],
+  },
+  de: {
+    title: 'ranui-Änderungsprotokoll',
+    description:
+      'Was sich in ranui geändert hat — Hinzugefügtes, Geändertes, Behobenes und Entferntes samt Begründung, dazu die datierten Engineering-Notizen hinter jedem Schub.',
+    heading: 'Änderungsprotokoll',
+    generatedNote: () =>
+      'Aus `packages/ranui/CHANGELOG.md` im Repository erzeugt. Die Einträge bleiben im englischen Original.',
+    alphaTitle: 'ranui ist eine Vorabversion',
+    alphaBody: [
+      'Alpha-, Beta- und RC-Versionen können inkompatible Änderungen enthalten. Fixiere eine genaue Version und lies diese Seite vor Updates.',
+    ],
+    notesHeading: 'Engineering-Notizen',
+    notesIntro: [
+      'Ausführlichere Notizen dazu, warum ein Schub an Änderungen passiert ist — beim Code abgelegt',
+      'statt hier zusammengefasst. Sie sind die Begründung hinter den Einträgen oben.',
+    ],
+    tableHeaders: ['Datum', 'ranui', 'Repository-weit'],
+    footer: (releases, npm) => [
+      `Releases und Tags liegen auf [GitHub](${releases}), jede veröffentlichte`,
+      `Version auf [npm](${npm}).`,
+    ],
+  },
+  fa: {
+    title: 'تغییرات ranui',
+    description:
+      'چه چیزی در ranui تغییر کرد — افزوده، تغییریافته، اصلاح‌شده و حذف‌شده به همراه دلیل آن، و یادداشت‌های فنی تاریخ‌دار پشت هر دسته تغییر.',
+    heading: 'تغییرات',
+    generatedNote: () =>
+      'از `packages/ranui/CHANGELOG.md` مخزن ساخته شده است. مدخل‌ها به زبان انگلیسی اصلی باقی می‌مانند.',
+    alphaTitle: 'ranui در مرحله پیش‌انتشار است',
+    alphaBody: [
+      'نسخه‌های alpha، beta و RC ممکن است تغییر ناسازگار داشته باشند. نسخه دقیق را ثابت کنید و پیش از ارتقا این صفحه را بخوانید.',
+    ],
+    notesHeading: 'یادداشت‌های فنی',
+    notesIntro: [
+      'یادداشت‌های بلندتر دربارهٔ اینکه چرا یک دسته تغییر رخ داد، کنار خود کد نگه داشته می‌شوند نه',
+      'خلاصه‌شده در اینجا. استدلال پشت مدخل‌های بالا همان‌جاست.',
+    ],
+    tableHeaders: ['تاریخ', 'ranui', 'کل مخزن'],
+    footer: (releases, npm) => [
+      `انتشارها و برچسب‌ها در [GitHub](${releases}) و هر نسخهٔ منتشرشده در`,
+      `[npm](${npm}) است.`,
+    ],
+  },
+};

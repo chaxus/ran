@@ -1,0 +1,46 @@
+.ran-loading {
+  .cube {
+    --_ran-loading-units: 28;
+    width: var(--loading-cube-width, 28em);
+    height: var(--loading-cube-width, 28em);
+    position: var(--loading-cube-width, relative);
+    .cube1 {
+      background: var(--loading-cube1-background, currentColor);
+      width: var(--loading-cube1-width, 28em);
+      height: var(--loading-cube1-height, 28em);
+      position: var(--loading-cube1-position, absolute);
+      top: var(--loading-cube1-top, 0);
+      left: var(--loading-cube1-left, 0);
+      animation: var(--loading-cube1-animation, ran-loading-cube 1.8s infinite ease-in-out);
+      animation-play-state: var(--loading-cube1-animation-play-state, running);
+    }
+    .cube2 {
+      background: var(--loading-cube2-background, currentColor);
+      width: var(--loading-cube2-width, 28em);
+      height: var(--loading-cube2-height, 28em);
+      position: var(--loading-cube2-position, absolute);
+      top: var(--loading-cube2-top, 0);
+      left: var(--loading-cube2-left, 0);
+      animation: var(--loading-cube2-animation, ran-loading-cube 1.8s infinite ease-in-out);
+      animation-delay: var(--loading-cube2-animation-delay, -0.9s);
+      animation-play-state: var(--loading-cube2-animation-play-state, running);
+    }
+    @keyframes ran-loading-cube {
+      25% {
+        transform: var(--loading-cube-keyframes-25, translateX(42em) rotate(-90deg) scale(0.5));
+      }
+      50% {
+        transform: var(--loading-cube-keyframes-50, translateX(42em) translateY(42em) rotate(-179deg));
+      }
+      50.1% {
+        transform: var(--loading-cube-keyframes-501, translateX(42em) translateY(42em) rotate(-180deg));
+      }
+      75% {
+        transform: var(--loading-cube-keyframes-75, translateX(0) translateY(42em) rotate(-270deg) scale(0.5));
+      }
+      100% {
+        transform: var(--loading-cube-keyframes-100, rotate(-360deg));
+      }
+    }
+  }
+}

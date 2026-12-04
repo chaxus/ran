@@ -1,0 +1,32 @@
+{
+  "name": "im",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "sh ./bin/dev.sh",
+    "build": "vite build",
+    "tsc": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e:install": "playwright install chromium",
+    "test:e2e": "npm run e2e:install && playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "dependencies": {
+    "ranui": "workspace:*",
+    "ranuts": "workspace:*"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "ran",
+  "owner": {
+    "name": "chaxus",
+    "url": "https://github.com/chaxus/ran"
+  },
+  "description": "Product design methods and version-aware ranui and ranuts skills in one plugin.",
+  "metadata": {
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "ran",
+      "source": "./plugins/ran",
+      "description": "Product design methods and version-aware ranui and ranuts skills in one plugin.",
+      "author": {
+        "name": "chaxus"
+      }
+    }
+  ]
+}

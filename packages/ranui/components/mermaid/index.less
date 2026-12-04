@@ -1,0 +1,121 @@
+:host {
+  display: block;
+}
+
+.ran-mermaid {
+  position: relative;
+  padding: var(--ran-mermaid-padding, 0);
+}
+.ran-mermaid-diagram {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+.ran-mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Opt-in actions remain visible in normal flow; absent controls take no space. */
+.ran-mermaid-toolbar {
+  position: relative;
+  top: var(--ran-mermaid-toolbar-top, 0);
+  right: var(--ran-mermaid-toolbar-right, 0);
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ran-mermaid-toolbar-gap, var(--ran-space-1, 4px));
+  padding: var(--ran-mermaid-toolbar-padding, 0);
+  margin-bottom: var(--ran-space-2, 8px);
+  background: var(--ran-mermaid-toolbar-background, transparent);
+  box-shadow: var(--ran-mermaid-toolbar-shadow, none);
+}
+.ran-mermaid.has-controls .ran-mermaid-toolbar {
+  display: flex;
+}
+.ran-mermaid-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ran-mermaid-button-size, var(--ran-size-7, 32px));
+  height: var(--ran-mermaid-button-size, var(--ran-size-7, 32px));
+  min-width: var(--ran-size-7, 32px);
+  min-height: var(--ran-size-7, 32px);
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--ran-radius-sm, 8px);
+  background: transparent;
+  color: var(--ran-mermaid-button-color, var(--ran-color-text-secondary, #55555e));
+  cursor: pointer;
+}
+.ran-mermaid-btn:hover {
+  background: var(--ran-mermaid-button-hover-background, var(--ran-color-bg-muted, rgba(0, 0, 0, 0.06)));
+  color: var(--ran-mermaid-button-hover-color, var(--ran-color-text, #111113));
+}
+.ran-mermaid-btn:focus-visible {
+  outline: var(--ran-mermaid-button-focus-outline, 2px solid var(--ran-color-focus, #0a6cff));
+  outline-offset: var(--ran-mermaid-button-focus-outline-offset, 2px);
+}
+/* Download format menu (shown when the download attribute lists >1 format). */
+.ran-mermaid-menu {
+  position: absolute;
+  top: var(--ran-mermaid-menu-top, calc(100% + var(--ran-space-2, 8px)));
+  right: var(--ran-mermaid-toolbar-right, 8px);
+  display: flex;
+  flex-direction: column;
+  min-width: 132px;
+  padding: var(--ran-mermaid-menu-padding, var(--ran-space-1, 4px));
+  border-radius: var(--ran-radius-md, 12px);
+  background: var(--ran-mermaid-toolbar-background, var(--ran-color-bg-elevated, #ffffff));
+  box-shadow: var(--ran-mermaid-toolbar-shadow, var(--ran-shadow-menu, 0 2px 8px rgba(0, 0, 0, 0.12)));
+  z-index: 1;
+}
+.ran-mermaid-menu-item {
+  padding: var(--ran-mermaid-menu-item-padding-block, var(--ran-space-2, 8px))
+    var(--ran-mermaid-menu-item-padding-inline, var(--ran-space-3, 12px));
+  border: none;
+  border-radius: var(--ran-radius-sm, 8px);
+  background: transparent;
+  color: var(--ran-mermaid-menu-item-color, var(--ran-color-text, #111113));
+  text-align: left;
+  font-size: var(--ran-mermaid-menu-item-font-size, var(--ran-text-label-2, 13px));
+  font-weight: var(--ran-mermaid-menu-item-font-weight, var(--ran-text-label-weight, 500));
+  cursor: pointer;
+}
+.ran-mermaid-menu-item:hover {
+  background: var(--ran-mermaid-button-hover-background, var(--ran-color-bg-muted, rgba(0, 0, 0, 0.06)));
+}
+.ran-mermaid-error {
+  margin: 0;
+  padding: var(--ran-mermaid-error-padding, var(--ran-space-2, 8px) var(--ran-space-3, 12px));
+  border: var(--ran-skin-border-width, 1px) var(--ran-skin-border-style, solid) var(--ran-red-300, #ffe3e4);
+  border-radius: var(--ran-radius-sm, 8px);
+  background: var(--ran-mermaid-error-background, var(--ran-red-100, #ffeeef));
+  color: var(--ran-mermaid-error-color, var(--ran-color-danger-foreground, #d8001b));
+  font-family: var(--ran-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: var(--ran-mermaid-error-font-size, var(--ran-text-label-2, 13px));
+  font-weight: var(--ran-mermaid-error-font-weight, var(--ran-text-mono-weight-regular, 400));
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ran-mermaid-copy-status {
+  flex: 1;
+  min-width: 0;
+  color: var(--ran-color-danger);
+  font-size: var(--ran-text-label-2, 13px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+@media (hover: none), (pointer: coarse) {
+  .ran-mermaid-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .ran-mermaid-menu-item {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,73 @@
+:host {
+  display: block;
+  color: var(--ran-token-meter-color, var(--ran-color-text-secondary));
+  font-size: var(--ran-token-meter-font-size, var(--ran-text-label-3));
+}
+
+.ran-token-meter {
+  display: flex;
+  align-items: center;
+  gap: var(--ran-token-meter-gap, var(--ran-space-2));
+}
+
+/* The bar is an `<r-progress>`, so the meter's own tokens are mapped onto that component's
+   rather than restating a track and a fill here. `--ran-token-meter-*` stays the published
+   name; a page never has to know which element draws the bar. */
+.ran-token-meter-bar {
+  flex: 1;
+  /* Minimum, not fixed: the bar has to stay legible next to a long label in a narrow
+     composer, and a fixed width would either overflow it or waste the space it has. */
+  min-width: var(--ran-token-meter-track-width, 4rem);
+  /* r-progress defaults to a 20px box with an 8px track centred in it, which is sized for
+     a drag handle. This meter is not draggable, so the box is the bar. */
+  height: var(--ran-token-meter-track-height, 0.375rem);
+  --ran-progress-height: var(--ran-token-meter-track-height, 0.375rem);
+  --ran-progress-track-height: var(--ran-token-meter-track-height, 0.375rem);
+  --ran-progress-track-border-radius: var(--ran-token-meter-track-radius, var(--ran-radius-full));
+  --ran-progress-track-background: var(--ran-token-meter-track-background, var(--ran-color-bg-muted));
+  /* A gray step, not primary: at rest the meter is the quietest mark in the composer. */
+  --ran-progress-fill-background: var(--ran-token-meter-fill-background, var(--ran-gray-alpha-700));
+  --ran-progress-cursor: default;
+}
+
+/* r-progress scales its fill with no transition, which is right for a bar that is dragged.
+   This one only ever changes when a number changes, so the change is animated. */
+.ran-token-meter-bar::part(fill) {
+  transition: transform var(--ran-token-meter-transition, 200ms) ease-out;
+}
+
+/* The two escalations. `warn` says the window is filling; `over` says the next request
+   will not fit. Colour alone does not carry either: the `flag` part says it in words, the
+   meter's `title` states the exact numbers, and `level` is reflected for the page. */
+:host([level='warn']) .ran-token-meter-bar {
+  --ran-progress-fill-background: var(--ran-token-meter-warn-background, var(--ran-color-warning));
+}
+
+:host([level='over']) .ran-token-meter-bar {
+  --ran-progress-fill-background: var(--ran-token-meter-over-background, var(--ran-color-danger));
+}
+
+.ran-token-meter-flag {
+  flex: none;
+  color: var(--ran-color-text);
+  font-weight: var(--ran-text-label-weight);
+}
+
+.ran-token-meter-flag[hidden] {
+  display: none;
+}
+
+.ran-token-meter-text {
+  /* Labels and counts remain readable when the composer narrows. The track keeps its
+     minimum, while this readout wraps inside the remaining column instead of widening it. */
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ran-token-meter-bar::part(fill) {
+    transition: none;
+  }
+}

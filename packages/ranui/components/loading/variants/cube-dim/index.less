@@ -1,0 +1,87 @@
+.ran-loading {
+  .cube-dim {
+    --_ran-loading-units: 297;
+    margin-inline: var(--loading-cube-dim-margin-inline, auto);
+    height: var(--loading-cube-dim-height, 126em);
+    width: var(--loading-cube-dim-width, 126em);
+    padding: var(--loading-cube-dim-padding, 42em);
+    transform: var(--loading-cube-dim-transform, rotateX(45deg) rotateZ(45deg));
+    transform-style: var(--loading-cube-dim-transform-style, preserve-3d);
+    @keyframes anim {
+      50% {
+        transform: var(--loading-cube-dim-width, translateZ(7em));
+      }
+    }
+    &-item {
+      background-color: var(--loading-cube-dim-item-background-color, currentColor);
+      position: var(--loading-cube-dim-item-position, relative);
+      transform: var(--loading-cube-dim-item-transform, translateZ(42em));
+      transform-style: var(--loading-cube-dim-item-transform-style, preserve-3d);
+      /* transform only — the bare `0.25s` shorthand meant `all`, which also
+         faded the shadow color on a theme flip */
+      transition: var(--loading-cube-dim-item-transition, transform 0.25s);
+      box-shadow: var(
+        --loading-cube-dim-item-box-shadow,
+        182em 182em 21em color-mix(in srgb, currentColor 10%, transparent)
+      );
+      animation: var(--loading-cube-dim-item-animation, anim 1s infinite);
+      animation-play-state: var(--loading-cube-dim-item-animation-play-state, running);
+      float: var(--loading-cube-dim-item-float, left);
+      height: var(--loading-cube-dim-item-height, 42em);
+      width: var(--loading-cube-dim-item-width, 42em);
+      &:nth-child(1) {
+        animation-delay: var(--loading-cube-dim-item-nth-child-1-animation-delay, 0.05s);
+      }
+      &:nth-child(2) {
+        animation-delay: var(--loading-cube-dim-item-nth-child-2-animation-delay, 0.1s);
+      }
+      &:nth-child(3) {
+        animation-delay: var(--loading-cube-dim-item-nth-child-3-animation-delay, 0.15s);
+      }
+      &:nth-child(4) {
+        animation-delay: var(--loading-cube-dim-item-nth-child-4-animation-delay, 0.2s);
+      }
+      &:nth-child(5) {
+        animation-delay: var(--loading-cube-dim-item-nth-child-5-animation-delay, 0.25s);
+      }
+      &:nth-child(6) {
+        animation-delay: var(--loading-cube-dim-item-nth-child-6-animation-delay, 0.3s);
+      }
+      &:nth-child(7) {
+        animation-delay: var(--loading-cube-dim-item-nth-child-7-animation-delay, 0.35s);
+      }
+      &:nth-child(8) {
+        animation-delay: var(--loading-cube-dim-item-nth-child-8-animation-delay, 0.4s);
+      }
+      &:nth-child(9) {
+        animation-delay: var(--loading-cube-dim-item-nth-child-9-animation-delay, 0.45s);
+      }
+      &::before {
+        content: var(--loading-cube-dim-item-before-content, '');
+        float: var(--loading-cube-dim-item-before-float, left);
+        height: var(--loading-cube-dim-item-before-height, 42em);
+        position: var(--loading-cube-dim-item-before-position, absolute);
+        width: var(--loading-cube-dim-item-before-width, 42em);
+        background-color: var(
+          --loading-cube-dim-item-before-background-color,
+          color-mix(in srgb, currentColor 60%, transparent)
+        );
+        transform: var(--loading-cube-dim-item-before-transform, rotateY(90deg) translateX(42em));
+        transform-origin: var(--loading-cube-dim-item-before-transform-origin, 100% 0);
+      }
+      &::after {
+        content: var(--loading-cube-dim-item-after-content, '');
+        float: var(--loading-cube-dim-item-after-float, left);
+        height: var(--loading-cube-dim-item-after-height, 42em);
+        position: var(--loading-cube-dim-item-after-position, absolute);
+        width: var(--loading-cube-dim-item-after-width, 42em);
+        background-color: var(
+          --loading-cube-dim-item-after-background-color,
+          color-mix(in srgb, currentColor 80%, transparent)
+        );
+        transform: var(--loading-cube-dim-item-after-transform, rotateX(-90deg) translateY(42em));
+        transform-origin: var(--loading-cube-dim-item-after-transform-origin, 100% 100%);
+      }
+    }
+  }
+}

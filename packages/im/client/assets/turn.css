@@ -1,0 +1,131 @@
+/* A message is a message. No frame, no header, no card — the only structure the transcript
+   needs is the column rhythm and which side a turn sits on. */
+.turn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ran-space-1);
+  min-width: 0;
+}
+
+.turn-user {
+  align-items: flex-end;
+}
+
+/* The bubble is what identifies a user turn, together with the side. Capped well short of
+   the measure so a short message reads as an aside rather than as a full-width block, and
+   pre-wrap so the line breaks someone typed survive into it. */
+.turn-bubble {
+  border-radius: 1.25rem;
+  background: var(--ran-color-bg-muted);
+  padding: var(--ran-space-2) var(--ran-space-4);
+  max-width: min(32rem, 82%);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.turn-answer {
+  min-width: 0;
+}
+
+/* The compaction marker is a boundary notice, not conversation: one dim line, a step
+   quieter than anything anyone said. */
+.turn-system {
+  color: var(--ran-color-text-secondary);
+  font-size: var(--ran-text-label-3);
+}
+
+.turn-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ran-space-1);
+  /* Held back until the row is hovered or something inside it has focus: a row of buttons
+     under every message is louder than the messages. Focus is what keeps it reachable
+     without a pointer. */
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.ran-conversation-row:hover .turn-actions,
+.ran-conversation-row:focus-within .turn-actions {
+  opacity: 1;
+}
+
+/* An icon button with no line box, so the row it reserves is the height of a target rather
+   than the height of a line of text plus padding.
+   24px is the floor, not a preference: it is the minimum pointer target size (WCAG 2.5.8),
+   and this row is small and quiet enough already without being hard to hit. */
+.turn-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--ran-radius-sm);
+  background: none;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--ran-color-text-disabled);
+  cursor: pointer;
+}
+
+/* The two branch chevrons are one icon turned; `chevron-down` is the only one shipped. */
+.turn-action-previous r-icon {
+  transform: rotate(90deg);
+}
+
+.turn-action-next r-icon {
+  transform: rotate(-90deg);
+}
+
+.turn-action:hover {
+  background: var(--ran-color-bg-hover);
+  color: var(--ran-color-text);
+}
+
+.turn-action:focus-visible {
+  outline: 2px solid var(--ran-color-primary);
+  outline-offset: 2px;
+  /* Always visible when focused, whatever the hover state — otherwise keyboard users tab
+     onto a control they cannot see. */
+  opacity: 1;
+}
+
+.turn-branch-count {
+  color: var(--ran-color-text-disabled);
+  font-size: var(--ran-text-label-3);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn-actions {
+    transition: none;
+  }
+}
+
+/* Attachments above the message, on the same side as it. Capped so a screenshot is a
+   thumbnail in the transcript rather than a full-height wall between two sentences — the
+   point is that it was sent, and the original opens from the file it came from. */
+.turn-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ran-space-2);
+  max-width: 100%;
+}
+
+.turn-images img {
+  border: 1px solid var(--ran-color-border);
+  border-radius: var(--ran-radius-md);
+  max-width: min(16rem, 100%);
+  max-height: 12rem;
+  object-fit: cover;
+}
+
+/* A provider failure is not something the model said, so it does not share the message's
+   voice: its own line, in the error colour, under whatever did arrive. */
+.turn-failure {
+  margin: 0;
+  border-left: 2px solid var(--ran-color-danger);
+  padding-left: var(--ran-space-3);
+  color: var(--ran-color-danger);
+  font-size: var(--ran-text-label-3);
+}

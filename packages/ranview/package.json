@@ -1,0 +1,79 @@
+{
+  "name": "@alixex/ranview",
+  "version": "0.2.5",
+  "description": "Framework-free DOM construction with fine-grained reactivity — build once, update in place, in a browser or to a string",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./signal": "./src/signal.ts",
+    "./mocks": "./src/mocks.ts",
+    "./static": "./src/static.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chaxus/ran",
+    "directory": "packages/ranview"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "author": "chaxus",
+  "license": "MIT",
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json && node ../../bin/prepare-declarations.ts dist . && node bin/verify-static-build.ts",
+    "tsc": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench:ssr": "tsx ./bench/ssr.ts",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "ranuts": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "jsdom": "30.1.3",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "tsx": "catalog:"
+  },
+  "keywords": [
+    "dom",
+    "reactive",
+    "signals",
+    "fine-grained",
+    "ssr",
+    "no-vdom",
+    "web-components"
+  ],
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.js",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./signal": {
+        "types": "./dist/signal.d.ts",
+        "import": "./dist/signal.js"
+      },
+      "./mocks": {
+        "types": "./dist/mocks.d.ts",
+        "import": "./dist/mocks.js"
+      },
+      "./static": {
+        "types": "./dist/static.d.ts",
+        "import": "./dist/static.js"
+      }
+    }
+  }
+}

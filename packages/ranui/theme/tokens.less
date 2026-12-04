@@ -1,0 +1,321 @@
+// ranui design tokens — Graphite: Geist's monochrome model with cool-tinted neutrals.
+// The neutrals carry a faint blue cast so black reads as ink rather than flat; contrast
+// ratios in the comments are against the page background they sit on.
+// Layer 1: base palette (Geist scales). Layer 2: semantic tokens consumed by
+// components. Semantic tokens reference base scales so they flip automatically
+// when dark.less redefines the scale; see theme/dark.less.
+:root {
+  /* ── Backgrounds ────────────────────────────────────────────────── */
+  --ran-background-100: #ffffff;
+  --ran-background-200: #f7f7f8;
+
+  /* ── Gray scale ─────────────────────────────────────────────────── */
+  --ran-gray-100: #f0f0f2;
+  --ran-gray-200: #ebebee;
+  --ran-gray-300: #e2e2e6;
+  --ran-gray-400: #e4e4e8;
+  --ran-gray-500: #b8b8c0;
+  --ran-gray-600: #9d9da6;
+  --ran-gray-700: #8a8a94; /* 3.4:1 — control boundaries and disabled text, not body copy */
+  --ran-gray-800: #6e6e78;
+  --ran-gray-900: #55555e; /* 7.4:1 */
+  --ran-gray-1000: #111113; /* 18.9:1 */
+
+  /* ── Gray alpha (translucent, layer over any surface) ───────────── */
+  --ran-gray-alpha-100: #0000000d;
+  --ran-gray-alpha-200: #00000015;
+  --ran-gray-alpha-300: #0000001a;
+  --ran-gray-alpha-400: #00000014;
+  --ran-gray-alpha-500: #00000036;
+  --ran-gray-alpha-600: #0000003d;
+  --ran-gray-alpha-700: #00000070;
+  --ran-gray-alpha-800: #00000082;
+  --ran-gray-alpha-900: #000000b3;
+  --ran-gray-alpha-1000: #000000e8;
+
+  /* ── Blue ───────────────────────────────────────────────────────── */
+  --ran-blue-100: #f0f7ff;
+  --ran-blue-200: #e9f4ff;
+  --ran-blue-300: #dfefff;
+  --ran-blue-400: #cae7ff;
+  --ran-blue-500: #94ccff;
+  --ran-blue-600: #48aeff;
+  --ran-blue-700: #0a6cff; /* focus */
+  --ran-blue-800: #0a5bd8; /* link, 6.0:1 */
+  --ran-blue-900: #005ff2;
+  --ran-blue-1000: #002359;
+
+  /* ── Red ────────────────────────────────────────────────────────── */
+  --ran-red-100: #ffeeef;
+  --ran-red-200: #ffe8ea;
+  --ran-red-300: #ffe3e4;
+  --ran-red-400: #ffd7d6;
+  --ran-red-500: #ffb1b3;
+  --ran-red-600: #ff676d;
+  --ran-red-700: #d70f2f; /* white text on it: 5.3:1 */
+  --ran-red-800: #ea001d;
+  --ran-red-900: #d8001b;
+  --ran-red-1000: #47000c;
+
+  /* ── Amber ──────────────────────────────────────────────────────── */
+  --ran-amber-100: #fff6de;
+  --ran-amber-200: #fff4cf;
+  --ran-amber-300: #fff1c1;
+  --ran-amber-400: #ffdc73;
+  --ran-amber-500: #ffc543;
+  --ran-amber-600: #ffa600;
+  --ran-amber-700: #ffae00;
+  --ran-amber-800: #ff9300;
+  --ran-amber-900: #aa4d00;
+  --ran-amber-1000: #561900;
+
+  /* ── Green ──────────────────────────────────────────────────────── */
+  --ran-green-100: #ecfdec;
+  --ran-green-200: #e5fce7;
+  --ran-green-300: #d3fad1;
+  --ran-green-400: #b9f5bc;
+  --ran-green-500: #82eb8d;
+  --ran-green-600: #4ce15e;
+  --ran-green-700: #28a948;
+  --ran-green-800: #279141;
+  --ran-green-900: #107d32;
+  --ran-green-1000: #003a00;
+
+  /* ── Semantic colors (component-facing; flip with the base scale) ─ */
+  /* Primary = the monochrome action (Vercel/Geist): black-on-white in light,
+     white-on-black in dark. The brand/primary tone carries no hue — blue is
+     reserved for links (--ran-color-link) and the focus ring only.
+     `-text` is the inverse ink for text/icons sitting ON a primary surface; it
+     must flip too (else white-on-white in dark). hover/active step toward the
+     page bg and are overridden in dark.less. */
+  --ran-color-primary: var(--ran-gray-1000);
+  --ran-color-primary-hover: #2a2a2e;
+  --ran-color-primary-active: #3f3f46;
+  --ran-color-primary-text: var(--ran-background-100);
+  --ran-color-success: var(--ran-green-700);
+  --ran-color-warning: var(--ran-amber-700);
+  --ran-color-danger: var(--ran-red-700);
+  /* Small status text uses the foreground scale; solid fills keep step 700.
+     The scale overrides in dark.less also resolve these aliases in dark mode. */
+  --ran-color-warning-foreground: var(--ran-amber-900);
+  --ran-color-danger-foreground: var(--ran-red-900);
+
+  --ran-color-bg: var(--ran-background-100);
+  --ran-color-bg-subtle: var(--ran-background-200);
+  --ran-color-bg-elevated: var(--ran-background-100);
+  --ran-color-bg-muted: var(--ran-gray-100);
+  /* interaction states — Geist scale (200 hover bg, 300 active bg) */
+  --ran-color-bg-hover: var(--ran-gray-200);
+  --ran-color-bg-active: var(--ran-gray-300);
+  --ran-color-text: var(--ran-gray-1000);
+  --ran-color-text-secondary: var(--ran-gray-900);
+  --ran-color-text-disabled: var(--ran-gray-700);
+  --ran-color-border: var(--ran-gray-400);
+  --ran-color-border-secondary: var(--ran-gray-300);
+  /* interaction states — Geist scale (500 hover border, 600 active border) */
+  --ran-color-border-hover: var(--ran-gray-500);
+  --ran-color-border-active: var(--ran-gray-600);
+  /* The boundary of something you operate (input, checkbox, select, switch). Decorative
+     hairlines stay on --ran-color-border; a control's edge has to clear 3:1 on its own. */
+  --ran-color-border-control: var(--ran-gray-700);
+  --ran-color-border-control-hover: var(--ran-gray-900);
+  /* Distinct from a typed value, still readable: 5.0:1 light, 5.3:1 dark on an elevated surface. */
+  --ran-color-text-placeholder: var(--ran-gray-800);
+  /* The one focus colour. --ran-focus-ring draws it as a box-shadow; a component that
+     can only use `outline` writes `2px solid var(--ran-color-focus)` at a 2px offset. */
+  --ran-color-focus: var(--ran-blue-700);
+  --ran-color-link: var(--ran-blue-800);
+
+  /* ── Typography ─────────────────────────────────────────────────── */
+  --ran-font-family:
+    'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --ran-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --ran-font-size: 14px;
+  --ran-line-height: 1.5715;
+
+  /* ── Typography roles (DESIGN.md §3: choose a role, not a raw size) ──
+     Decide by role — the role fixes size + weight (+ line-height /
+     tracking where relevant). Geist caps weight at 600 (semibold);
+     emphasis comes from size/spacing, not heavier weight. A role is a
+     tool, not a law — transient/decorative UI (toast flashes, active-link
+     emphasis) that doesn't fit any role keeps its own one-off component
+     token instead of being forced in. */
+  --ran-text-heading-weight: 600;
+  --ran-text-heading-tracking: -0.03em;
+  --ran-text-heading-1: 32px;
+  --ran-text-heading-2: 24px;
+  --ran-text-heading-3: 20px;
+  --ran-text-heading-4: 16px;
+
+  --ran-text-label-weight: 500;
+  --ran-text-label-1: 14px;
+  --ran-text-label-2: 13px;
+  --ran-text-label-3: 12px;
+
+  --ran-text-copy-weight: 400;
+  --ran-text-copy-1: 16px;
+  --ran-text-copy-2: 14px;
+
+  --ran-text-button-size: 14px;
+  --ran-text-button-weight: 500;
+  --ran-text-button-line-height: 1;
+
+  --ran-text-mono-weight-regular: 400;
+  --ran-text-mono-weight-medium: 500;
+
+  /* ── Radius ───────────────────────────────────────────────────────
+     One family, nested by the design guide's radius rule (inner = outer − inset): a control is sm, a card that
+     holds controls at a 4px inset is md, a panel lg, a page-level frame xl. */
+  --ran-radius-xs: 4px;
+  --ran-radius-sm: 8px;
+  --ran-radius-md: 12px;
+  --ran-radius-lg: 16px;
+  --ran-radius-xl: 24px;
+  --ran-radius-full: 9999px;
+
+  /* ── Spacing (4px base unit) ────────────────────────────────────── */
+  --ran-space-1: 4px;
+  --ran-space-2: 8px;
+  --ran-space-3: 12px;
+  --ran-space-4: 16px;
+  --ran-space-6: 24px;
+  --ran-space-8: 32px;
+  --ran-space-10: 40px;
+  --ran-space-16: 64px;
+  --ran-space-24: 96px;
+
+  /* ── Sizing (element intrinsic dimensions: icons, control heights,
+     small square/rect controls) — a deliberately separate scale from
+     Spacing above. Sizing and spacing have different ranges and
+     progressions (a 4px-doubling spacing scale produces awkward values
+     for icon/control sizes), and consumers should be able to retune one
+     without perturbing the other — an icon getting bigger shouldn't also
+     widen every gap that happens to share its px value. Steps below are
+     not invented: they formalize the values already repeated across
+     components (checkbox, skeleton, select, theme-switch, colorpicker,
+     input, mermaid/math/theme-switch buttons, player controls) before
+     this scale existed. Numeric overlap with a Spacing step (e.g.
+     --ran-size-4 / --ran-space-6 both 24px) is coincidence, not aliasing —
+     keep them independent tokens. */
+  --ran-size-1: 16px;
+  --ran-size-2: 18px;
+  --ran-size-3: 20px;
+  --ran-size-4: 24px;
+  --ran-size-5: 28px;
+  --ran-size-6: 30px;
+  --ran-size-7: 32px;
+
+  /* ── Elevation — three tiers, each must be perceptible ──────────────
+     elevated = in-flow surfaces (card, section), kept subtle since they
+     also have a border. menu = floating overlays (dropdown, select,
+     popover, message/toast). modal = blocking dialogs. */
+  --ran-shadow-elevated: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --ran-shadow-menu: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px -8px rgba(0, 0, 0, 0.16);
+  --ran-shadow-modal: 0 2px 4px rgba(0, 0, 0, 0.06), 0 24px 64px -12px rgba(0, 0, 0, 0.24);
+
+  /* ── Z-index ladder (overlays) ──────────────────────────────────────
+     Floating overlays portal to <body>, so they need an explicit stacking
+     tier above page content. Dropdowns/popovers sit above modals so a select
+     opened inside a modal stays visible; toasts sit above everything. Override
+     a tier globally here, or per component via --ran-[component]-z-index. */
+  --ran-z-modal: 1000;
+  --ran-z-dropdown: 1100;
+  --ran-z-message: 1200;
+
+  /* ── Focus ring ─────────────────────────────────────────────────── */
+  /* One treatment for every control: a 2px page-coloured gap, then 2px of --ran-color-focus.
+     The control's own border does not change colour on focus — the ring is the signal. */
+  --ran-focus-ring: 0 0 0 2px var(--ran-background-100), 0 0 0 4px var(--ran-color-focus);
+  /* For a control on a fixed dark surface whatever the page theme (r-player's bar over
+     video): a light ring colour that stays legible there. Deliberately not redefined in
+     dark.less — it tracks that surface, not the page. */
+  --ran-focus-ring-inverse-color: #fff;
+
+  /* Media uses a fixed dark canvas beneath white playback controls in both page
+     themes. Deliberately not redefined in dark.less: letterboxing belongs to
+     the media surface rather than the surrounding page background. */
+  --ran-media-background: #000;
+
+  /* Over a backdrop (r-glass) legibility depends on what is behind the surface, not on the
+     page theme: ink and edges follow the backdrop's brightness. Deliberately not redefined
+     in dark.less. */
+  --ran-backdrop-ink-dark: #fff;
+  --ran-backdrop-ink-light: #18181b;
+  --ran-backdrop-highlight: rgba(255, 255, 255, 0.6);
+  --ran-backdrop-edge-light: rgba(15, 23, 42, 0.14);
+  --ran-backdrop-shadow-light: rgba(15, 23, 42, 0.28);
+
+  /* ── Motion ─────────────────────────────────────────────────────── */
+  --ran-motion-duration-fast: 0.14s;
+  --ran-motion-duration-base: 0.2s;
+  --ran-motion-duration-slow: 0.28s;
+
+  /* Easing curves. `standard` is the general in-out; the spring family is
+     distilled from tuned SwiftUI springs (response/damping → single-overshoot
+     bézier) for interaction polish.
+     ⚠️ Pair these with MOTION props only (transform / opacity) — never palette
+     props (background / color / border / box-shadow). Palette transitions make
+     every theme flip fade component-by-component instead of switching with the
+     host page in one frame; the library must not impose that on consumers
+     (see components/button/index.less). */
+  --ran-motion-ease-standard: cubic-bezier(0.2, 0, 0, 1); /* decelerating, general purpose */
+  --ran-motion-ease-snappy: cubic-bezier(0.33, 0, 0.15, 1); /* quick, no overshoot — toggles, small state */
+  --ran-motion-ease-spring: cubic-bezier(
+    0.3,
+    1.1,
+    0.4,
+    1
+  ); /* a trace of overshoot — one expressive host moment, never a component default */
+  --ran-motion-ease-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1); /* playful overshoot — opt-in only, no default uses it */
+  --ran-motion-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1); /* calm, no overshoot — reveals, layout */
+
+  /* ── Skin primitives (component-facing; kept minimal) ───────────── */
+  --ran-skin-border-width: 1px;
+  --ran-skin-border-style: solid;
+  --ran-skin-raised-shadow: var(--ran-shadow-elevated);
+  --ran-skin-font-family: var(--ran-font-family);
+  /* `border-image-slice`'s inset — was repeated as an identical, un-shared
+     4px literal in button/checkbox/input/modal/message; formalized here the
+     same way border-width already was. */
+  --ran-skin-border-image-width: 4px;
+
+  /* ── Surface language: glass (explicit; default face stays solid) ─
+     Apple macOS 27 Liquid Glass (Light Fill+Shadow + GLASS effect): Small UI
+     blur for controls, Large UI blur for overlays. Refraction stays on r-glass.
+     Activate with setSurface('glass') / data-ran-surface="glass". */
+  /* Apple Light Fill is ~0.7 white LIGHTEN — keep frost readable on pale pages. */
+  --ran-surface-glass-blur: 12px;
+  --ran-surface-glass-saturate: 180%;
+  --ran-surface-glass-brightness: 1.08;
+  --ran-surface-glass-fill: rgba(255, 255, 255, 0.55);
+  --ran-surface-glass-specular:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.14) 24%, transparent 48%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.28) 0%, transparent 30%);
+  --ran-surface-glass-border: rgba(255, 255, 255, 0.72);
+  --ran-surface-glass-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(255, 255, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.4), inset 0 0 0 0.5px rgba(255, 255, 255, 0.5);
+  --ran-surface-glass-overlay-blur: 18px;
+  --ran-surface-glass-overlay-fill: rgba(255, 255, 255, 0.48);
+  --ran-surface-glass-overlay-specular:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 24%, transparent 48%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.22) 0%, transparent 30%),
+    radial-gradient(120% 55% at 50% -8%, rgba(255, 255, 255, 0.28), transparent 58%);
+  --ran-surface-glass-overlay-border: rgba(255, 255, 255, 0.72);
+  --ran-surface-glass-overlay-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.25), 0 0 0 0.5px rgba(255, 255, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.4), inset 0 0 0 0.5px rgba(255, 255, 255, 0.5),
+    inset 0 -24px 48px rgba(255, 255, 255, 0.1);
+  --ran-surface-glass-solid-fallback: var(--ran-color-bg-elevated);
+  --ran-surface-glass-solid-shadow: var(--ran-shadow-elevated);
+  --ran-surface-glass-overlay-solid-fallback: var(--ran-color-bg-elevated);
+  --ran-surface-glass-overlay-solid-shadow: var(--ran-shadow-modal);
+  /*
+   * Interactive washes on frosted chrome / overlay rows. Graphite keeps
+   * --ran-color-bg-hover; glass pilots read these so hosts (and agents) do not
+   * re-declare per-menu hover colours.
+   */
+  --ran-surface-glass-hover: color-mix(in srgb, var(--ran-gray-1000) 8%, transparent);
+  --ran-surface-glass-selected: color-mix(in srgb, var(--ran-gray-100) 58%, transparent);
+}

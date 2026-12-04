@@ -1,0 +1,95 @@
+:host {
+  display: block;
+  /* Without an intrinsic width, a block box with no content sizes to 0 inside a
+     flex row (e.g. the docs <Demo> preview, or any flex layout) — the bar
+     silently disappears. A default width makes the component work out of the
+     box; consumers can still override via style="width:…" or the token. */
+  width: var(--ran-progress-width, 100%);
+  height: var(--ran-progress-height, var(--ran-size-3, 20px));
+  &:active,
+  &:focus {
+    outline: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  &(:focus-visible) {
+    outline: var(--ran-progress-focus-outline, 2px solid var(--ran-color-focus, #0a6cff));
+    outline-offset: var(--ran-progress-focus-outline-offset, 2px);
+    border-radius: var(--ran-radius-full, 9999px);
+  }
+}
+
+.ran-progress {
+  position: var(--ran-progress-position, relative);
+  cursor: var(--ran-progress-cursor, pointer);
+  width: var(--ran-progress-width, 100%);
+  height: 100%;
+  &:active,
+  &:focus {
+    outline: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  &-wrap {
+    width: var(--ran-progress-track-width, 100%);
+    height: var(--ran-progress-track-height, 8px);
+    border-radius: var(--ran-progress-track-border-radius, var(--ran-radius-full, 9999px));
+    background: var(--ran-progress-track-background, var(--ran-gray-200, #ebebee));
+    // Was a plain in-flow `position: relative`, which put the track flush at
+    // the *top* of `.ran-progress` — fine only when the host's own height
+    // exactly equals the track height. The moment a consumer gives the host
+    // extra height without giving the track all of it too (e.g. the player's
+    // volume slider: a 20px-tall host so its icon can sit at a normal size,
+    // but a 4px track), the track visibly sat at the top instead of centered,
+    // offset from anything vertically centered beside it (like that icon).
+    // Centering unconditionally here means the track always sits mid-height
+    // of whatever the host's own height is, matching how a slider is
+    // expected to behave next to other same-row controls, regardless of the
+    // host/track height ratio.
+    position: var(--ran-progress-track-position, absolute);
+    top: var(--ran-progress-track-top, 50%);
+    left: var(--ran-progress-track-left, 0);
+    transform: var(--ran-progress-track-transform, translateY(-50%));
+    overflow: var(--ran-progress-track-overflow, hidden);
+    &-value {
+      position: var(--ran-progress-fill-position, absolute);
+      top: var(--ran-progress-fill-top, 0);
+      left: var(--ran-progress-fill-left, 0);
+      height: var(--ran-progress-fill-height, 100%);
+      width: var(--ran-progress-fill-width, 100%);
+      transform: scaleX(var(--progress-percent, 0));
+      transform-origin: var(--ran-progress-fill-transform-origin, 0 0);
+      will-change: var(--ran-progress-fill-will-change, transform);
+      /* Monochrome primary, matching the rest of the design system (was a
+         leftover Ant-Design-era teal→green gradient unrelated to any token). */
+      background: var(--ran-progress-fill-background, var(--ran-color-primary, #111113));
+      border-radius: var(--ran-progress-fill-border-radius, var(--ran-radius-full, 9999px));
+    }
+  }
+  &-dot {
+    position: var(--ran-progress-dot-position, absolute);
+    // Centered the same way as `-wrap` above (`top: 50%` + a `translateY`
+    // folded into the combined transform below) instead of the previous
+    // `calc((track-height - dot-height) / 2)`. That calc only centered the
+    // dot *relative to the track*, which was correct exactly because the
+    // track itself was assumed to sit flush at `.ran-progress`'s top edge —
+    // once the track is centered instead (see `-wrap`), that assumption no
+    // longer holds, and centering both independently the same way keeps them
+    // aligned with each other regardless of how tall `.ran-progress` itself
+    // is relative to either.
+    top: var(--ran-progress-dot-top, 50%);
+    left: calc(var(--progress-percent, 0) * 100%);
+    transform: var(--ran-progress-dot-transform, translate(-50%, -50%));
+    border-radius: var(--ran-progress-dot-border-radius, 50%);
+    // `border-box` so the declared width/height is the dot's actual rendered size —
+    // `content-box` (the browser default) would add the border on top, quietly
+    // growing the dot past what the width/height tokens (and the `top` calc above,
+    // which assumes the tokens are the true size) say.
+    box-sizing: border-box;
+    width: var(--ran-progress-dot-width, 14px);
+    height: var(--ran-progress-dot-height, 14px);
+    background: var(--ran-progress-dot-background, var(--ran-color-primary, #111113));
+    border: var(--ran-progress-dot-border, 2px solid var(--ran-color-bg-elevated, #ffffff));
+    box-shadow: var(--ran-progress-dot-box-shadow, var(--ran-shadow-elevated, 0 1px 2px rgba(0, 0, 0, 0.15)));
+    cursor: var(--ran-progress-dot-cursor, pointer);
+    touch-action: none;
+  }
+}

@@ -1,0 +1,38 @@
+.ran-loading {
+  .stretch {
+    --_ran-loading-units: 70;
+    width: var(--loading-stretch-width, 56em);
+    height: var(--loading-stretch-height, 70em);
+    text-align: var(--loading-stretch-text-align, center);
+    display: var(--loading-stretch-display, flex);
+    flex-flow: var(--loading-stretch-flex-flow, row nowrap);
+    justify-content: var(--loading-stretch-justify-content, space-between);
+    align-items: var(--loading-stretch-align-items, center);
+    @keyframes ran-loading-stretch {
+      0%,
+      40%,
+      100% {
+        transform: var(--loading-stretch-keyframes-0, scaleY(0.4));
+      }
+      20% {
+        transform: var(--loading-stretch-keyframes-20, scaleY(1));
+      }
+    }
+    div {
+      background-color: var(--loading-stretch-div-background-color, currentColor);
+      height: var(--loading-stretch-div-height, 100%);
+      width: var(--loading-stretch-div-width, 5.6em);
+      animation: var(--loading-stretch-div-animation, ran-loading-stretch 1.2s infinite ease-in-out);
+      animation-play-state: var(--loading-stretch-div-animation-play-state, running);
+    }
+    @animation-delay-base: -1.3s;
+    .set-animation-delay(@index) when (@index > 1) {
+      @animation-delay: @animation-delay-base + (@index * 0.1s);
+      .rect@{index} {
+        animation-delay: var(--loading-stretch-rect-animation-delay, ~'@{animation-delay}');
+      }
+      .set-animation-delay(@index - 1);
+    }
+    .set-animation-delay(5);
+  }
+}

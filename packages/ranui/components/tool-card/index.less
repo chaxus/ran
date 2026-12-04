@@ -1,0 +1,161 @@
+:host {
+  display: block;
+  min-width: 0;
+  color: var(--ran-tool-card-color, var(--ran-color-text));
+  font-size: var(--ran-tool-card-font-size, var(--ran-text-copy-2));
+}
+
+/* A run of tool calls is a list, not a stack of boxes. Twelve bordered cards down a
+   transcript is twelve things competing with the answer; twelve one-line rows is a list
+   you can skim. The chrome is `r-disclosure-row` — this element owns only what goes in it
+   and what the body looks like. */
+.ran-tool-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ran-tool-card-body-gap, var(--ran-space-2));
+  /* Indented by the row's own title column, so the body sits under the title. */
+  padding: var(
+    --ran-tool-card-body-padding,
+    var(--ran-space-2) 0 var(--ran-space-2) var(--ran-disclosure-body-indent, var(--ran-space-6))
+  );
+}
+
+/* IN/OUT, terminal output and diff hunks are one code surface, shared with r-markdown's code
+   blocks: subtle fill, 1px border, 8px radius, 8×12 padding, 13px mono. Each IO section is
+   capped and scrolls on its own so a long input never buries a short output. */
+.ran-tool-card-io {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ran-tool-card-io-border-color, var(--ran-color-border));
+  border-radius: var(--ran-tool-card-io-radius, var(--ran-radius-sm));
+  background: var(--ran-tool-card-io-background, var(--ran-color-bg-subtle));
+  min-width: 0;
+  font-size: var(--ran-text-label-2);
+}
+
+.ran-tool-card-io-section {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--ran-tool-card-io-gutter-gap, var(--ran-space-3));
+  align-items: baseline;
+  padding: var(--ran-tool-card-io-padding, var(--ran-space-2) var(--ran-space-3));
+  max-height: var(--ran-tool-card-io-max-height, 9.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ran-tool-card-io-section + .ran-tool-card-io-section {
+  border-top: 1px solid var(--ran-tool-card-io-border-color, var(--ran-color-border));
+}
+
+/* Secondary ink, not disabled: the gutter is quieter than the payload but still has to be
+   read (disabled is about 2.9:1 on this surface). Sticky so the label stays put while its own section scrolls under it. */
+.ran-tool-card-io-label {
+  position: sticky;
+  top: 0;
+  color: var(--ran-tool-card-io-label-color, var(--ran-color-text-secondary));
+  font-size: var(--ran-tool-card-io-label-size, var(--ran-text-label-3));
+  font-family: var(--ran-tool-card-output-font, var(--ran-font-mono));
+  user-select: none;
+}
+
+.ran-tool-card-io-text {
+  min-width: 0;
+  font-weight: var(--ran-tool-card-output-weight, var(--ran-text-mono-weight-regular));
+  font-family: var(--ran-tool-card-output-font, var(--ran-font-mono));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ran-tool-card-io-text[data-error] {
+  color: var(--ran-tool-card-io-error-color, var(--ran-color-danger));
+}
+
+.ran-tool-card-output {
+  margin: 0;
+  // A tool result is unbounded — a fetched page, a file, a log. The card summarises a call;
+  // it is not the place to lay out ten thousand characters down the transcript.
+  max-height: var(--ran-tool-card-output-max-height, 18rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ran-tool-card-io-border-color, var(--ran-color-border));
+  border-radius: var(--ran-tool-card-output-radius, var(--ran-radius-sm));
+  background: var(--ran-tool-card-output-background, var(--ran-color-bg-subtle));
+  padding: var(--ran-tool-card-output-padding, var(--ran-space-2) var(--ran-space-3));
+  font-size: var(--ran-text-label-2);
+  font-weight: var(--ran-tool-card-output-weight, var(--ran-text-mono-weight-regular));
+  font-family: var(--ran-tool-card-output-font, var(--ran-font-mono));
+  white-space: pre;
+}
+
+.ran-tool-card-output-wrap {
+  white-space: pre-wrap;
+  // `break-word` leaves a long URL or a base64 blob pushing the card wider than its column.
+  overflow-wrap: anywhere;
+}
+
+.ran-tool-card-file + .ran-tool-card-file {
+  margin-top: var(--ran-tool-card-file-gap, var(--ran-space-3));
+}
+
+.ran-tool-card-path {
+  margin-bottom: var(--ran-tool-card-path-gap, var(--ran-space-1));
+  color: var(--ran-tool-card-path-color, var(--ran-color-text-secondary));
+  font-family: var(--ran-tool-card-output-font, var(--ran-font-mono));
+}
+
+.ran-tool-card-hunk {
+  overflow-x: auto;
+  border: 1px solid var(--ran-tool-card-io-border-color, var(--ran-color-border));
+  border-radius: var(--ran-tool-card-output-radius, var(--ran-radius-sm));
+  background: var(--ran-tool-card-output-background, var(--ran-color-bg-subtle));
+  /* Block padding only: the lines carry the inline padding so added/removed fills run edge
+     to edge. */
+  padding-block: var(--ran-space-2);
+  font-size: var(--ran-text-label-2);
+  font-family: var(--ran-tool-card-output-font, var(--ran-font-mono));
+  white-space: pre;
+}
+
+.ran-tool-card-hunk + .ran-tool-card-hunk {
+  margin-top: var(--ran-tool-card-hunk-gap, var(--ran-space-2));
+}
+
+.ran-tool-card-line {
+  display: flex;
+  gap: var(--ran-tool-card-line-gap, var(--ran-space-2));
+  padding: 0 var(--ran-tool-card-line-padding, var(--ran-space-3));
+}
+
+.ran-tool-card-line[data-kind='added'] {
+  background: var(--ran-tool-card-added-background, var(--ran-green-200));
+}
+
+.ran-tool-card-line[data-kind='removed'] {
+  background: var(--ran-tool-card-removed-background, var(--ran-red-200));
+}
+
+.ran-tool-card-gutter {
+  flex: none;
+  min-width: var(--ran-tool-card-gutter-width, var(--ran-size-4));
+  color: var(--ran-tool-card-gutter-color, var(--ran-color-text-secondary));
+  text-align: right;
+  user-select: none;
+}
+
+.ran-tool-card-locations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ran-tool-card-locations-gap, var(--ran-space-2));
+  margin-top: var(--ran-tool-card-locations-margin, var(--ran-space-3));
+}
+
+.ran-tool-card-location {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--ran-tool-card-location-color, var(--ran-color-link));
+  font: inherit;
+  font-family: var(--ran-tool-card-output-font, var(--ran-font-mono));
+  cursor: pointer;
+}

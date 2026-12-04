@@ -1,0 +1,37 @@
+# npm
+node_modules
+package-lock.json
+npminstall-debug.log
+# common
+.temp
+cache
+.claude/**
+.superpowers/**
+# mac
+.DS_Store
+# eslint
+.eslintcache
+# vite
+vite.config.ts.timestamp*
+config.ts.timestamp*
+dist
+# ranui
+test-results/
+playwright-report/
+/playwright/.cache/
+# jscpd
+report
+# tesseract
+*.traineddata
+
+# test coverage
+coverage
+
+# Credentials. packages/im reads .env from here for its API key, so an untracked
+# rule is the difference between a local secret and a committed one.
+.env
+.env.*
+!.env.example
+
+# Verified release tarballs and receipts
+.release/

@@ -1,0 +1,216 @@
+@import url('../../theme/surface-frost.less');
+
+:host {
+  // A bare custom element defaults to `display: inline`, which silently drops
+  // `transform` entirely (it only applies to block/inline-block/etc. boxes) —
+  // the enter/exit animations below (`translateY` + `opacity`) never had a
+  // box that could render them on.
+  display: var(--ran-message-host-display, block);
+  &([type="toast"]) {
+    .ran-message {
+      &-notice {
+        padding: var(--ran-message-notice-toast-padding, 8px);
+        text-align: var(--ran-message-notice-toast-text-align, center);
+        max-width: var(--ran-message-notice-toast-max-width, 90%);
+        margin: var(--ran-message-notice-toast-margin, 0 auto);
+        word-break: var(--ran-message-notice-toast-word-break, normal);
+        overflow-wrap: anywhere;
+        &-content {
+          display: var(--ran-message-content-toast-display, inline-block);
+          padding: var(--ran-message-content-toast-padding, var(--ran-space-3, 12px) var(--ran-space-4, 16px));
+          /* An inverse pill: text colour as the surface, page colour as the ink. Both flip
+             with the theme, so it stays the highest-contrast pair in either mode and still
+             reads apart from the elevated notices. A fixed translucent black vanished on a
+             dark page. The transparent border keeps its box the same size as a notice's. */
+          background: var(--ran-message-content-toast-background, var(--ran-color-text, #111113));
+          border: var(--ran-message-content-toast-border, 1px solid transparent);
+          border-radius: var(--ran-message-content-toast-border-radius, var(--ran-radius-md, 12px));
+          pointer-events: var(--ran-message-content-toast-pointer-events, all);
+          &-info {
+            align-items: var(--ran-message-info-toast-align-items, center);
+            display: var(--ran-message-info-toast-display, flex);
+            span {
+              margin: var(--ran-message-text-toast-margin, 0);
+              padding: var(--ran-message-text-toast-padding, 0);
+              font-size: var(--ran-message-text-toast-font-size, var(--ran-text-copy-2, 14px));
+              font-weight: var(--ran-message-text-toast-font-weight, var(--ran-text-copy-weight, 400));
+              font-variant: var(--ran-message-text-toast-font-variant, tabular-nums);
+              list-style: var(--ran-message-text-toast-list-style, none);
+              font-feature-settings: var(--ran-message-text-toast-font-feature-settings, 'tnum');
+              z-index: var(--ran-message-text-toast-z-index, 1010);
+              width: var(--ran-message-text-toast-width, 100%);
+              pointer-events: var(--ran-message-text-toast-pointer-events, none);
+              color: var(--ran-message-text-toast-color, var(--ran-color-bg, #ffffff));
+            }
+          }
+        }
+      }
+    }
+  }
+}
+.ran-message-icon {
+  flex: none;
+  font-size: var(--ran-message-icon-size, 16px);
+  margin-inline-end: var(--ran-message-icon-gap, var(--ran-space-2, 8px));
+}
+:host([type='success']) .ran-message-icon {
+  color: var(--ran-message-icon-success-color, var(--ran-color-success));
+}
+:host([type='warning']) .ran-message-icon {
+  color: var(--ran-message-icon-warning-color, var(--ran-color-warning-foreground));
+}
+:host([type='error']) .ran-message-icon {
+  color: var(--ran-message-icon-error-color, var(--ran-color-danger));
+}
+:host([type='info']) .ran-message-icon {
+  color: var(--ran-message-icon-info-color, var(--ran-color-link));
+}
+:host([type='toast']) .ran-message-icon {
+  display: none;
+}
+.ran-message {
+  &-notice {
+    padding: var(--ran-message-notice-padding, 8px);
+    text-align: var(--ran-message-notice-text-align, center);
+    max-width: var(--ran-message-notice-max-width, 90%);
+    margin: var(--ran-message-notice-margin, 0 auto);
+    word-break: var(--ran-message-notice-word-break, normal);
+    overflow-wrap: anywhere;
+    &-content {
+      display: var(--ran-message-content-display, inline-block);
+      padding: var(--ran-message-content-padding, var(--ran-space-3, 12px) var(--ran-space-4, 16px));
+      background: var(--ran-message-content-background, var(--ran-color-bg-elevated, #ffffff));
+      border: var(--ran-message-content-border, 1px solid var(--ran-color-border, #e4e4e8));
+      border-image-source: var(--ran-message-content-border-image-source, none);
+      border-image-slice: var(--ran-message-content-border-image-slice, 8);
+      border-image-width: var(--ran-message-content-border-image-width, var(--ran-skin-border-image-width, 4px));
+      border-image-outset: 0;
+      border-image-repeat: stretch;
+      border-radius: var(--ran-message-content-border-radius, var(--ran-radius-md, 12px));
+      box-shadow: var(
+        --ran-message-content-box-shadow,
+        var(--ran-shadow-menu, 0 2px 4px #0000000d, 0 8px 24px -6px #00000024)
+      );
+      pointer-events: var(--ran-message-content-pointer-events, all);
+      &-info {
+        align-items: var(--ran-message-info-align-items, center);
+        display: var(--ran-message-info-display, flex);
+        span {
+          margin: var(--ran-message-text-margin, 0);
+          padding: var(--ran-message-text-padding, 0);
+          color: var(--ran-message-text-color, var(--ran-color-text, #111113));
+          font-size: var(--ran-message-text-font-size, var(--ran-text-copy-2, 14px));
+          font-weight: var(--ran-message-text-font-weight, var(--ran-text-copy-weight, 400));
+          font-variant: var(--ran-message-text-font-variant, tabular-nums);
+          list-style: var(--ran-message-text-list-style, none);
+          font-feature-settings: var(--ran-message-text-font-feature-settings, 'tnum');
+          z-index: var(--ran-message-text-z-index, 1010);
+          width: var(--ran-message-text-width, 100%);
+          pointer-events: var(--ran-message-text-pointer-events, none);
+        }
+      }
+    }
+  }
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ranui-message {
+  box-sizing: var(--ran-message-box-sizing, border-box);
+  margin: var(--ran-message-margin, 0);
+  padding: var(--ran-message-padding, 0);
+  color: var(--ran-message-color, var(--ran-color-text, #111113));
+  font-size: var(--ran-message-font-size, var(--ran-text-copy-2, 14px));
+  font-weight: var(--ran-message-font-weight, var(--ran-text-copy-weight, 400));
+  font-variant: var(--ran-message-font-variant, tabular-nums);
+  line-height: var(--ran-message-line-height, 1.5715);
+  list-style: var(--ran-message-ist-style, none);
+  font-feature-settings: var(--ran-message-font-feature-settings, 'tnum');
+  position: var(--ran-message-position, fixed);
+  top: var(--ran-message-top, 8px);
+  left: var(--ran-message-left, 0);
+  z-index: var(--ran-message-z-index, var(--ran-z-message, 1200));
+  width: var(--ran-message-width, 100%);
+  pointer-events: var(--ran-message-pointer-events, none);
+}
+
+// Motion, after Sonner: only `transform` and `opacity` move, as transitions driven by the
+// host's `data-state` (index.ts), so nothing animates layout and an interrupted toast carries
+// on from where it is. The old keyframes grew the padding on the way in and collapsed
+// max-height on the way out, so a toast swelled 15px, snapped back when its class came off,
+// and dragged everything below it along.
+//
+// Entering, a toast slides down from above its own top while it fades in, decelerating with
+// no overshoot (400ms, Sonner's). Leaving is shorter and accelerates (200ms). The toasts below
+// a leaving one slide up into place through the same transition on `translate`, which
+// composes with `transform` (index.ts measures them).
+:host {
+  transition:
+    transform var(--ran-message-enter-duration, 400ms)
+      var(--ran-message-enter-easing, var(--ran-motion-ease-standard, cubic-bezier(0.2, 0, 0, 1))),
+    opacity var(--ran-message-enter-duration, 400ms)
+      var(--ran-message-enter-easing, var(--ran-motion-ease-standard, cubic-bezier(0.2, 0, 0, 1))),
+    translate var(--ran-message-enter-duration, 400ms)
+      var(--ran-message-enter-easing, var(--ran-motion-ease-standard, cubic-bezier(0.2, 0, 0, 1))),
+    scale var(--ran-message-enter-duration, 400ms)
+      var(--ran-message-enter-easing, var(--ran-motion-ease-standard, cubic-bezier(0.2, 0, 0, 1)));
+}
+// A stacked container (`stacked: true`) piles its toasts in one grid cell; container.ts sets
+// each one's offset and scale. `translate` and `scale` compose with the enter and exit
+// `transform`, and shrinking from the bottom edge is what leaves the older ones peeking out.
+:host([data-stack]) {
+  grid-area: 1 / 1;
+  transform-origin: 50% 100%;
+  translate: 0 var(--ran-message-stack-offset, 0px);
+  scale: var(--ran-message-stack-scale, 1);
+}
+// Faded, not `visibility: hidden`: unhiding a toast inside the live region could have it
+// announced a second time when the pile fans out.
+:host([data-buried]) {
+  opacity: 0;
+}
+:host([data-buried]) .ran-message-notice-content {
+  pointer-events: none;
+}
+:host([data-state='enter']) {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+:host([data-state='exit']) {
+  opacity: 0;
+  transform: translateY(-100%);
+  transition-duration: var(--ran-message-exit-duration, 200ms);
+  // Material's standard accelerate: the leave gathers speed instead of easing out.
+  transition-timing-function: var(--ran-message-exit-easing, cubic-bezier(0.4, 0, 1, 1));
+}
+// The reduced-motion sheet every shadow root adopts reaches the shadow tree, not the host.
+// Without motion a toast still has to appear and go: it fades, briefly, and does not travel.
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: opacity var(--ran-motion-duration-fast, 0.14s) linear;
+  }
+  :host([data-state]) {
+    transform: none;
+  }
+}
+
+// Glass frost for status notices only; toast stays the inverse solid pill.
+.ran-message-glass-surface() {
+  .ran-message-notice-content {
+    .ran-frost-overlay();
+    .ran-frost-overlay-reduced();
+  }
+}
+
+:host([surface='glass']:not([type='toast'])) {
+  .ran-message-glass-surface();
+}
+
+/* Chromium drops :host-context(...):not(...); put the host check inside :host(). */
+:host-context([data-ran-surface='glass']):host(:not([surface='solid']):not([type='toast'])) {
+  .ran-message-glass-surface();
+}

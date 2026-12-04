@@ -1,0 +1,32 @@
+:host {
+  display: inline;
+}
+
+a {
+  color: var(--ran-color-link, #0a5bd8);
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  border-radius: var(--ran-radius-sm, 6px);
+
+  @media (hover: hover) {
+    &:hover {
+      text-decoration: underline;
+      opacity: 0.85;
+    }
+  }
+
+  &:focus-visible {
+    outline: var(--ran-link-focus-outline, 2px solid var(--ran-color-focus, #0a6cff));
+    outline-offset: var(--ran-link-focus-outline-offset, 2px);
+  }
+}
+
+:host([active]) a {
+  /* Active-state emphasis only, not paired with a size change — doesn't fit
+     any typography role (heading is the only 600-weight role and requires
+     ≥16px). A scale is a tool, not a law: kept as its own one-off token. */
+  font-weight: var(--ran-link-active-font-weight, 600);
+  text-decoration: underline;
+}

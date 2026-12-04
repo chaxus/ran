@@ -1,0 +1,98 @@
+@import url('../../theme/surface-frost.less');
+
+:host {
+  display: var(--ran-card-display, block);
+  box-sizing: border-box;
+  min-height: var(--ran-card-min-height, 0);
+}
+
+.ran-card-glass-surface() {
+  .ran-card {
+    .ran-frost-control();
+    .ran-frost-control-reduced();
+  }
+}
+
+/*
+ * Apple: Liquid Glass stays on the functional layer. Cards sit in the content
+ * layer, so they stay solid under document glass. Opt in with surface="glass"
+ * only when the card itself is the frosted plate (e.g. a floating tool tray).
+ */
+:host([surface='glass']) {
+  .ran-card-glass-surface();
+}
+
+/* Interactive card (Geist): opt in with the `hoverable` attribute — the border
+   darkens one step (400 → 500). Non-interactive cards must not react to hover. */
+/* No transition: border-color / box-shadow are palette props and would fade on
+   a theme flip; the hover state snaps, matching the rest of the library. */
+:host([hoverable]:hover) .ran-card {
+  border-color: var(--ran-card-hover-border-color, var(--ran-color-border-hover, #b8b8c0));
+  box-shadow: var(--ran-card-hover-shadow, var(--ran-shadow-elevated, 0 1px 2px rgba(0, 0, 0, 0.04)));
+}
+
+.ran-card {
+  display: grid;
+  align-content: start;
+  gap: var(--ran-card-gap, var(--ran-space-4, 16px));
+  height: 100%;
+  min-width: 0;
+  padding: var(--ran-card-padding, var(--ran-space-4, 16px));
+  border-width: var(--ran-skin-border-width, 1px);
+  border-style: var(--ran-skin-border-style, solid);
+  border-color: var(--ran-card-border-color, var(--ran-color-border, #e4e4e8));
+  border-radius: var(--ran-card-radius, var(--ran-radius-md));
+  /* Same in-flow surface as r-section, so a card nested in a section never steps down
+     (darker) from its parent in dark mode. */
+  background: var(--ran-card-background, var(--ran-color-bg-elevated));
+  box-shadow: var(--ran-card-shadow, var(--ran-shadow-elevated));
+  box-sizing: border-box;
+
+  &-header {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--ran-card-header-gap, var(--ran-space-4, 16px));
+  }
+
+  &-title-area {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &-title {
+    margin: 0;
+    color: var(--ran-card-title-color, var(--ran-color-text));
+    font-size: var(--ran-card-title-font-size, var(--ran-text-heading-4, 16px));
+    font-weight: var(--ran-card-title-font-weight, var(--ran-text-heading-weight, 600));
+    letter-spacing: var(--ran-card-title-letter-spacing, var(--ran-text-heading-tracking, -0.03em));
+    line-height: 1.3;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &-description {
+    margin: var(--ran-card-description-margin-top, var(--ran-space-1, 4px)) 0 0;
+    color: var(--ran-card-description-color, var(--ran-color-text-secondary));
+    font-size: var(--ran-card-description-font-size, var(--ran-text-copy-2, 14px));
+    font-weight: var(--ran-card-description-font-weight, var(--ran-text-copy-weight, 400));
+    line-height: 1.5;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &-body {
+    min-width: 0;
+  }
+
+  &-footer {
+    min-width: 0;
+  }
+}

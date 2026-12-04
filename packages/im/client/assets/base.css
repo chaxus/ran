@@ -1,0 +1,270 @@
+/* ranui's design tokens, which every rule below consumes. Imported here rather than from
+   the client entry so the browser has them from the first paint: the page is server
+   rendered, and tokens arriving with the script would leave the shell unstyled until then.
+
+   Without this every `--ran-*` reference resolves to nothing — and a `border: 1px solid
+   var(--undefined)` is invalid at computed-value time, so it does not fall back to a
+   default border, it produces no border at all. The components still looked right, because
+   each carries its own styles with its own fallbacks inside its shadow root; only the page
+   chrome was unstyled, which is exactly the kind of thing that reads as "fine" in a
+   screenshot. */
+@import 'ranui/style';
+
+/* Page chrome only. Everything inside the conversation styles itself: rows are mounted
+   into r-conversation's shadow tree, so a page rule cannot reach them — which is why every
+   row this app mounts is a custom element that brings its own styles. */
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  background: var(--ran-color-bg);
+  color: var(--ran-color-text);
+  font-family: var(--ran-font-family);
+  font-size: var(--ran-text-copy-2);
+}
+
+/* Full width, not a centred 860px block. `r-conversation` already centres its own message
+   column at a readable measure; capping the page as well meant the transcript was squeezed
+   to whatever was left after the sidebar — 596px on a 1512px screen — with dead space on
+   both sides. The component owns the measure; the page owns the frame. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ran-space-3);
+  box-sizing: border-box;
+  padding: var(--ran-space-4);
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.page-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ran-space-3);
+}
+
+.page-title {
+  margin: 0;
+  font-size: var(--ran-text-heading-3);
+  font-weight: var(--ran-text-heading-weight);
+}
+
+.page-notice {
+  flex: none;
+  margin: 0;
+  border: 1px solid var(--ran-color-border);
+  border-radius: var(--ran-radius-md);
+  background: var(--ran-color-bg-subtle);
+  padding: var(--ran-space-2) var(--ran-space-3);
+  color: var(--ran-color-text-secondary);
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  gap: var(--ran-space-3);
+  min-height: 0;
+}
+
+.sessions {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--ran-space-2);
+  width: 240px;
+  min-height: 0;
+}
+
+.sessions-list {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.session {
+  display: flex;
+  align-items: center;
+  gap: var(--ran-space-2);
+  border-radius: var(--ran-radius-md);
+  padding: var(--ran-space-2);
+  cursor: pointer;
+}
+
+.session:hover {
+  background: var(--ran-color-bg-hover);
+}
+
+/* The open conversation, marked by more than colour: `aria-current` carries it to a screen
+   reader and the weight carries it to anyone who cannot separate the two backgrounds. */
+.session[aria-current='true'] {
+  background: var(--ran-color-bg-active);
+  font-weight: var(--ran-text-label-weight);
+}
+
+.session-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.session-time {
+  flex: none;
+  color: var(--ran-color-text-secondary);
+  font-size: var(--ran-text-label-3);
+}
+
+.session-delete {
+  flex: none;
+  visibility: hidden;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--ran-color-text-secondary);
+  cursor: pointer;
+}
+
+.session:hover .session-delete,
+.session-delete:focus-visible {
+  visibility: visible;
+}
+
+/* One measure for the whole thread. Custom properties inherit through a shadow boundary, so
+   declaring it here is what `r-conversation` centres its message column at *and* what the
+   composer below matches — the two would otherwise sit on different axes, with messages
+   centred in a narrow column above an input spanning the whole panel. */
+.thread {
+  --thread-measure: 46rem;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ran-space-3);
+  min-width: 0;
+  min-height: 0;
+}
+
+.chat {
+  --ran-conversation-measure: var(--thread-measure);
+}
+
+/* On a narrow screen the list becomes a strip above the thread rather than a column beside
+   it: 220px of sidebar on a phone leaves nothing for the conversation. */
+@media (max-width: 720px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sessions {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+  }
+
+  .sessions-list {
+    display: flex;
+    flex: 1;
+    gap: var(--ran-space-2);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .session {
+    flex: none;
+    max-width: 160px;
+  }
+
+  .session-time,
+  .session-delete {
+    display: none;
+  }
+}
+
+.chat {
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--ran-color-border);
+  border-radius: var(--ran-radius-lg);
+  overflow: hidden;
+}
+
+.composer-shell {
+  box-sizing: border-box;
+  margin: 0 auto;
+  border-top: 1px solid var(--ran-color-border);
+  padding: var(--ran-space-3);
+  width: 100%;
+  max-width: calc(var(--thread-measure) + var(--ran-space-4));
+}
+
+/* The real file input stays in the accessibility tree and stays keyboard-reachable; it is
+   only pulled out of the visual flow, because `display: none` would take it out of both. */
+.picker {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Anywhere over the composer is a target, so a dropped file does not have to be aimed. */
+.composer-shell.is-dropping {
+  outline: 2px dashed var(--ran-color-primary);
+  outline-offset: -4px;
+  background: var(--ran-color-bg-subtle);
+}
+
+/* The strip above the input: what the turn is doing on the left, what it costs on the right. */
+.composer-status {
+  display: flex;
+  align-items: center;
+  gap: var(--ran-space-3);
+  margin-bottom: var(--ran-space-2);
+  min-height: 1.25rem;
+}
+
+/* Sized by the page, not by the element: the meter fills whatever width it is given, and
+   given the whole composer it becomes a metre of empty track with a number at the end. */
+.composer-meter {
+  margin-left: auto;
+  max-width: 16rem;
+}
+
+.composer-elapsed {
+  margin: 0;
+  color: var(--ran-color-text-secondary);
+  font-size: var(--ran-text-label-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.composer {
+  display: flex;
+  gap: var(--ran-space-2);
+  padding: 0;
+}
+
+.composer-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The composer wraps on a narrow screen rather than squeezing the field to nothing; the
+   field takes the first row on its own and the controls follow. */
+@media (max-width: 480px) {
+  .composer {
+    flex-wrap: wrap;
+  }
+
+  .composer-input {
+    flex-basis: 100%;
+  }
+}

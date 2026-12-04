@@ -1,0 +1,261 @@
+@import url('../../theme/surface-frost.less');
+
+:host {
+  position: var(--ran-input-host-position, relative);
+  display: var(--ran-input-host-display, flex);
+  flex-direction: column;
+  box-sizing: var(--ran-input-host-box-sizing, border-box);
+}
+
+.ran-input-glass-apply() {
+  .ran-input {
+    .ran-frost-control();
+    .ran-frost-control-reduced();
+    /* Keep the control edge readable on frost — glass border alone can fall under 3:1. */
+    border-color: var(--ran-input-glass-border-color, var(--ran-color-border-control, #8a8a94));
+  }
+}
+
+/*
+ * Apple: form fields live in the content layer. They stay solid under document
+ * glass so long forms stay readable and do not stack frost on a glass card.
+ * Opt in with surface="glass" for toolbar-like fields on a chrome plate.
+ */
+:host([surface='glass']:not([disabled])) {
+  .ran-input-glass-apply();
+}
+// A static caption above the field (Luke Wroblewski's/NN·g's top-aligned-label
+// research: ~2x faster form completion than side-aligned; also sidesteps a
+// whole class of accessibility failure that inline-only/floating labels are
+// prone to under WCAG 2.1 3.3.2/1.4.3). It renders in normal block flow as a
+// sibling of `.ran-input` — see `listenLabel` in index.ts — so it always
+// occupies its own space above the field and can never overlap adjacent
+// content the way an absolutely-positioned floating label could.
+.ran-input-label {
+  display: var(--ran-input-label-display, block);
+  flex: none;
+  margin-bottom: var(--ran-input-label-margin-bottom, var(--ran-space-1, 4px));
+  font-size: var(--ran-input-label-font-size, var(--ran-text-label-1, 14px));
+  font-weight: var(--ran-input-label-font-weight, var(--ran-text-label-weight, 500));
+  color: var(--ran-input-label-color, var(--ran-color-text, #111113));
+}
+// `status`/`disabled` are mirrored onto the host (see the property setters in
+// index.ts), so :host(...) reaches them even though the label now lives
+// outside `.ran-input` as its own sibling — not `.ran-input[status] ~
+// .ran-input-label`, which would require the label to come *after*
+// `.ran-input` in DOM order (it comes before, being the field's caption).
+:host([status='error']) .ran-input-label {
+  color: var(--ran-input-label-error-color, var(--ran-color-danger-foreground, #d8001b));
+}
+:host([status='warning']) .ran-input-label {
+  color: var(--ran-input-label-warning-color, var(--ran-color-warning-foreground, #aa4d00));
+}
+:host([disabled]) .ran-input-label {
+  color: var(--ran-input-label-disabled-color, var(--ran-color-text-disabled, #8a8a94));
+  cursor: var(--ran-input-label-disabled-cursor, not-allowed);
+}
+.ran-input {
+  box-sizing: var(--ran-input-box-sizing, border-box);
+  position: var(--ran-input-position, relative);
+  display: var(--ran-input-display, flex);
+  // Center content on the cross axis so a taller host (consumer sets `height`
+  // on :host) keeps icon + input + suffix vertically centred instead of top-aligned.
+  align-items: var(--ran-input-align-items, center);
+  width: var(--ran-input-width, 100%);
+  // The host stacks caption, control and helper. Only the control takes the
+  // remaining fixed height; 100% of the whole host would count the caption twice.
+  // An automatic-height field retains the same native 32px control minimum.
+  flex: 1 1 auto;
+  height: var(--ran-input-height, auto);
+  min-width: var(--ran-input-min-width, 0);
+  padding: var(--ran-input-padding, 0px 0px 0px 4px);
+  color: var(--ran-input-color, var(--ran-color-text, #111113));
+  font-size: var(--ran-input-font-size, var(--ran-text-label-3, 12px));
+  font-family: var(--ran-input-font-family, var(--ran-skin-font-family, inherit));
+  line-height: var(--ran-input-line-height, 1.5715);
+  background-color: var(--ran-input-background-color, var(--ran-color-bg-elevated, #ffffff));
+  background-image: var(--ran-input-background-image, none);
+  border: var(--ran-input-border, 1px solid var(--ran-color-border-control, #8a8a94));
+  border-image-source: var(--ran-input-border-image-source, none);
+  border-image-slice: var(--ran-input-border-image-slice, 8);
+  border-image-width: var(--ran-input-border-image-width, var(--ran-skin-border-image-width, 4px));
+  border-image-outset: 0;
+  border-image-repeat: stretch;
+  border-radius: var(--ran-input-border-radius, var(--ran-radius-sm, 6px));
+  // No default transition: border-color / box-shadow / color are palette props
+  // and would fade on a theme flip. Consumers can opt in via the hook var.
+  transition: var(--ran-input-transition, none);
+  // overflow: var(--ran-input-overflow, hidden);
+  min-height: var(--ran-input-min-height, var(--ran-size-7, 32px));
+  .ran-icon {
+    display: var(--ran-input-icon-display, flex);
+    align-items: var(--ran-input-icon-align-items, center);
+    justify-content: var(--ran-input-icon-justify-content, center);
+  }
+  /* :has(:focus-visible) instead of :focus-within — a mouse click also focuses
+     the native input, and :focus-within fired for that too, leaving a ring on
+     every click. Keyboard-only, matching r-button's :focus-visible convention;
+     the token also matches r-checkbox's ring for a consistent focus treatment. */
+  // The ring is the focus signal; the border keeps its colour so the two do not read as
+  // a doubled blue edge (see --ran-focus-ring in theme/tokens.less).
+  // A status border (error, warning) outranks this: :not([status]) keeps red red on focus.
+  &:not([status]):has(.ran-input-content:focus-visible) {
+    border-color: var(--ran-input-active-border-color, var(--ran-color-border-control, #8a8a94));
+  }
+  &:has(.ran-input-content:focus-visible) {
+    box-shadow: var(--ran-input-active-box-shadow, var(--ran-focus-ring));
+    border-right-width: var(--ran-input-active-border-right-width, 1px);
+    outline: var(--ran-input-active-outline, 0);
+  }
+  // Hover darkens the border one step on the gray ladder — matching
+  // r-button/r-card's own hover treatment — rather than switching to blue,
+  // which DESIGN.md reserves for links and focus only.
+  // (hover: hover), not a width breakpoint: a mouse in a narrow window still hovers.
+  @media (hover: hover) {
+    &:hover:not([disabled]) {
+      border-color: var(--ran-input-hover-border-color, var(--ran-color-border-control-hover, #55555e));
+      border-right-width: var(--ran-input-hover-border-right-width, 1px);
+    }
+  }
+  /* Status icon — a non-color cue (shape) so error/warning is not signalled
+     by color alone (see DESIGN.md §7). CSS mask so it tints with the token. */
+  &[status='error'],
+  &[status='warning'] {
+    .ran-input-content {
+      padding-right: var(--ran-input-content-status-padding-right, var(--ran-space-8, 32px));
+    }
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: var(--ran-input-status-icon-right, var(--ran-space-3, 12px));
+      width: var(--ran-input-status-icon-width, var(--ran-size-1, 16px));
+      height: var(--ran-input-status-icon-height, var(--ran-size-1, 16px));
+      transform: translateY(-50%);
+      pointer-events: none;
+      mask-position: center;
+      mask-repeat: no-repeat;
+      mask-size: contain;
+      -webkit-mask-position: center;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-size: contain;
+    }
+  }
+  &[status='error'] {
+    border-color: var(--ran-input-error-border-color, var(--ran-color-danger, #d70f2f));
+    &::after {
+      background-color: var(--ran-color-danger, #d70f2f);
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1a7 7 0 100 14A7 7 0 008 1zm-.75 3.5h1.5v5h-1.5v-5zM8 11a1 1 0 110 2 1 1 0 010-2z'/%3E%3C/svg%3E");
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1a7 7 0 100 14A7 7 0 008 1zm-.75 3.5h1.5v5h-1.5v-5zM8 11a1 1 0 110 2 1 1 0 010-2z'/%3E%3C/svg%3E");
+    }
+  }
+  &[status='warning'] {
+    border-color: var(--ran-input-warning-border-color, var(--ran-color-warning, #ffae00));
+    &::after {
+      background-color: var(--ran-color-warning, #ffae00);
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5l6.85 11.86a.5.5 0 01-.43.75H1.58a.5.5 0 01-.43-.75L8 1.5zm-.75 4.25v3.5h1.5v-3.5h-1.5zM8 10.75a1 1 0 110 2 1 1 0 010-2z'/%3E%3C/svg%3E");
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5l6.85 11.86a.5.5 0 01-.43.75H1.58a.5.5 0 01-.43-.75L8 1.5zm-.75 4.25v3.5h1.5v-3.5h-1.5zM8 10.75a1 1 0 110 2 1 1 0 010-2z'/%3E%3C/svg%3E");
+    }
+  }
+  &[disabled] {
+    color: var(--ran-input-disabled-color, var(--ran-color-text-disabled, #8a8a94));
+    // Recessed rather than faded: the subtle surface sits below elevated in both themes.
+    background-color: var(--ran-input-disabled-background-color, var(--ran-color-bg-subtle, #f7f7f8));
+    border-color: var(--ran-input-disabled-border-color, var(--ran-color-border, #e4e4e8));
+    box-shadow: var(--ran-input-disabled-box-shadow, none);
+    cursor: var(--ran-input-disabled-cursor, not-allowed);
+    opacity: var(--ran-input-disabled-opacity, 1);
+    & > .ran-input-content {
+      color: var(--ran-input-content-disabled-color, var(--ran-color-text-disabled, #8a8a94));
+      background-color: var(--ran-input-content-disabled-background-color, var(--ran-color-bg-subtle, #f7f7f8));
+      border-color: var(--ran-input-content-disabled-border-color, var(--ran-color-border, #e4e4e8));
+      box-shadow: var(--ran-input-content-disabled-box-shadow, none);
+      cursor: var(--ran-input-content-disabled-cursor, not-allowed);
+      opacity: var(--ran-input-content-disabled-opacity, 1);
+    }
+  }
+  &-content {
+    box-sizing: var(--ran-input-content-box-sizing, border-box);
+    writing-mode: var(--ran-input-content-writing-mode, horizontal-tb);
+    text-rendering: var(--ran-input-content-text-rendering, auto);
+    letter-spacing: var(--ran-input-content-letter-spacing, normal);
+    word-spacing: var(--ran-input-content-word-spacing, normal);
+    text-transform: var(--ran-input-content-text-transform, none);
+    text-indent: var(--ran-input-content-text-indent, 0px);
+    text-shadow: var(--ran-input-content-text-shadow, none);
+    text-align: var(--ran-input-content-text-align, start);
+    cursor: var(--ran-input-content-cursor, text);
+    touch-action: var(--ran-input-content-touch-action, manipulation);
+    -webkit-appearance: var(--ran-input-content--webkit-appearance, none);
+    text-overflow: var(--ran-input-content-text-overflow, ellipsis);
+    box-sizing: var(--ran-input-content-box-sizing, border-box);
+    margin: var(--ran-input-content-margin, 0);
+    font-variant: var(--ran-input-content-font-variant, tabular-nums);
+    list-style: var(--ran-input-content-list-style, none);
+    font-feature-settings: var(--ran-input-content-font-feature-settings, 'tnum');
+    position: var(--ran-input-content-position, relative);
+    border: var(--ran-input-content-border, none);
+    width: var(--ran-input-content-width, 100%);
+    height: var(--ran-input-content-height, 100%);
+    min-height: var(--ran-input-content-min-height, var(--ran-size-6, 30px));
+    min-width: var(--ran-input-content-min-width, 0);
+    color: var(--ran-input-content-color, var(--ran-color-text, #111113));
+    font-size: var(--ran-input-content-font-size, var(--ran-text-copy-2, 14px));
+    line-height: var(--ran-input-content-line-height, 1.48);
+    background-color: var(--ran-input-content-background-color, var(--ran-color-bg-elevated, #ffffff));
+    background-image: var(--ran-input-content-background-image, none);
+    // See note above — palette props never transition, so theme flips are instant.
+    transition: var(--ran-input-content-transition, none);
+    outline: var(--ran-input-content-outline, none);
+    border-radius: var(--ran-input-content-border-radius, var(--ran-radius-sm, 6px));
+    padding: var(--ran-input-content-padding, 0 0 0 var(--ran-space-1, 4px));
+    font-weight: var(--ran-input-content-font-weight, var(--ran-text-copy-weight, 400));
+    // Mobile Chrome/Safari paint a translucent tap-highlight rectangle over a
+    // tapped element by default — easy to mistake for a stray focus ring
+    // (`.ran-progress`/`:host` already guards against the same thing elsewhere
+    // in this library; the input's own native `<input>` was missing it).
+    -webkit-tap-highlight-color: transparent;
+    &:focus,
+    &:focus-visible,
+    &:hover {
+      border: var(--ran-input-content-hover-border, none);
+      // The native `<input>`'s own default focus ring is suppressed here —
+      // the *intended* focus indicator is `--ran-focus-ring`'s box-shadow on
+      // the outer `.ran-input` wrapper (`:has(.ran-input-content:focus-visible)`
+      // below), not this inner element's own chrome. `none`, not `0`: `0` only
+      // zeroes `outline-width` and leaves `outline-style`/`-color` from the
+      // UA stylesheet in place, which some engines still paint a sliver of.
+      outline: var(--ran-input-content-hover-outline, none);
+      box-shadow: var(--ran-input-content-hover-box-shadow, none);
+    }
+    &::placeholder {
+      color: var(--ran-input-content-placeholder-color, var(--ran-color-text-placeholder, #6e6e78));
+    }
+    &::-webkit-search-cancel-button {
+      display: none;
+      -webkit-appearance: none;
+    }
+  }
+}
+
+/* Helper / validation message below the field — a text cue for status
+   (DESIGN.md §7). Hidden when empty. */
+.ran-input-message {
+  flex: none;
+  margin-top: var(--ran-input-message-margin-top, 4px);
+  font-size: var(--ran-input-message-font-size, var(--ran-text-label-3, 12px));
+  font-weight: var(--ran-input-message-font-weight, var(--ran-text-label-weight, 500));
+  line-height: var(--ran-input-message-line-height, 1.5);
+  color: var(--ran-input-message-color, var(--ran-color-text-secondary, #55555e));
+  &:empty {
+    display: none;
+  }
+}
+:host([status='error']) .ran-input-message {
+  flex: none;
+  color: var(--ran-input-message-error-color, var(--ran-color-danger-foreground, #d8001b));
+}
+:host([status='warning']) .ran-input-message {
+  flex: none;
+  color: var(--ran-input-message-warning-color, var(--ran-color-warning-foreground, #aa4d00));
+}

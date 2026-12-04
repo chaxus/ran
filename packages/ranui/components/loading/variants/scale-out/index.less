@@ -1,0 +1,20 @@
+.ran-loading {
+  .scale-out {
+    --_ran-loading-units: 56;
+    width: var(--loading-scale-out-width, 56em);
+    height: var(--loading-scale-out-height, 56em);
+    background: var(--loading-scale-out-background, currentColor);
+    border-radius: var(--loading-scale-out-border-radius, 100%);
+    animation: var(--loading-scale-out-animation, ran-loading-scale-out 1s infinite ease-in-out);
+    animation-play-state: var(--loading-scale-out-animation-play-state, running);
+    @keyframes ran-loading-scale-out {
+      0% {
+        transform: var(--loading-scale-out-keyframes-0-transform, scale(0));
+      }
+      100% {
+        transform: var(--loading-scale-out-keyframes-100-transform, scale(1));
+        opacity: var(--loading-scale-out-keyframes-100-transform, 0);
+      }
+    }
+  }
+}

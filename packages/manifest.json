@@ -1,0 +1,29 @@
+{
+  "$comment": "Every directory under packages/ is declared here, with the checks it runs in CI. This file is executable, not descriptive: bin/run-checks.ts runs a check across the packages that declare it, so a package listed here as checked really is checked, and one that is not says why. bin/verify-packages.ts keeps it honest against what is on disk. Order is the order checks run in.",
+  "packages": {
+    "ranuts": {
+      "status": "product",
+      "checks": ["tsc", "test"]
+    },
+    "ranview": {
+      "status": "product",
+      "checks": ["tsc", "test"]
+    },
+    "ranui": {
+      "status": "product",
+      "checks": ["tsc", "test", "verify:design"]
+    },
+    "docs": {
+      "status": "support",
+      "checks": ["tsc", "test", "verify:design"]
+    },
+    "ranpress": {
+      "status": "support",
+      "checks": ["tsc", "test"]
+    },
+    "im": {
+      "status": "experimental",
+      "checks": ["tsc", "test"]
+    }
+  }
+}

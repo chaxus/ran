@@ -1,0 +1,143 @@
+:host {
+  /* MathML inherits `color` via currentColor, so pointing this at the theme text
+     token makes the formula follow light/dark automatically — no re-render needed. */
+  display: var(--ran-math-display, block);
+  color: var(--ran-math-color, var(--ran-color-text, inherit));
+  position: var(--ran-math-position, relative);
+  min-width: 0;
+  max-width: 100%;
+}
+
+:host([display='inline']) {
+  display: var(--ran-math-inline-display, inline-block);
+}
+
+.ran-math {
+  min-width: 0;
+  position: relative;
+  text-align: var(--ran-math-align, center);
+}
+:host([display='inline']) .ran-math {
+  text-align: initial;
+}
+
+.ran-math-error {
+  margin: 0;
+  padding: var(--ran-math-error-padding, var(--ran-space-2, 8px) var(--ran-space-3, 12px));
+  border: var(--ran-skin-border-width, 1px) var(--ran-skin-border-style, solid) var(--ran-red-300, #ffe3e4);
+  border-radius: var(--ran-radius-sm, 8px);
+  background: var(--ran-math-error-background, var(--ran-red-100, #ffeeef));
+  color: var(--ran-math-error-color, var(--ran-color-danger-foreground, #d8001b));
+  font-family: var(--ran-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: var(--ran-math-error-font-size, var(--ran-text-label-2, 13px));
+  font-weight: var(--ran-math-error-font-weight, var(--ran-text-mono-weight-regular, 400));
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+/* overflow-x: auto turns overflow-y into auto too, and MathML ink (fraction bars, limits)
+   reaches a few px below the line box — that alone made a vertical scrollbar. Clip the block
+   axis and give the ink that room as padding instead. */
+.ran-math-render {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding-block: var(--ran-space-1, 4px);
+}
+:host([display='inline']) .ran-math-render {
+  padding-block: 0;
+}
+
+/* Opt-in actions remain visible in normal flow; absent controls take no space. */
+.ran-math-toolbar {
+  position: relative;
+  top: var(--ran-math-toolbar-top, 0);
+  right: var(--ran-math-toolbar-right, 0);
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ran-math-toolbar-gap, var(--ran-space-1, 4px));
+  padding: var(--ran-math-toolbar-padding, 0);
+  margin-bottom: var(--ran-space-2, 8px);
+  background: var(--ran-math-toolbar-background, transparent);
+  box-shadow: var(--ran-math-toolbar-shadow, none);
+}
+.ran-math.has-controls .ran-math-toolbar {
+  display: flex;
+}
+.ran-math-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ran-math-button-size, var(--ran-size-7, 32px));
+  height: var(--ran-math-button-size, var(--ran-size-7, 32px));
+  min-width: var(--ran-size-7, 32px);
+  min-height: var(--ran-size-7, 32px);
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--ran-radius-sm, 8px);
+  background: transparent;
+  color: var(--ran-math-button-color, var(--ran-color-text-secondary, #55555e));
+  cursor: pointer;
+}
+.ran-math-btn:hover {
+  background: var(--ran-math-button-hover-background, var(--ran-color-bg-muted, rgba(0, 0, 0, 0.06)));
+  color: var(--ran-math-button-hover-color, var(--ran-color-text, #111113));
+}
+.ran-math-btn:focus-visible {
+  outline: var(--ran-math-button-focus-outline, 2px solid var(--ran-color-focus, #0a6cff));
+  outline-offset: 2px;
+}
+
+/* Download format menu (shown when `download` lists >1 format). */
+.ran-math-menu {
+  position: absolute;
+  top: var(--ran-math-menu-top, calc(100% + var(--ran-space-2, 8px)));
+  right: var(--ran-math-toolbar-right, 6px);
+  display: flex;
+  flex-direction: column;
+  min-width: 132px;
+  padding: var(--ran-math-menu-padding, var(--ran-space-1, 4px));
+  border-radius: var(--ran-radius-md, 12px);
+  background: var(--ran-math-toolbar-background, var(--ran-color-bg-elevated, #ffffff));
+  box-shadow: var(--ran-math-toolbar-shadow, var(--ran-shadow-menu, 0 2px 8px rgba(0, 0, 0, 0.12)));
+  z-index: 1;
+  text-align: left;
+}
+.ran-math-menu-item {
+  padding: var(--ran-math-menu-item-padding-block, var(--ran-space-2, 8px))
+    var(--ran-math-menu-item-padding-inline, var(--ran-space-3, 12px));
+  border: none;
+  border-radius: var(--ran-radius-sm, 8px);
+  background: transparent;
+  color: var(--ran-math-item-color, var(--ran-color-text, #111113));
+  text-align: left;
+  font-size: var(--ran-math-menu-item-font-size, var(--ran-text-label-2, 13px));
+  font-weight: var(--ran-math-menu-item-font-weight, var(--ran-text-label-weight, 500));
+  cursor: pointer;
+}
+.ran-math-menu-item:hover {
+  background: var(--ran-math-button-hover-background, var(--ran-color-bg-muted, rgba(0, 0, 0, 0.06)));
+}
+
+.ran-math-copy-status {
+  flex: 1;
+  min-width: 0;
+  color: var(--ran-color-danger);
+  font-size: var(--ran-text-label-2, 13px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+@media (hover: none), (pointer: coarse) {
+  .ran-math-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .ran-math-menu-item {
+    min-height: 44px;
+  }
+}

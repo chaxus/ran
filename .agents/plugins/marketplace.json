@@ -1,0 +1,19 @@
+{
+  "name": "ran",
+  "interface": {
+    "displayName": "ran"
+  },
+  "plugins": [
+    {
+      "name": "ran",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ran"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

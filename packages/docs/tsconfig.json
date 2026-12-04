@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "exclude": ["node_modules/**", "**/*/dist/**", "public/**", "dist/**"],
+  "include": ["**/*.ts", "**/*.d.ts"],
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "declaration": true,
+    "outDir": "dist",
+    "rootDir": ".",
+    "isolatedModules": false,
+    "useUnknownInCatchVariables": false,
+    "inlineSourceMap": true,
+    "experimentalDecorators": true
+  }
+}

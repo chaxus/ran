@@ -1,0 +1,1199 @@
+@import url('../../base.less');
+
+// Shared by the legacy standalone affordance and the buffering overlay.
+// The ring paints without animation, including under reduced motion.
+@keyframes loading {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.video-speed-dropdown {
+  z-index: var(--ran-player-dropdown-z-index, var(--ran-z-dropdown, 1100));
+  --ran-dropdown-padding: 4px 0;
+  --ran-dropdown-background: rgba(43, 43, 43, 0.9); // design-ok: bare-colour player menus sit on video, not the page theme
+  // `r-dropdown`'s own default (`1px solid var(--ran-color-border, #e4e4e8)`)
+  // is tuned for a *light* panel — it was never overridden here, so the open
+  // menu rendered with a light-gray hairline around a dark 0.9-alpha panel, a
+  // visible color mismatch. Every other color on this panel is a hand-picked
+  // dark-context rgba (see the block comment on `:host(:focus-visible)`
+  // below for why the player skin doesn't use the page-theme-following
+  // `--ran-color-*` tokens at all), so the border needs the same treatment.
+  --ran-dropdown-border: 1px solid rgba(255, 255, 255, 0.12); // design-ok: bare-colour player menus sit on video, not the page theme
+  --ran-dropdown-option-item-hover-background-color: rgba(255, 255, 255, 0.15); // design-ok: bare-colour player menus sit on video, not the page theme
+  --ran-dropdown-option-item-padding: 4px 2px;
+  --ran-dropdown-option-item-color: #fff; // design-ok: bare-colour player menus sit on video, not the page theme
+  --ran-dropdown-option-item-content-color: #fff; // design-ok: bare-colour player menus sit on video, not the page theme
+  --ran-dropdown-option-item-content-font-size: var(--ran-text-label-3, 12px);
+  --ran-dropdown-option-active-background-color: rgba(255, 255, 255, 0.2); // design-ok: bare-colour player menus sit on video, not the page theme
+  --ran-dropdown-option-item-content-text-align: center;
+  // A 56px centred menu has no room for the check; the selected rate keeps a fill instead.
+  --ran-dropdown-option-selected-check-display: none;
+  --ran-dropdown-option-selected-padding-inline-end: 2px;
+  --ran-dropdown-option-selected-background-color: rgba(255, 255, 255, 0.2); // design-ok: bare-colour player menus sit on video, not the page theme
+  --ran-dropdown-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); // design-ok: bare-colour player menus sit on video, not the page theme
+  // r-select floors the panel at the trigger (~46px here). Rate labels need a
+  // bit more room; `::part(dropdown)` sets a painted min-width past the host,
+  // the same override path `::part(selection)` uses elsewhere in this file.
+  &::part(dropdown) {
+    min-width: 56px;
+  }
+}
+
+.video-clarity-dropdown {
+  z-index: var(--ran-player-dropdown-z-index, var(--ran-z-dropdown, 1100));
+  --ran-dropdown-padding: 4px 0;
+  --ran-dropdown-background: rgba(43, 43, 43, 0.9); // design-ok: bare-colour player menus sit on video, not the page theme
+  // Same reasoning as `.video-speed-dropdown` above — the default border is
+  // tuned for a light panel and mismatched against this dark one.
+  --ran-dropdown-border: 1px solid rgba(255, 255, 255, 0.12); // design-ok: bare-colour player menus sit on video, not the page theme
+  --ran-dropdown-option-item-hover-background-color: rgba(255, 255, 255, 0.15); // design-ok: bare-colour player menus sit on video, not the page theme
+  --ran-dropdown-option-item-padding: 4px 2px;
+  --ran-dropdown-option-item-color: #fff; // design-ok: bare-colour player menus sit on video, not the page theme
+  --ran-dropdown-option-item-content-color: #fff; // design-ok: bare-colour player menus sit on video, not the page theme
+  --ran-dropdown-option-item-content-font-size: var(--ran-text-label-3, 12px);
+  --ran-dropdown-option-active-background-color: rgba(255, 255, 255, 0.2); // design-ok: bare-colour player menus sit on video, not the page theme
+  --ran-dropdown-option-item-content-text-align: center;
+  // A 56px centred menu has no room for the check; the selected rate keeps a fill instead.
+  --ran-dropdown-option-selected-check-display: none;
+  --ran-dropdown-option-selected-padding-inline-end: 2px;
+  --ran-dropdown-option-selected-background-color: rgba(255, 255, 255, 0.2); // design-ok: bare-colour player menus sit on video, not the page theme
+  --ran-dropdown-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); // design-ok: bare-colour player menus sit on video, not the page theme
+  // Same reasoning as `.video-speed-dropdown` above — "Auto"/"1080p" were
+  // clipping to "A…"/"10…" at the trigger-width default.
+  &::part(dropdown) {
+    min-width: 56px;
+  }
+}
+
+.video-control_loading {
+  z-index: var(--video-control-loading-z-index, 10);
+  top: var(--video-control-loading-top, calc(50vh - 60px));
+  left: var(--video-control-loading-left, calc(50vw - 60px));
+  position: var(--video-control-loading-position, fixed);
+  width: var(--video-control-loading-width, 120px);
+  height: var(--video-control-loading-height, 120px);
+  background-position: var(--video-control-loading-background-position, center);
+  background-repeat: var(--video-control-loading-background-repeat, no-repeat);
+  background-size: var(--video-control-loading-background-size, contain);
+  box-sizing: border-box;
+  color: var(--video-control-loading-color, var(--ran-focus-ring-inverse-color, #fff));
+  border: var(--video-control-loading-border, 4px solid color-mix(in srgb, currentColor 25%, transparent));
+  border-top-color: currentColor;
+  border-radius: var(--ran-radius-full, 9999px);
+  animation: var(--video-control-loading-animation, loading 1s linear infinite);
+}
+
+// Shared "icon control" chrome — the box model, hover pill, and
+// keyboard-only focus ring every plain-icon control in the bottom bar
+// (fullscreen/pip/remote, plus the left-side play/pause toggle) needs
+// identically. Before this, each one was a separately hand-written ~20-line
+// block; fixing one thing (a missing `flex-shrink`, an off-scale padding, a
+// size that drifted from the others) meant remembering to repeat the fix in
+// every other block too, which is exactly how `fullscreen` ended up alone
+// at 16px while everything else was 18-20px. Every value below is passed in
+// explicitly by the caller (not derived from a name string via `@{}`
+// interpolation) so each control's own tokens (`--ran-player-pip-width`,
+// `--ran-player-toggle-width`, and so on) stay written out and grep-able at
+// the call site — only the *shape* (which properties, which selectors, in
+// what order) lives here once.
+.player-icon-control(
+  @display;
+  @align-items;
+  @width;
+  @height;
+  @padding;
+  @radius;
+  @color;
+  @cursor;
+  @outline;
+  @transition;
+  @hover-background;
+  @focus-outline;
+  @focus-offset;
+  @focus-radius
+) {
+  display: @display;
+  align-items: @align-items;
+  justify-content: center;
+  width: @width;
+  height: @height;
+  padding: @padding;
+  border-radius: @radius;
+  color: @color;
+  cursor: @cursor;
+  outline: @outline;
+  transition: @transition;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background: @hover-background;
+  }
+
+  r-icon {
+    width: 100%;
+    height: 100%;
+  }
+
+  &:focus-visible {
+    outline: @focus-outline;
+    outline-offset: @focus-offset;
+    border-radius: @focus-radius;
+  }
+}
+
+// Shared "pill control" chrome — the box model, hover pill, and (since
+// `r-select`'s own focus ring is deliberately suppressed for `type="text"`,
+// see `components/select/index.less`) the `:has()`-based fallback keyboard
+// focus ring, shared by every select-wrapping text control (speed/subtitle/
+// clarity). Same duplication problem and same fix as `.player-icon-control`
+// above — see its comment. The `<r-select>` child's own chrome (flex-shrink,
+// `::part()` overrides, `--ran-select-min-height`) stays hand-written per
+// control below; only this outer wrapper's shape is shared.
+.player-pill-control(
+  @width;
+  @height;
+  @padding;
+  @radius;
+  @color;
+  @font-family;
+  @font-size;
+  @font-style;
+  @font-weight;
+  @line-height;
+  @cursor;
+  @outline;
+  @transition;
+  @hover-background;
+  @active-focus-outline;
+  @has-focus-outline;
+  @has-focus-offset
+) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: @width;
+  height: @height;
+  padding: @padding;
+  border-radius: @radius;
+  color: @color;
+  font-family: @font-family;
+  font-size: @font-size;
+  font-style: @font-style;
+  font-weight: @font-weight;
+  line-height: @line-height;
+  cursor: @cursor;
+  outline: @outline;
+  transition: @transition;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background: @hover-background;
+  }
+
+  &:active,
+  &:focus {
+    outline: @active-focus-outline;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  &:has(r-select:focus-visible) {
+    outline: @has-focus-outline;
+    outline-offset: @has-focus-offset;
+  }
+}
+
+/* The player skin is a fixed dark control bar over arbitrary video content —
+   a dark, monochrome --ran-color-primary ring would have no contrast here
+   regardless of the page's own light/dark theme, so it gets its own
+   light-on-dark focus token instead of the shared one. Inset (negative
+   offset): the host is usually a full-bleed 100%×100% box, and an outward
+   ring would get clipped by a video-wrapper `overflow: hidden` ancestor. */
+:host(:focus-visible) {
+  outline: var(
+    --ran-player-focus-outline,
+    2px solid var(--ran-player-focus-outline-color, var(--ran-focus-ring-inverse-color, #fff))
+  );
+  outline-offset: var(--ran-player-focus-outline-offset, -2px);
+}
+
+.ran-player {
+  // The media canvas stays dark beneath the fixed white controls in either page theme.
+  background: var(--ran-player-background, var(--ran-media-background));
+  display: var(--ran-player-display, block);
+  height: var(--ran-player-height, 100%);
+  width: var(--ran-player-width, 100%);
+  position: var(--ran-player-position, relative);
+  overflow: var(--ran-player-overflow, hidden);
+
+  &.ran-player-buffering::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: var(--ran-player-loading-mask-z-index, 10);
+    background: var(--ran-player-loading-mask-background, rgba(0, 0, 0, 0.35)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+    backdrop-filter: var(--ran-player-loading-mask-backdrop-filter, blur(1px));
+    pointer-events: none;
+  }
+
+  &.ran-player-buffering::after {
+    content: '';
+    position: var(--ran-player-loading-position, absolute);
+    z-index: var(--ran-player-loading-z-index, 11);
+    top: var(--ran-player-loading-top, calc(50% - 36px));
+    left: var(--ran-player-loading-left, calc(50% - 36px));
+    width: var(--ran-player-loading-width, 72px);
+    height: var(--ran-player-loading-height, 72px);
+    background-position: var(--ran-player-loading-background-position, center);
+    background-repeat: var(--ran-player-loading-background-repeat, no-repeat);
+    background-size: var(--ran-player-loading-background-size, contain);
+    box-sizing: border-box;
+    color: var(--ran-player-loading-color, var(--ran-focus-ring-inverse-color, #fff));
+    border: var(--ran-player-loading-border, 4px solid color-mix(in srgb, currentColor 25%, transparent));
+    border-top-color: currentColor;
+    border-radius: var(--ran-radius-full, 9999px);
+    animation: var(--ran-player-loading-animation, loading 1s linear infinite);
+    // design-ok: bare-colour loading ring shadow is keyed to the video plane
+    filter: var(--ran-player-loading-filter, drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6)));
+    pointer-events: none;
+  }
+
+  &-contain {
+    width: var(--ran-player-video-wrap-width, 100%);
+    height: var(--ran-player-video-wrap-height, 100%);
+
+    &-video {
+      width: var(--ran-player-video-width, 100%);
+      height: var(--ran-player-video-height, 100%);
+    }
+  }
+
+  /* 全屏按钮 */
+  video::-webkit-media-controls-fullscreen-button {
+    display: none;
+  }
+
+  /* 播放按钮 */
+  video::-webkit-media-controls-play-button {
+    display: none;
+  }
+
+  /* 进度条 */
+  video::-webkit-media-controls-timeline {
+    display: none;
+  }
+
+  /* 观看的当前时间 */
+  video::-webkit-media-controls-current-time-display {
+    display: none;
+  }
+
+  /* 剩余时间 */
+  video::-webkit-media-controls-time-remaining-display {
+    display: none;
+  }
+
+  /* 音量按钮 */
+  video::-webkit-media-controls-mute-button {
+    display: none;
+  }
+
+  video::-webkit-media-controls-toggle-closed-captions-button {
+    display: none;
+  }
+
+  /* 音量的控制条 */
+  video::-webkit-media-controls-volume-slider {
+    display: none;
+  }
+
+  /* 所有控件 */
+  video::-webkit-media-controls-enclosure {
+    display: none;
+  }
+
+  video {
+    outline: none;
+  }
+
+  .prism-player {
+    position: var(--ran-player-prism-position, relative);
+  }
+
+  &-play-btn {
+    color: var(--ran-player-play-btn-color, var(--ran-focus-ring-inverse-color, #fff));
+    // design-ok: bare-colour play control shadow is keyed to the video plane
+    filter: var(--ran-player-play-btn-filter, drop-shadow(0 1px 4px rgba(0, 0, 0, 0.5)));
+    width: var(--ran-player-play-btn-width, 64px);
+    height: var(--ran-player-play-btn-height, 64px);
+    position: var(--ran-player-play-btn-position, absolute);
+    top: var(--ran-player-play-btn-top, 50%);
+    left: var(--ran-player-play-btn-left, 50%);
+    transform: var(--ran-player-play-btn-transform, translate(-50%, -50%));
+
+    r-icon {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .prism-auto-stream-selector {
+    display: var(--ran-player-prism-auto-stream-selector-display, none);
+  }
+
+  &-gesture-flash {
+    position: var(--ran-player-gesture-flash-position, absolute);
+    top: var(--ran-player-gesture-flash-top, 50%);
+    padding: var(--ran-player-gesture-flash-padding, 8px 16px);
+    background: var(--ran-player-gesture-flash-background, rgba(0, 0, 0, 0.6)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+    color: var(--ran-player-gesture-flash-color, var(--ran-focus-ring-inverse-color, #fff));
+    /* Transient overlay flash, not core content — doesn't fit any typography
+       role (600 weight only exists on heading, which starts at 16px; forcing
+       either dimension in would change how punchy this reads). Kept as its
+       own one-off token, same reasoning as r-link's active-state weight. */
+    font-size: var(--ran-player-gesture-flash-font-size, 14px);
+    font-weight: var(--ran-player-gesture-flash-font-weight, 600);
+    border-radius: var(--ran-player-gesture-flash-border-radius, var(--ran-radius-full, 999px));
+    opacity: 0;
+    pointer-events: none;
+    transition: var(
+      --ran-player-gesture-flash-transition,
+      opacity var(--ran-motion-duration-fast, 0.14s) var(--ran-motion-ease-standard, cubic-bezier(0.2, 0, 0, 1))
+    );
+    z-index: var(--ran-player-gesture-flash-z-index, 5);
+
+    &-left {
+      left: var(--ran-player-gesture-flash-left, 20%);
+      transform: translate(-50%, -50%);
+    }
+
+    &-right {
+      left: var(--ran-player-gesture-flash-right, 80%);
+      transform: translate(-50%, -50%);
+    }
+
+    // Used for a general, non-directional notice (e.g. "no cast device
+    // found" — `core/chrome.ts`'s `showRemotePlaybackPicker`), as opposed to
+    // `-left`/`-right`'s seek-direction anchoring.
+    &-center {
+      left: var(--ran-player-gesture-flash-center, 50%);
+      transform: translate(-50%, -50%);
+    }
+
+    &-visible {
+      opacity: 1;
+    }
+  }
+
+  &-controller {
+    position: var(--ran-player-controller-position, absolute);
+    bottom: var(--ran-player-controller-bottom, 0);
+    left: var(--ran-player-controller-left, 0);
+    // A plain scrim, not a frosted bar: blurring the frame behind it smeared a light picture and
+    // the black letterbox into a grey haze that white controls could not be read against. The
+    // scrim starts 48px above the bar, so the seek track has a dark ground over a white frame too.
+    isolation: isolate;
+    backdrop-filter: var(--ran-player-controller-backdrop-filter, none);
+    -webkit-backdrop-filter: var(--ran-player-controller-backdrop-filter, none);
+    width: var(--ran-player-controller-width, calc(100% - 32px));
+    height: var(--ran-player-controller-height, 34px);
+    padding: var(--ran-player-controller-padding, 16px);
+    opacity: var(--ran-player-controller-opacity, 0);
+    transition: var(
+      --ran-player-controller-transition,
+      opacity var(--ran-motion-duration-slow, 0.28s) var(--ran-motion-ease-smooth, cubic-bezier(0.4, 0, 0.2, 1))
+    );
+    box-sizing: var(--ran-player-controller-box-sizing, content-box);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -48px 0 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(
+        --ran-player-controller-background,
+        linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.75)) // design-ok: bare-colour controller scrim is keyed to the video plane
+      );
+    }
+
+    &-tip {
+      position: var(--ran-player-tip-position, absolute);
+      top: var(--ran-player-tip-top, -12px);
+      max-width: var(--ran-player-tip-max-width, 60px);
+      height: var(--ran-player-tip-height, var(--ran-size-4, 24px));
+      line-height: var(--ran-player-tip-line-height, 9px);
+      transform-origin: var(--ran-x, 50%) var(--ran-y, 50%);
+      box-sizing: var(--ran-player-tip-box-sizing, border-box);
+      margin: var(--ran-player-tip-margin, 0);
+      padding: var(--ran-player-tip-padding, var(--ran-space-1, 4px) var(--ran-space-2, 8px));
+      color: var(--ran-player-tip-color, var(--ran-focus-ring-inverse-color, #fff));
+      font-size: var(--ran-player-tip-font-size, var(--ran-text-label-3, 12px));
+      font-weight: var(--ran-player-tip-font-weight, var(--ran-text-label-weight, 500));
+      list-style: var(--ran-player-tip-list-style, none);
+      font-family: var(--ran-player-tip-font-family, @font-family);
+      z-index: var(--ran-player-tip-z-index, 100);
+      font-variant: var(--ran-player-tip-font-variant, initial);
+      background: var(--ran-player-tip-background, rgba(0, 0, 0, 0.5)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+      border-radius: var(--ran-player-tip-border-radius, var(--ran-radius-sm, 8px));
+      outline: var(--ran-player-tip-outline, none);
+      box-shadow: var(--ran-player-tip-box-shadow, @box-shadow);
+      // `visible`, not `hidden` — the thumbnail preview below sits above this pill via
+      // `bottom: 100%`, and a clipping ancestor would cut it off. The time/text children
+      // still self-truncate via their own `overflow`/`text-overflow`, so this is safe.
+      overflow: var(--ran-player-tip-overflow, visible);
+      white-space: var(--ran-player-tip-white-space, nowrap);
+      text-overflow: var(--ran-player-tip-text-overflow, ellipsis);
+      opacity: var(--ran-player-tip-opacity, 0);
+      text-align: var(--ran-player-tip-text-align, center);
+
+      &-thumbnail {
+        display: none;
+        position: var(--ran-player-tip-thumbnail-position, absolute);
+        bottom: var(--ran-player-tip-thumbnail-bottom, 100%);
+        left: var(--ran-player-tip-thumbnail-left, 50%);
+        transform: var(--ran-player-tip-thumbnail-transform, translateX(-50%));
+        margin-bottom: var(--ran-player-tip-thumbnail-margin-bottom, var(--ran-space-2, 8px));
+        background-repeat: no-repeat;
+        border: var(--ran-player-tip-thumbnail-border, 2px solid rgba(255, 255, 255, 0.9)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+        border-radius: var(--ran-player-tip-thumbnail-border-radius, var(--ran-radius-xs, 4px));
+        box-shadow: var(--ran-player-tip-thumbnail-box-shadow, 0 2px 8px rgba(0, 0, 0, 0.4)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+      }
+
+      &-time {
+        margin-top: var(--ran-player-tip-time-margin-top, 4px);
+        text-align: var(--ran-player-tip-time-text-align, center);
+        max-width: var(--ran-player-tip-time-max-width, 80px);
+        overflow: var(--ran-player-tip-time-overflow, hidden);
+        white-space: var(--ran-player-tip-time-white-space, nowrap);
+        text-overflow: var(--ran-player-tip-time-text-overflow, ellipsis);
+        text-align: var(--ran-player-tip-time-text-align, center);
+      }
+
+      &-text {
+        margin-top: var(--ran-player-tip-text-margin-top, 4px);
+        max-width: var(--ran-player-tip-text-max-width, 80px);
+        overflow: var(--ran-player-tip-text-overflow, hidden);
+        white-space: var(--ran-player-tip-text-white-space, nowrap);
+        text-overflow: var(--ran-player-tip-text-text-overflow, ellipsis);
+        text-align: var(--ran-player-tip-text-text-align, center);
+      }
+    }
+
+    &-progress {
+      position: var(--ran-player-progress-position, relative);
+      width: var(--ran-player-progress-width, 100%);
+      height: var(--ran-player-progress-height, 4px);
+      cursor: var(--ran-player-progress-cursor, pointer);
+      box-sizing: var(--ran-player-progress-box-sizing, content-box);
+
+      &:focus {
+        outline: var(--ran-player-progress-focus-outline, 0);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      &:active {
+        outline: var(--ran-player-progress-active-outline, 0);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      &:focus-visible {
+        outline: var(
+          --ran-player-progress-focus-visible-outline,
+          2px solid var(--ran-player-focus-outline-color, var(--ran-focus-ring-inverse-color, #fff))
+        );
+        outline-offset: var(--ran-player-progress-focus-visible-outline-offset, 4px);
+        border-radius: var(--ran-player-progress-focus-visible-border-radius, var(--ran-radius-full, 9999px));
+      }
+
+      &-wrap {
+        width: var(--ran-player-progress-track-width, 100%);
+        height: var(--ran-player-progress-track-height, 100%);
+        border-radius: var(--ran-player-progress-track-border-radius, var(--ran-radius-full, 9999px));
+        background: var(--ran-player-progress-track-background, rgba(255, 255, 255, 0.3)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+        position: var(--ran-player-progress-track-position, relative);
+        overflow: var(--ran-player-progress-track-overflow, hidden);
+        pointer-events: var(--ran-player-progress-track-pointer-events, none);
+        box-sizing: var(--ran-player-progress-track-box-sizing, content-box);
+
+        &-buffer {
+          position: var(--ran-player-progress-buffer-position, absolute);
+          top: var(--ran-player-progress-buffer-top, 0px);
+          left: var(--ran-player-progress-buffer-left, 0);
+          height: var(--ran-player-progress-buffer-height, 100%);
+          width: var(--ran-player-progress-buffer-width, 100%);
+          transform: var(--ran-player-progress-buffer-transform, scaleX(0));
+          transform-origin: var(--ran-player-progress-buffer-transform-origin, 0 0);
+          will-change: var(--ran-player-progress-buffer-will-change, transform);
+          background: var(--ran-player-progress-buffer-background, rgba(255, 255, 255, 0.45)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+          border-radius: var(--ran-player-progress-buffer-border-radius, var(--ran-radius-full, 9999px));
+          box-sizing: var(--ran-player-progress-buffer-box-sizing, content-box);
+          z-index: var(--ran-player-progress-buffer-z-index, 1);
+        }
+
+        &-value {
+          position: var(--ran-player-progress-fill-position, absolute);
+          top: var(--ran-player-progress-fill-top, 0px);
+          left: var(--ran-player-progress-fill-left, 0);
+          height: var(--ran-player-progress-fill-height, 100%);
+          width: var(--ran-player-progress-fill-width, 100%);
+          transform: var(--ran-player-progress-fill-transform, scaleX(0));
+          transform-origin: var(--ran-player-progress-fill-transform-origin, 0 0);
+          will-change: var(--ran-player-progress-fill-will-change, transform);
+          background: var(--ran-player-progress-fill-background, rgba(255, 255, 255, 0.8)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+          border-radius: var(--ran-player-progress-fill-border-radius, var(--ran-radius-full, 9999px));
+          box-sizing: var(--ran-player-progress-fill-box-sizing, content-box);
+          cursor: var(--ran-player-progress-fill-cursor, pointer);
+          z-index: var(--ran-player-progress-fill-z-index, 2);
+        }
+      }
+
+      &-dot {
+        position: var(--ran-player-progress-dot-position, absolute);
+        top: var(--ran-player-progress-dot-top, -2px);
+        left: var(--ran-player-progress-dot-left, -2px);
+        border-radius: var(--ran-player-progress-dot-border-radius, 50%);
+        z-index: var(--ran-player-progress-dot-z-index, 9);
+        width: var(--ran-player-progress-dot-width, 8px);
+        height: var(--ran-player-progress-dot-height, 8px);
+        background: var(--ran-player-progress-dot-background, rgba(255, 255, 255, 1)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+        cursor: var(--ran-player-progress-dot-cursor, pointer);
+        /* The drag owns this pointer: without it a touch drag scrolls the page and the
+           player never receives a pointermove. */
+        touch-action: none;
+      }
+    }
+
+    &-bottom {
+      margin-top: var(--ran-player-controls-margin-top, 8px);
+      width: var(--ran-player-controls-width, 100%);
+      display: var(--ran-player-controls-display, flex);
+      justify-content: var(--ran-player-controls-justify-content, space-between);
+      align-items: var(--ran-player-controls-align-items, center);
+
+      &-left {
+        user-select: var(--ran-player-controls-left-user-select, none);
+        display: var(--ran-player-controls-left-display, flex);
+        justify-content: var(--ran-player-controls-left-justify-content, flex-start);
+        align-items: var(--ran-player-controls-left-align-items, center);
+
+        &-btn {
+          // `--ran-player-toggle-width/height` stays the *icon's* own size
+          // (unchanged: it's passed straight into `<r-icon>`'s `size` attribute
+          // in view.ts, independent of this box's model) — `padding` is additive
+          // under the default `content-box` sizing, so it grows a comfortable
+          // hit target *around* that unchanged icon rather than shrinking it.
+
+          // The one extra rule `toggle` alone carries (pip/remote/fullscreen
+          // never had it) — MUST come *before* the mixin call below, not
+          // after: `:focus` and `:focus-visible` have equal specificity, so
+          // whichever rule is later in the compiled source wins when both
+          // match at once (always true while focus-visible holds). Putting
+          // this after the mixin silently let its `outline: 0` clobber the
+          // mixin's own `:focus-visible` ring — caught by a before/after
+          // computed-style diff during the refactor that introduced the
+          // mixin, not by eye.
+          &:active,
+          &:focus {
+            outline: var(--ran-player-toggle-focus-outline, 0);
+            -webkit-tap-highlight-color: transparent;
+          }
+
+          .player-icon-control(
+            @display: flex;
+            @align-items: center;
+            @width: var(--ran-player-toggle-width, var(--ran-size-3, 20px));
+            @height: var(--ran-player-toggle-height, var(--ran-size-3, 20px));
+            @padding: var(--ran-player-toggle-padding, var(--ran-space-1, 4px));
+            @radius: var(--ran-player-toggle-border-radius, var(--ran-radius-sm, 8px));
+            @color: var(--ran-player-toggle-color, var(--ran-focus-ring-inverse-color, #fff));
+            @cursor: var(--ran-player-toggle-cursor, pointer);
+            @outline: var(--ran-player-toggle-outline, 0);
+            @transition: var(--ran-player-toggle-transition, none);
+            @hover-background: var(--ran-player-toggle-hover-background, rgba(255, 255, 255, 0.12)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+            @focus-outline: var(
+              --ran-player-toggle-focus-visible-outline,
+              2px solid var(--ran-player-focus-outline-color, var(--ran-focus-ring-inverse-color, #fff))
+            );
+            @focus-offset: var(--ran-player-toggle-focus-visible-outline-offset, 2px);
+            @focus-radius: var(--ran-player-toggle-focus-visible-border-radius, var(--ran-radius-sm, 8px));
+          );
+        }
+
+        &-time {
+          margin-left: var(--ran-player-time-margin-left, 16px);
+          display: var(--ran-player-time-display, flex);
+          justify-content: var(--ran-player-time-justify-content, flex-start);
+          align-items: var(--ran-player-time-align-items, center);
+
+          &-current {
+            color: var(--ran-player-time-current-color, var(--ran-focus-ring-inverse-color, #fff));
+            font-family: var(--ran-player-time-current-font-family, PingFang SC);
+            font-size: var(--ran-player-time-current-font-size, var(--ran-text-label-3, 12px));
+            min-width: var(--ran-player-time-current-min-width, 40px);
+            font-style: var(--ran-player-time-current-font-style, normal);
+            font-weight: var(--ran-player-time-current-font-weight, var(--ran-text-mono-weight-regular, 400));
+            line-height: var(--ran-player-time-current-line-height, normal);
+            text-align: var(--ran-player-time-current-text-align, center);
+            position: var(--ran-player-time-current-position, relative);
+            top: var(--ran-player-time-current-top, 0);
+          }
+
+          &-divide {
+            color: var(--ran-player-time-divide-color, var(--ran-focus-ring-inverse-color, #fff));
+            font-family: var(--ran-player-time-divide-font-family, PingFang SC);
+            font-size: var(--ran-player-time-divide-font-size, var(--ran-text-label-3, 12px));
+            font-style: var(--ran-player-time-divide-font-style, normal);
+            font-weight: var(--ran-player-time-divide-font-weight, var(--ran-text-mono-weight-regular, 400));
+            line-height: var(--ran-player-time-divide-line-height, normal);
+            margin: var(--ran-player-time-divide-margin, 0 var(--ran-space-1, 4px));
+            text-align: var(--ran-player-time-divide-text-align, center);
+            position: var(--ran-player-time-divide-position, relative);
+            top: var(--ran-player-time-divide-top, 0);
+          }
+
+          &-duration {
+            color: var(--ran-player-time-duration-color, var(--ran-focus-ring-inverse-color, #fff));
+            font-family: var(--ran-player-time-duration-font-family, PingFang SC);
+            font-size: var(--ran-player-time-duration-font-size, var(--ran-text-label-3, 12px));
+            font-style: var(--ran-player-time-duration-font-style, normal);
+            font-weight: var(--ran-player-time-duration-font-weight, var(--ran-text-mono-weight-regular, 400));
+            line-height: var(--ran-player-time-duration-line-height, normal);
+            min-width: var(--ran-player-time-duration-min-width, 40px);
+            text-align: var(--ran-player-time-duration-text-align, center);
+            position: var(--ran-player-time-duration-position, relative);
+            top: var(--ran-player-time-duration-top, 0);
+          }
+        }
+      }
+
+      &-right {
+        user-select: var(--ran-player-controls-right-user-select, none);
+        display: var(--ran-player-controls-right-display, flex);
+        justify-content: var(--ran-player-controls-right-justify-content, flex-end);
+        align-items: var(--ran-player-controls-right-align-items, center);
+        // Every control below now carries its own uniform padding as its
+        // spacing unit (added, not shared/collapsed — see each control's own
+        // comment), so one small row `gap` on top of that reads as even
+        // spacing throughout. Previously each control set its own one-off
+        // `margin-right` (12px here, 24px there), which is exactly the kind
+        // of inconsistency that reads as "not aligned" in a row meant to look
+        // like a single coherent toolbar.
+        gap: var(--ran-player-controls-right-gap, var(--ran-space-1, 4px));
+
+        &-volume {
+          display: var(--ran-player-volume-display, flex);
+          justify-content: var(--ran-player-volume-justify-content, space-between);
+          align-items: var(--ran-player-volume-align-items, center);
+          cursor: var(--ran-player-volume-cursor, pointer);
+          // `content-box` (the default) means this padding *adds* around the
+          // icon+slider pair instead of shrinking them — a comfortable hover/
+          // click surface, and the pill-shaped hover backdrop every other
+          // control in this row now shares, instead of volume being the one
+          // control with no hover feedback at all.
+          padding: var(--ran-player-volume-padding, var(--ran-space-1, 4px) var(--ran-space-2, 8px));
+          border-radius: var(--ran-player-volume-border-radius, var(--ran-radius-sm, 8px));
+          transition: var(--ran-player-volume-transition, none);
+
+          &:hover {
+            background: var(--ran-player-volume-hover-background, rgba(255, 255, 255, 0.12)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+          }
+
+          &-icon {
+            width: var(--ran-player-volume-icon-width, var(--ran-size-3, 20px));
+            height: var(--ran-player-volume-icon-height, var(--ran-size-3, 20px));
+            margin-right: var(--ran-player-volume-icon-margin-right, var(--ran-space-2, 8px));
+            color: var(--ran-player-volume-icon-color, var(--ran-focus-ring-inverse-color, #fff));
+            flex-shrink: 0;
+
+            r-icon {
+              width: 100%;
+              height: 100%;
+            }
+          }
+
+          &-progress {
+            // Was 50px — a touch narrow for a comfortable drag target once the
+            // icon grew to match every other control's 20px. 64px gives the
+            // dot more room to travel without changing the track's own look.
+            width: var(--ran-player-volume-progress-width, 64px);
+            --ran-progress-track-height: 4px;
+            --ran-progress-track-background: rgba(255, 255, 255, 0.3); // design-ok: bare-colour progress on the video plane stays light-on-dark
+            --ran-progress-fill-background: rgba(255, 255, 255, 0.8); // design-ok: bare-colour progress on the video plane stays light-on-dark
+            // No `--ran-progress-dot-top` override here (there used to be one,
+            // `-2px`) — `r-progress` now centers its track and dot vertically
+            // within whatever height its host is given by default (see
+            // `components/progress/index.less`), which is exactly this case:
+            // a 20px-tall host (to match the icon beside it) around a 4px
+            // track. The old `-2px` was a hand-tuned offset compensating for
+            // the track sitting flush at the *top* of that 20px box instead —
+            // it would now fight the new centering instead of matching it.
+            --ran-progress-dot-width: 8px;
+            --ran-progress-dot-height: 8px;
+            --ran-progress-dot-background: rgba(255, 255, 255, 1); // design-ok: bare-colour progress on the video plane stays light-on-dark
+            .ran-progress {
+              &-wrap {
+                --ran-progress-track-height: 4px;
+                --ran-progress-track-background: rgba(255, 255, 255, 0.3); // design-ok: bare-colour progress on the video plane stays light-on-dark
+                &-value {
+                  --ran-progress-fill-background: rgba(255, 255, 255, 0.8); // design-ok: bare-colour progress on the video plane stays light-on-dark
+                }
+              }
+
+              &-dot {
+                --ran-progress-dot-width: 8px;
+                --ran-progress-dot-height: 8px;
+                --ran-progress-dot-background: rgba(255, 255, 255, 1); // design-ok: bare-colour progress on the video plane stays light-on-dark
+              }
+            }
+          }
+        }
+
+        &-speed {
+          // `content-box` padding grows the pill outward from the unchanged
+          // 30x20 core (same reasoning as `&-volume` above) instead of
+          // shrinking the "1.5X" label inside it, and gives this text control
+          // the same hover pill every icon control in the row now has.
+          //
+          // `r-select`'s own focus-visible ring is deliberately suppressed
+          // for `type="text"` (see `components/select/index.less`) — this is
+          // that type, for the borderless trigger look this row needs, which
+          // otherwise leaves keyboard users with *zero* visible focus
+          // indicator here (DESIGN.md §7: every interactive element needs
+          // one). `.player-pill-control`'s `:has()` rule reaches into the
+          // select's focus state from the wrapper instead — light-DOM
+          // `r-select:focus-visible` matches regardless of shadow
+          // encapsulation, since the custom element host itself (not
+          // something inside its shadow root) is the actual focus target.
+          // The pill is a fixed 36px; the select inside sizes to its label, so the pill's
+          // `justify-content: center` keeps "1.0X" on the fill. The open panel is wider on purpose
+          // (its `min-width` override further up), so the longest option never clips.
+          .player-pill-control(
+            @width: var(--ran-player-speed-width, 36px);
+            @height: var(--ran-player-speed-height, var(--ran-size-3, 20px));
+            @padding: var(--ran-player-speed-padding, var(--ran-space-1, 4px) var(--ran-space-1, 4px));
+            @radius: var(--ran-player-speed-border-radius, var(--ran-radius-sm, 8px));
+            @color: var(--ran-player-speed-color, var(--ran-focus-ring-inverse-color, #fff));
+            @font-family: var(--ran-player-speed-font-family, PingFang SC);
+            @font-size: var(--ran-player-speed-font-size, var(--ran-text-label-1, 14px));
+            @font-style: var(--ran-player-speed-font-style, normal);
+            @font-weight: var(--ran-player-speed-font-weight, var(--ran-text-label-weight, 500));
+            @line-height: var(--ran-player-speed-line-height, normal);
+            @cursor: var(--ran-player-speed-cursor, pointer);
+            @outline: var(--ran-player-speed-outline, 0);
+            @transition: var(--ran-player-speed-transition, none);
+            @hover-background: var(--ran-player-speed-hover-background, rgba(255, 255, 255, 0.12)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+            @active-focus-outline: var(--ran-player-speed-focus-outline, 0);
+            @has-focus-outline: var(
+              --ran-player-speed-focus-visible-outline,
+              2px solid var(--ran-player-focus-outline-color, var(--ran-focus-ring-inverse-color, #fff))
+            );
+            @has-focus-offset: var(--ran-player-speed-focus-visible-outline-offset, 2px);
+          );
+
+          r-select {
+            // `flex-shrink: 0`, so flexbox's default `flex-shrink: 1` never
+            // compresses this select to fit its wrapper — it did exactly
+            // that the moment `&-speed` became a flex container (for the
+            // hover-pill padding), squashing "1.5X"/"0.8X" and — since the
+            // open dropdown panel positions itself off *this* element's rect
+            // — throwing the panel off-center too.
+            flex-shrink: 0;
+            width: var(--ran-player-speed-select-width, auto);
+            // r-select's own 80px floor would outgrow the pill, and its item keeps 12px/28px of
+            // padding for an arrow this text-type select hides; both pushed the label off its fill.
+            min-width: 0;
+            --ran-select-item-padding: 0;
+            height: var(--ran-player-speed-select-height, var(--ran-size-3, 20px));
+            // `r-select`'s own `.selection` (the shadow-internal box the label
+            // text actually sits in) defaults `min-height` to 32px — sized for
+            // a normal standalone select, not this compact 20px-tall inline
+            // control. Since `min-height` always wins over the (correctly
+            // 20px) `height: 100%` it inherits, the text ended up vertically
+            // centered in a 32px box invisibly taller than the visible pill,
+            // reading as pushed toward the bottom. Match it to this select's
+            // own height so the internal box and the visible pill agree.
+            --ran-select-min-height: var(--ran-player-speed-select-height, var(--ran-size-3, 20px));
+            outline: 0;
+            -webkit-tap-highlight-color: transparent;
+
+            &:active,
+            &:focus {
+              outline: 0;
+              -webkit-tap-highlight-color: transparent;
+            }
+
+            &:hover {
+              border: none;
+            }
+
+            &::part(selection) {
+              background-color: transparent;
+              padding: 0;
+              border: none;
+            }
+
+            &::part(icon) {
+              display: none;
+            }
+
+            &::part(selection-item) {
+              // `.selection-item` is `display: flex` internally (see
+              // `components/select/index.less`) with no `justify-content` of
+              // its own (defaults to `flex-start`) — `text-align` doesn't
+              // affect a flex container's main-axis alignment at all, so the
+              // old `text-align: center` here was a silent no-op; the label
+              // was really just sitting at `justify-content`'s default
+              // left-aligned position the whole time. `right: 0` replaces the
+              // inherited `right: 28px` (space the base component reserves
+              // for its own dropdown arrow, which player hides), and now
+              // fully defines the box together with `left: 0` — dropping the
+              // separate `width: 100%` instead of stacking a third,
+              // potentially conflicting constraint on top of both.
+              left: 0;
+              right: 0;
+              justify-content: center;
+              color: var(--ran-player-select-item-color, var(--ran-focus-ring-inverse-color, #fff));
+              font-size: var(--ran-player-select-item-font-size, var(--ran-text-label-3, 12px));
+              font-weight: var(--ran-player-select-item-font-weight, var(--ran-text-label-weight, 500));
+            }
+          }
+        }
+
+        &-subtitle {
+          // Deliberately NOT narrowed to 36px like `&-speed`/`&-clarity` below —
+          // subtitle track labels are consumer-supplied (`track.label`, e.g.
+          // "English", "简体中文") and unbounded in length, unlike the fixed
+          // 2-4 char "Auto"/"1.5X" vocabulary those two always show. Kept in
+          // sync with the `r-select`'s own `width` below (both 50px).
+          .player-pill-control(
+            @width: var(--ran-player-subtitle-width, 50px);
+            @height: var(--ran-player-subtitle-height, var(--ran-size-3, 20px));
+            @padding: var(--ran-player-subtitle-padding, var(--ran-space-1, 4px) var(--ran-space-2, 8px));
+            @radius: var(--ran-player-subtitle-border-radius, var(--ran-radius-sm, 8px));
+            @color: var(--ran-player-subtitle-color, var(--ran-focus-ring-inverse-color, #fff));
+            @font-family: var(--ran-player-subtitle-font-family, PingFang SC);
+            @font-size: var(--ran-player-subtitle-font-size, var(--ran-text-label-1, 14px));
+            @font-style: var(--ran-player-subtitle-font-style, normal);
+            @font-weight: var(--ran-player-subtitle-font-weight, var(--ran-text-label-weight, 500));
+            @line-height: var(--ran-player-subtitle-line-height, normal);
+            @cursor: var(--ran-player-subtitle-cursor, pointer);
+            @outline: var(--ran-player-subtitle-outline, 0);
+            @transition: var(--ran-player-subtitle-transition, none);
+            @hover-background: var(--ran-player-subtitle-hover-background, rgba(255, 255, 255, 0.12)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+            @active-focus-outline: var(--ran-player-subtitle-focus-outline, 0);
+            @has-focus-outline: var(
+              --ran-player-subtitle-focus-visible-outline,
+              2px solid var(--ran-player-focus-outline-color, var(--ran-focus-ring-inverse-color, #fff))
+            );
+            @has-focus-offset: var(--ran-player-subtitle-focus-visible-outline-offset, 2px);
+          );
+
+          // Empty when no tracks are configured — collapse instead of leaving a gap.
+          // `:empty` outranks the mixin's plain class rule on specificity
+          // alone (class+pseudo-class beats class alone), so this still wins
+          // regardless of source order.
+          &:empty {
+            display: none;
+          }
+
+          r-select {
+            // See the identical comments on `&-speed`'s `r-select` above
+            // (`flex-shrink`, matched `width`, and `--ran-select-min-height`).
+            flex-shrink: 0;
+            width: var(--ran-player-subtitle-select-width, auto);
+            min-width: 0;
+            --ran-select-item-padding: 0;
+            height: var(--ran-player-subtitle-select-height, var(--ran-size-3, 20px));
+            --ran-select-min-height: var(--ran-player-subtitle-select-height, var(--ran-size-3, 20px));
+            outline: 0;
+            -webkit-tap-highlight-color: transparent;
+
+            &:active,
+            &:focus {
+              outline: 0;
+              -webkit-tap-highlight-color: transparent;
+            }
+
+            &::part(selection) {
+              background-color: transparent;
+              padding: 0;
+              border: none;
+            }
+
+            &::part(icon) {
+              display: none;
+            }
+
+            &::part(selection-item) {
+              // `.selection-item` is `display: flex` internally (see
+              // `components/select/index.less`) with no `justify-content` of
+              // its own (defaults to `flex-start`) — `text-align` doesn't
+              // affect a flex container's main-axis alignment at all, so the
+              // old `text-align: center` here was a silent no-op; the label
+              // was really just sitting at `justify-content`'s default
+              // left-aligned position the whole time. `right: 0` replaces the
+              // inherited `right: 28px` (space the base component reserves
+              // for its own dropdown arrow, which player hides), and now
+              // fully defines the box together with `left: 0` — dropping the
+              // separate `width: 100%` instead of stacking a third,
+              // potentially conflicting constraint on top of both.
+              left: 0;
+              right: 0;
+              justify-content: center;
+              color: var(--ran-player-select-item-color, var(--ran-focus-ring-inverse-color, #fff));
+              font-size: var(--ran-player-select-item-font-size, var(--ran-text-label-3, 12px));
+              font-weight: var(--ran-player-select-item-font-weight, var(--ran-text-label-weight, 500));
+            }
+          }
+        }
+
+        &-clarity {
+          // See the identical comment on `&-speed`'s `@width` above — kept in
+          // sync with the `r-select`'s own `width` below (both 40px, 4px
+          // wider than speed's 36px: quality labels top out at "1080p", one
+          // character longer than speed's longest "2.0X"/"1.0X").
+          .player-pill-control(
+            @width: var(--ran-player-clarity-width, 40px);
+            @height: var(--ran-player-clarity-height, var(--ran-size-3, 20px));
+            @padding: var(--ran-player-clarity-padding, var(--ran-space-1, 4px) var(--ran-space-1, 4px));
+            @radius: var(--ran-player-clarity-border-radius, var(--ran-radius-sm, 8px));
+            @color: var(--ran-player-clarity-color, var(--ran-focus-ring-inverse-color, #fff));
+            @font-family: var(--ran-player-clarity-font-family, PingFang SC);
+            @font-size: var(--ran-player-clarity-font-size, var(--ran-text-label-1, 14px));
+            @font-style: var(--ran-player-clarity-font-style, normal);
+            @font-weight: var(--ran-player-clarity-font-weight, var(--ran-text-label-weight, 500));
+            @line-height: var(--ran-player-clarity-line-height, normal);
+            @cursor: var(--ran-player-clarity-cursor, pointer);
+            @outline: var(--ran-player-clarity-outline, 0);
+            @transition: var(--ran-player-clarity-transition, none);
+            @hover-background: var(--ran-player-clarity-hover-background, rgba(255, 255, 255, 0.12)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+            @active-focus-outline: var(--ran-player-clarity-focus-outline, 0);
+            @has-focus-outline: var(
+              --ran-player-clarity-focus-visible-outline,
+              2px solid var(--ran-player-focus-outline-color, var(--ran-focus-ring-inverse-color, #fff))
+            );
+            @has-focus-offset: var(--ran-player-clarity-focus-visible-outline-offset, 2px);
+          );
+
+          r-select {
+            // See the identical comments on `&-speed`'s `r-select` above
+            // (`flex-shrink`, matched `width`, and `--ran-select-min-height`).
+            flex-shrink: 0;
+            width: var(--ran-player-clarity-select-width, auto);
+            min-width: 0;
+            --ran-select-item-padding: 0;
+            height: var(--ran-player-clarity-select-height, var(--ran-size-3, 20px));
+            --ran-select-min-height: var(--ran-player-clarity-select-height, var(--ran-size-3, 20px));
+            outline: 0;
+            -webkit-tap-highlight-color: transparent;
+
+            &:active,
+            &:focus {
+              outline: 0;
+              -webkit-tap-highlight-color: transparent;
+            }
+
+            &::part(selection) {
+              background-color: transparent;
+              padding: 0;
+              border: none;
+            }
+
+            &::part(icon) {
+              display: none;
+            }
+
+            &::part(selection-item) {
+              // `.selection-item` is `display: flex` internally (see
+              // `components/select/index.less`) with no `justify-content` of
+              // its own (defaults to `flex-start`) — `text-align` doesn't
+              // affect a flex container's main-axis alignment at all, so the
+              // old `text-align: center` here was a silent no-op; the label
+              // was really just sitting at `justify-content`'s default
+              // left-aligned position the whole time. `right: 0` replaces the
+              // inherited `right: 28px` (space the base component reserves
+              // for its own dropdown arrow, which player hides), and now
+              // fully defines the box together with `left: 0` — dropping the
+              // separate `width: 100%` instead of stacking a third,
+              // potentially conflicting constraint on top of both.
+              left: 0;
+              right: 0;
+              justify-content: center;
+              color: var(--ran-player-select-item-color, var(--ran-focus-ring-inverse-color, #fff));
+              font-size: var(--ran-player-select-item-font-size, var(--ran-text-label-3, 12px));
+              font-weight: var(--ran-player-select-item-font-weight, var(--ran-text-label-weight, 500));
+            }
+          }
+        }
+
+        &-knowledge {
+          color: var(--ran-player-knowledge-color, var(--ran-focus-ring-inverse-color, #fff));
+          font-family: var(--ran-player-knowledge-font-family, PingFang SC);
+          font-size: var(--ran-player-knowledge-font-size, var(--ran-text-label-1, 14px));
+          font-style: var(--ran-player-knowledge-font-style, normal);
+          font-weight: var(--ran-player-knowledge-font-weight, var(--ran-text-label-weight, 500));
+          line-height: var(--ran-player-knowledge-line-height, normal);
+          margin-right: var(--ran-player-knowledge-margin-right, 24px);
+          cursor: var(--ran-player-knowledge-cursor, pointer);
+        }
+
+        &-pip {
+          .player-icon-control(
+            @display: var(--ran-player-pip-display, flex);
+            @align-items: var(--ran-player-pip-align-items, center);
+            @width: var(--ran-player-pip-width, var(--ran-size-3, 20px));
+            @height: var(--ran-player-pip-height, var(--ran-size-3, 20px));
+            @padding: var(--ran-player-pip-padding, var(--ran-space-1, 4px));
+            @radius: var(--ran-player-pip-border-radius, var(--ran-radius-sm, 8px));
+            @color: var(--ran-player-pip-color, var(--ran-focus-ring-inverse-color, #fff));
+            @cursor: var(--ran-player-pip-cursor, pointer);
+            @outline: var(--ran-player-pip-outline, 0);
+            @transition: var(--ran-player-pip-transition, none);
+            @hover-background: var(--ran-player-pip-hover-background, rgba(255, 255, 255, 0.12)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+            @focus-outline: var(
+              --ran-player-pip-focus-visible-outline,
+              2px solid var(--ran-player-focus-outline-color, var(--ran-focus-ring-inverse-color, #fff))
+            );
+            @focus-offset: var(--ran-player-pip-focus-visible-outline-offset, 2px);
+            @focus-radius: var(--ran-player-pip-focus-visible-border-radius, var(--ran-radius-sm, 8px));
+          );
+
+          &-hidden {
+            display: none;
+          }
+        }
+
+        &-remote {
+          .player-icon-control(
+            @display: var(--ran-player-remote-display, flex);
+            @align-items: var(--ran-player-remote-align-items, center);
+            @width: var(--ran-player-remote-width, var(--ran-size-3, 20px));
+            @height: var(--ran-player-remote-height, var(--ran-size-3, 20px));
+            @padding: var(--ran-player-remote-padding, var(--ran-space-1, 4px));
+            @radius: var(--ran-player-remote-border-radius, var(--ran-radius-sm, 8px));
+            @color: var(--ran-player-remote-color, var(--ran-focus-ring-inverse-color, #fff));
+            @cursor: var(--ran-player-remote-cursor, pointer);
+            @outline: var(--ran-player-remote-outline, 0);
+            @transition: var(--ran-player-remote-transition, none);
+            @hover-background: var(--ran-player-remote-hover-background, rgba(255, 255, 255, 0.12)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+            @focus-outline: var(
+              --ran-player-remote-focus-visible-outline,
+              2px solid var(--ran-player-focus-outline-color, var(--ran-focus-ring-inverse-color, #fff))
+            );
+            @focus-offset: var(--ran-player-remote-focus-visible-outline-offset, 2px);
+            @focus-radius: var(--ran-player-remote-focus-visible-border-radius, var(--ran-radius-sm, 8px));
+          );
+
+          &-hidden {
+            display: none;
+          }
+        }
+
+        &-full {
+          // Was 16px — the one control smaller than everyone else's 18-20px in
+          // this row (an odd deliberate emphasis choice for the *last* icon
+          // rather than a natural one); now matches the row's shared 20px icon
+          // size like every other icon control.
+          .player-icon-control(
+            @display: flex;
+            @align-items: center;
+            @width: var(--ran-player-fullscreen-width, var(--ran-size-3, 20px));
+            @height: var(--ran-player-fullscreen-height, var(--ran-size-3, 20px));
+            @padding: var(--ran-player-fullscreen-padding, var(--ran-space-1, 4px));
+            @radius: var(--ran-player-fullscreen-border-radius, var(--ran-radius-sm, 8px));
+            @color: var(--ran-player-fullscreen-color, var(--ran-focus-ring-inverse-color, #fff));
+            @cursor: var(--ran-player-fullscreen-cursor, pointer);
+            @outline: var(--ran-player-fullscreen-outline, 0);
+            @transition: var(--ran-player-fullscreen-transition, none);
+            @hover-background: var(--ran-player-fullscreen-hover-background, rgba(255, 255, 255, 0.12)); // design-ok: dark-unsafe-fallback control chrome is keyed to the video plane
+            @focus-outline: var(
+              --ran-player-fullscreen-focus-visible-outline,
+              2px solid var(--ran-player-focus-outline-color, var(--ran-focus-ring-inverse-color, #fff))
+            );
+            @focus-offset: var(--ran-player-fullscreen-focus-visible-outline-offset, 2px);
+            @focus-radius: var(--ran-player-fullscreen-focus-visible-border-radius, var(--ran-radius-sm, 8px));
+          );
+        }
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-control_loading,
+  .ran-player.ran-player-buffering::after {
+    animation: none;
+  }
+}
+
+/* ── Playback error ──────────────────────────────────────────────────────────
+   The failure belongs to this video, so it is shown on the player's own dark surface
+   rather than in a page-blocking dialog. Light ink on the fixed media canvas, in either
+   page theme, like the rest of the controls. */
+.ran-player-error {
+  position: absolute;
+  inset: 0;
+  z-index: var(--ran-player-error-z-index, 12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ran-space-2, 8px);
+  padding: var(--ran-space-6, 24px);
+  text-align: center;
+  color: var(--ran-player-error-color, var(--ran-focus-ring-inverse-color, #fff));
+  background: var(--ran-player-error-background, color-mix(in srgb, var(--ran-media-background) 72%, transparent));
+}
+.ran-player-error[hidden] {
+  display: none;
+}
+/* There is nothing to play while playback has failed; the big play glyph would read
+   through the translucent panel and sit on top of the message. */
+.ran-player:has(> .ran-player-error:not([hidden])) .ran-player-play-btn {
+  display: none;
+}
+.ran-player-error-title {
+  font-size: var(--ran-text-label-1, 14px);
+  font-weight: var(--ran-text-heading-weight, 600);
+}
+.ran-player-error-message {
+  max-width: 36em;
+  font-size: var(--ran-text-label-2, 13px);
+  opacity: 0.8;
+}
+.ran-player-error-retry {
+  margin-top: var(--ran-space-2, 8px);
+  min-height: var(--ran-size-7, 32px);
+  padding: 0 var(--ran-space-4, 16px);
+  border: 1px solid color-mix(in srgb, var(--ran-focus-ring-inverse-color) 40%, transparent);
+  border-radius: var(--ran-radius-sm, 8px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--ran-text-label-1, 14px);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .ran-player-error-retry:hover {
+    background: color-mix(in srgb, var(--ran-focus-ring-inverse-color) 12%, transparent);
+  }
+}
+.ran-player-error-retry:focus-visible {
+  outline: 2px solid var(--ran-player-focus-outline-color, var(--ran-focus-ring-inverse-color, #fff));
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .ran-player-error-retry {
+    min-height: 44px;
+  }
+}
+/* Read once by a screen reader when its text is set; never painted. */
+.ran-player-error-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

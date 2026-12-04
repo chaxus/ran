@@ -1,0 +1,240 @@
+---
+description: 'ranui ist eine Web-Components-UI-Bibliothek auf Basis nativer Custom Elements (<r-*>) — mit TypeScript-Typen, hellem und dunklem Theme, Shadow DOM, SSR und PWA-Unterstützung.'
+---
+
+# ranui
+
+Eine UI-Bibliothek auf Basis **nativer Custom Elements**. Jede Komponente ist ein `<r-*>`-Tag und
+funktioniert deshalb in React, Vue, Svelte, Solid, Astro oder einer schlichten HTML-Datei gleich.
+Es gibt keinen Adapter und keine Framework-Version, die zusammenpassen müsste. TypeScript-Typen,
+helles und dunkles Theme über Design-Tokens, Kapselung per Shadow DOM und Server-Rendering sind
+enthalten.
+
+<PackageFacts package="ranui" />
+
+- ranui ist **Alpha**: Versionen bringen Breaking Changes mit. Pinne eine exakte Version und lies vor
+  dem Upgrade das [Änderungsprotokoll](/de/ranui/changelog).
+
+## Installation
+
+```bash
+npm install ranui
+```
+
+```html
+<!-- oder von einem CDN, ohne Build-Schritt -->
+<script src="https://unpkg.com/ranui/dist/index.iife.js"></script>
+```
+
+## Verwendung
+
+Der Import registriert die Elemente; danach schreibst du einfach Tags.
+
+```js
+import 'ranui'; // alle Komponenten
+import 'ranui/button'; // oder nur eine
+```
+
+```html
+<r-button type="primary">Projekt ausrollen</r-button>
+```
+
+Es ist in jedem Framework dasselbe Tag: Unterschiedlich ist nur, wie jedes Werte übergibt und Events
+bindet — das behandeln die [Coding-Richtlinien](/de/ranui/coding-guides/#framework-integration)
+vollständig:
+
+::: code-group
+
+```html [HTML]
+<script src="https://unpkg.com/ranui/dist/index.iife.js"></script>
+
+<body>
+  <r-button>Button</r-button>
+</body>
+```
+
+```jsx [React]
+import 'ranui';
+
+export const App = () => <r-button type="primary">Deploy</r-button>;
+// Komplexe Werte und Event-Listener laufen über eine ref — siehe die Coding-Richtlinien.
+```
+
+```vue [Vue]
+<template>
+  <r-button type="primary" @click="deploy">Deploy</r-button>
+</template>
+
+<!-- Ergänze `r-` in compilerOptions.isCustomElement deiner Build-Konfiguration. -->
+```
+
+```js [Plain JS]
+import 'ranui';
+
+const button = document.createElement('r-button');
+button.textContent = 'Deploy';
+document.body.appendChild(button);
+```
+
+:::
+
+## Einstiegspunkte
+
+Jeder Einstiegspunkt registriert genau das, was sein Name sagt — eine Seite, die nur Theming will,
+zahlt also nie für die Komponentenbibliothek.
+
+| Import                                            | Enthält                                                                 |
+| ------------------------------------------------- | ----------------------------------------------------------------------- |
+| `ranui`                                           | Alle Komponenten                                                        |
+| `ranui/<component>`                               | Eine Komponente: `ranui/button`, `ranui/select`, …                      |
+| [`ranui/theme`](/de/ranui/theme/)                 | Helles/dunkles Theme und Token-Überschreibungen; keine Elemente         |
+| [`ranui/i18n`](/de/ranui/i18n/)                   | Die Übersetzungs-Engine; keine Elemente                                 |
+| `ranui/fonts`                                     | Selbst gehostete Geist Sans + Geist Mono                                |
+| `ranui/style`                                     | Das Stylesheet, falls dein Setup es nicht selbst einbindet              |
+| [`ranui/builder`](/de/ranui/builder/)             | Der flüssige DOM-Builder mit feingranularer Reaktivität                 |
+| [`ranui/ssr`](/de/ranui/ssr/), `ranui/ssr-stream` | Server-Rendering                                                        |
+| `ranui/testing`                                   | Helfer, um aus einem Test in einen geschlossenen Shadow Root zu greifen |
+| `ranui/typings`                                   | Ambiente JSX-/TS-Elementtypen                                           |
+
+## Komponenten
+
+43 Elemente. Alle, samt Attributen, Eigenschaften, Events, Slots und `::part()`-Namen, stehen in der
+[Element-API-Referenz](/de/ranui/api).
+
+**Allgemein**: [Button](/de/ranui/button/) · [Icon](/de/ranui/icon/) ·
+[Loading](/de/ranui/loading/)
+
+**Dateneingabe**: [Input](/de/ranui/input/) · [CheckBox](/de/ranui/checkbox/) ·
+[Select](/de/ranui/select/) · [ColorPicker](/de/ranui/colorpicker/) ·
+[Attachments](/de/ranui/attachments/) · [VoiceButton](/de/ranui/voice-button/) ·
+[Forms](/de/ranui/form/)
+
+**Datendarstellung**: [Card](/de/ranui/card/) · [Section](/de/ranui/section/) ·
+[Tabs](/de/ranui/tab/) · [Image](/de/ranui/image/) · [Progress](/de/ranui/progress/) ·
+[Radar](/de/ranui/radar/) · [Player](/de/ranui/player/) · [Preview](/de/ranui/preview/) ·
+[Glass](/de/ranui/glass/) · [Scratch](/de/ranui/scratch/) ·
+[StateDot](/de/ranui/state-dot/) · [DisclosureRow](/de/ranui/disclosure-row/)
+
+**Inhaltsdarstellung**: [Markdown](/de/ranui/markdown/) · [Math](/de/ranui/math/) ·
+[Mermaid](/de/ranui/mermaid/)
+
+**KI & Chat**: [Conversation](/de/ranui/conversation/) ·
+[Reasoning](/de/ranui/reasoning/) · [ToolCard](/de/ranui/tool-card/) ·
+[TokenMeter](/de/ranui/token-meter/)
+
+**Overlays & Rückmeldung**: [Modal](/de/ranui/modal/) · [Popover](/de/ranui/popover/) ·
+[Dropdown](/de/ranui/dropdown/) · [Message](/de/ranui/message/) ·
+[Skeleton](/de/ranui/skeleton/)
+
+**Navigation**: [Router](/de/ranui/router/) · [Route](/de/ranui/route/) ·
+[Link](/de/ranui/link/)
+
+**Grundlagen**: [Theming](/de/ranui/theme/) · [ThemeSwitch](/de/ranui/theme-switch/) ·
+[i18n](/de/ranui/i18n/)
+
+Fünf Elemente haben keine eigene Seite, weil sie nur innerhalb eines anderen existieren:
+`<r-option>` (Select), `<r-tabs>` (Tabs), `<r-img>` (Image), `<r-dropdown-item>` (Dropdown) und
+`<r-content>` (Popover). In der API-Referenz stehen sie wie alles andere.
+
+### Live
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px">
+  <r-button type="primary">Primary</r-button>
+  <r-button type="warning">Warning</r-button>
+  <r-button type="text">Text</r-button>
+  <r-button>Default</r-button>
+  <r-icon name="lock" size="28"></r-icon>
+  <r-icon name="user" size="28"></r-icon>
+  <r-icon name="loading" size="28" color="#1E90FF" spin></r-icon>
+</div>
+
+<div style="width:100%;margin-bottom:12px">
+  <r-progress percent="0.7" type="drag"></r-progress>
+</div>
+
+<r-markdown copy content="**Streaming** Markdown with `code`, tables, mermaid and math."></r-markdown>
+
+## Styling
+
+Komponenten rendern in einen **geschlossenen** Shadow Root: Seiten-CSS dringt nicht hinein, und
+Selektoren greifen nicht hindurch. Es gibt vier Wege, in bevorzugter Reihenfolge.
+
+**1. Design-Tokens (CSS-Custom-Properties)**: Sie werden über die Grenze vererbt — eines auf `:root`,
+auf einem Wrapper oder auf dem Element selbst zu setzen funktioniert also gleichermaßen:
+
+```html
+<r-progress
+  percent="0.7"
+  type="drag"
+  style="--ran-progress-track-background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f)"
+></r-progress>
+```
+
+<div style="width:100%;margin:12px 0">
+  <r-progress percent="0.7" type="drag" style="--ran-progress-track-background:linear-gradient(to right, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);"></r-progress>
+</div>
+
+**2. `::part()`** für strukturelle Feinheiten, die die Tokens nicht abdecken ·
+**3. das Attribut `sheet`**, um CSS in den Shadow Root zu injizieren ·
+**4. Slot-Inhalt**, der in deinem Dokument bleibt und dein Seiten-CSS übernimmt.
+
+Die Tokennamen sind das [Designsystem](/de/design/design-system/); die Regeln zur Auswahl sind die
+[Designrichtlinien](/de/design/design-guides/); die Mechanik steht in den
+[Coding-Richtlinien](/de/ranui/coding-guides/#styling-across-the-shadow-boundary).
+
+## Events
+
+Komponenten lösen `CustomEvent`s aus, die Nutzlast steckt in `detail`. Binde am Element: Ob ein Event
+bubbelt, entscheidet jede Komponente für sich, und die API-Referenz nennt es für jede:
+
+```html
+<r-select id="env"></r-select>
+
+<script>
+  document.getElementById('env').addEventListener('change', (event) => {
+    console.log(event.detail.value);
+  });
+</script>
+```
+
+Die Attributform `onchange="…"` und die Eigenschaftsform `el.onchange = …` funktionieren ebenfalls,
+da dies gewöhnliche DOM-Elemente sind — sie erlauben aber nur einen Handler und keine Capture-Phase,
+`addEventListener` ist also die erste Wahl.
+
+## Wie es weitergeht
+
+| Wenn du … willst                             | Lies                                           |
+| -------------------------------------------- | ---------------------------------------------- |
+| die genaue API eines Elements nachschlagen   | [Element-API](/de/ranui/api)                   |
+| wissen, welches Token du nimmst und warum    | [Designsystem](/de/design/design-system/)      |
+| einen Screen bauen, der wie ein System wirkt | [Designrichtlinien](/de/design/design-guides/) |
+| ranui sauber in eine App einbinden           | [Coding-Richtlinien](/de/ranui/coding-guides/) |
+| Hell/Dunkel ergänzen oder alles umgestalten  | [Theming](/de/ranui/theme/)                    |
+| die Oberfläche übersetzen                    | [i18n](/de/ranui/i18n/)                        |
+| auf einem Server rendern                     | [Server-Rendering](/de/ranui/ssr/)             |
+| reaktive Views ohne Framework bauen          | [Builder](/de/ranui/builder/)                  |
+| vor dem Upgrade sehen, was sich geändert hat | [Änderungsprotokoll](/de/ranui/changelog)      |
+
+## Browserunterstützung
+
+Die Bibliothek läuft in jedem modernen Browser: Sie setzt auf Custom Elements v1, Shadow DOM v1 und
+CSS-Custom-Properties. **Internet Explorer wird nicht unterstützt.**
+
+![](../../../assets/ranui/customElements.png)
+
+## Mitwirkende
+
+<a href="https://github.com/chaxus/ran/graphs/contributors">
+  <img loading="lazy" src="https://contrib.rocks/image?repo=chaxus/ran" alt="Mitwirkende an ran auf GitHub" />
+</a>
+
+## Weiterführendes
+
+Standards, auf denen diese Bibliothek aufbaut: [W3C](https://www.w3.org/) ·
+[ECMA](https://www.ecma-international.org/) · [RFCs](https://www.rfc-editor.org/) ·
+[Can I use](https://caniuse.com/)
+
+Design-Referenzen, die man offen lassen sollte: [Checklist Design](https://www.checklist.design/) ·
+[Laws of UX](https://lawsofux.com/) · [Geist](https://vercel.com/geist) ·
+[Ant Design](https://ant.design/index-cn) · [Element UI](https://element.eleme.cn/#/zh-CN) ·
+[Animista](https://animista.net/) · [WebGradients](https://webgradients.com/)

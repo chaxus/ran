@@ -1,0 +1,956 @@
+/*
+ * Landing and gallery surfaces.
+ *
+ * These carry three local names — `--ink`, `--surface`, `--hairline` — on top of the
+ * site's palette, which in turn derives from ranui's tokens. There used to be a second
+ * layer here aliasing VitePress's `--vp-c-*` names onto the same values; every rule now
+ * names the site variable directly, so there is one indirection instead of two and no
+ * trace of a theme this site no longer uses.
+ *
+ * The failure mode when a name is missing is worth recording: `--ink` feeds the
+ * headline's `background-clip: text` gradient, so an undefined value made the gradient
+ * transparent and the entire home page headline simply did not appear. Nothing errored.
+ */
+.cine,
+.gp,
+.icon-gallery {
+  --ink: var(--fg);
+  --surface: var(--bg-soft);
+  --hairline: var(--rule);
+  --container: 1180px;
+}
+
+/*
+ * The copy button holds both icons and swaps them with CSS. The Vue original used
+ * `v-if`/`v-else`; server-rendered markup has to carry both and hide one, which is also
+ * what makes the swap instant instead of a re-render.
+ */
+.copy .copy-done,
+.copy.done .copy-idle {
+  display: none;
+}
+.copy.done .copy-done {
+  display: block;
+}
+
+/*
+ * The landing, in the Graphite language: neutral surfaces, hairlines, one primary action,
+ * and real ranui elements as the only imagery besides small line icons.
+ *
+ * Five sections, one job each, in reading order: positioning (headline, action, facts and
+ * a working example), live proof, choosing a pillar, capabilities, and installing. Every
+ * text box stands on the landing spine (`--spine-landing`, owned by docs.css), the footer
+ * included.
+ *
+ * Sizes come only from the type roles docs.css declares; the literals after them are the
+ * pre-stylesheet fallbacks, not a second scale.
+ */
+.cine {
+  --cine-radius-outer: var(--ran-radius-lg, 16px);
+  --cine-inset: var(--ran-space-1, 4px);
+  /* The inner frame's radius is the outer one minus the real inset. */
+  --cine-radius-inner: calc(var(--cine-radius-outer) - var(--cine-inset));
+  padding-block: var(--ran-space-16, 64px) var(--ran-space-24, 96px);
+  padding-inline: var(--spine-landing, max(24px, (100% - 1120px) / 2));
+}
+
+/* ---------- 1. positioning ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: var(--ran-space-16, 64px);
+  align-items: center;
+}
+.headline {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-display-1, 56px);
+  font-weight: var(--type-display-weight, 600);
+  letter-spacing: var(--type-display-tracking, -0.035em);
+  line-height: var(--type-display-leading, 1.1);
+  color: var(--fg);
+  text-wrap: balance;
+}
+/* CJK fallback fonts need a taller line box than the Latin display face. */
+.headline:lang(zh),
+.headline:lang(ja),
+.headline:lang(ko) {
+  line-height: 1.25;
+}
+/* The word boxes exist for crawlers and the layout audit; they carry no motion or paint. */
+.headline .line,
+.headline .word,
+.headline .word-in {
+  display: inline;
+}
+.subtitle {
+  margin: var(--ran-space-6, 24px) 0 0;
+  max-width: 34rem;
+  font-size: var(--type-copy-1, 16px);
+  line-height: var(--type-copy-1-leading, 1.65);
+  color: var(--fg-muted);
+}
+
+.cta {
+  margin-top: var(--ran-space-8, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ran-space-3, 12px) var(--ran-space-6, 24px);
+}
+/* Same shape as `r-button`: 40px tall, the small radius, a label-weight caption. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ran-space-2, 8px);
+  height: 40px;
+  padding: 0 var(--ran-space-4, 16px);
+  border-radius: var(--ran-radius-sm, 8px);
+  font-size: var(--type-label-1, 14px);
+  font-weight: var(--type-label-weight, 500);
+  color: var(--ran-color-primary-text, var(--ran-background-100, #fff));
+  background: var(--ran-color-primary, var(--ran-gray-1000, #111113));
+}
+.btn:hover {
+  background: var(--ran-color-primary-hover, var(--ran-gray-900, #2e2e33));
+}
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ran-space-2, 8px);
+  min-height: 40px;
+  padding: 0 var(--ran-space-3, 12px);
+  font-size: var(--type-label-1, 14px);
+  font-weight: var(--type-label-weight, 500);
+  color: var(--fg-muted);
+}
+.btn-text:hover {
+  color: var(--fg);
+}
+.btn svg,
+.btn-text svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+.btn:focus-visible,
+.btn-text:focus-visible,
+.pillar:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+/* Arrows point the way the line reads. */
+.btn svg,
+.pillar-more svg,
+.caps-name svg {
+  transition: transform var(--ran-motion-duration-base, 0.2s) var(--ran-motion-ease-spring, ease);
+}
+.btn:hover svg,
+.pillar:hover .pillar-more svg,
+.caps-item:hover .caps-name svg {
+  transform: translateX(3px);
+}
+[dir='rtl'] .btn svg,
+[dir='rtl'] .pillar-more svg,
+[dir='rtl'] .caps-name svg {
+  transform: scaleX(-1);
+}
+[dir='rtl'] .btn:hover svg,
+[dir='rtl'] .pillar:hover .pillar-more svg,
+[dir='rtl'] .caps-item:hover .caps-name svg {
+  transform: scaleX(-1) translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover svg,
+  .pillar:hover .pillar-more svg,
+  .caps-item:hover .caps-name svg {
+    transform: none;
+  }
+  [dir='rtl'] .btn:hover svg,
+  [dir='rtl'] .pillar:hover .pillar-more svg,
+  [dir='rtl'] .caps-item:hover .caps-name svg {
+    transform: scaleX(-1);
+  }
+}
+
+/*
+ * The example: a 16px tray holding a 12px frame, one 4px inset apart. The tray carries the
+ * label and the rule links; the frame is the product. No shadow — nothing here floats.
+ */
+.hero-live {
+  padding: var(--cine-inset);
+  border: 1px solid var(--rule);
+  border-radius: var(--cine-radius-outer);
+  background: var(--bg-soft);
+}
+.live-head {
+  padding: var(--ran-space-2, 8px) var(--ran-space-3, 12px);
+  font-family: var(--font-mono);
+  font-size: var(--type-label-3, 12px);
+  font-weight: var(--type-label-weight, 500);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+/*
+ * Block flow, not a flex column: a labelled r-select sizes its field to 100% of its host,
+ * and a flex item's height is definite, so the field grew by the label's height and ran
+ * into the actions below it.
+ */
+.example {
+  padding: var(--ran-space-6, 24px);
+  border: 1px solid var(--rule);
+  border-radius: var(--cine-radius-inner);
+  background: var(--bg);
+}
+.example > * + * {
+  margin-block-start: var(--ran-space-4, 16px);
+}
+.example__title {
+  margin: 0;
+  font-size: var(--type-heading-4, 16px);
+  font-weight: var(--type-heading-weight, 600);
+  color: var(--fg);
+}
+.example__field {
+  display: block;
+  width: 100%;
+}
+/*
+ * Invite fields ship closed Declarative Shadow DOM (build/ssr-chrome → ssrRanui).
+ * The shadow paints the real label and control before upgrade — do not add
+ * ::before/::after FOUC plates or they double with DSD. Still hide light-DOM
+ * options until upgrade.
+ */
+.example__field:not(:defined) {
+  display: block;
+  width: 100%;
+}
+.example__field:not(:defined) > r-option {
+  display: none;
+}
+/* An address is left-to-right text whatever the page's direction. */
+.example__field[type='email']::part(input) {
+  direction: ltr;
+}
+.example__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ran-space-3, 12px);
+}
+/* Reserved for its two-line maximum, so an outcome appearing does not push the rules down. */
+.example__status {
+  min-height: 3em;
+  margin: 0;
+  font-size: var(--type-label-2, 13px);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+.example__status[data-tone='success'] {
+  color: var(--ran-color-success, var(--ran-green-900, #0a7d4f));
+}
+.example__status[data-tone='error'] {
+  color: var(--ran-color-danger, var(--ran-red-900, #b23a2f));
+}
+.example__rules {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ran-space-1, 4px) var(--ran-space-2, 8px);
+  padding: var(--ran-space-3, 12px) var(--ran-space-3, 12px) 0;
+  font-size: var(--type-label-3, 12px);
+}
+.example__rules-label {
+  color: var(--fg-muted);
+}
+.example__rule {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: var(--ran-space-1, 4px) 0;
+  color: var(--link);
+}
+.example__rule:hover {
+  text-decoration: underline;
+}
+.example__rule:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+/* Secondary text, not disabled text: `--fg-muted` keeps it above 4.5:1 on the tray. */
+.live-note {
+  margin: 0;
+  padding: var(--ran-space-2, 8px) var(--ran-space-3, 12px) var(--ran-space-3, 12px);
+  font-size: var(--type-label-3, 12px);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+/* One hairline row of facts: mono numerals, no cells. */
+.stats {
+  margin: var(--ran-space-16, 64px) 0 0;
+  padding-block: var(--ran-space-6, 24px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ran-space-4, 16px) var(--ran-space-6, 24px);
+  border-block: 1px solid var(--rule);
+}
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ran-space-2, 8px);
+  min-width: 0;
+}
+.stat-num {
+  order: -1;
+  /* `90+` keeps its sign after the number in a right-to-left row. */
+  direction: ltr;
+  unicode-bidi: isolate;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--type-heading-2, 24px);
+  font-weight: var(--type-label-weight, 500);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  font-size: var(--type-label-1, 14px);
+  color: var(--fg-muted);
+}
+
+/* ---------- section heads ---------- */
+.section {
+  margin-top: var(--ran-space-24, 96px);
+}
+.sec-head {
+  margin-bottom: var(--ran-space-8, 32px);
+}
+.sec-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-heading-1, 32px);
+  font-weight: var(--type-heading-weight, 600);
+  letter-spacing: var(--type-heading-tracking, -0.02em);
+  line-height: 1.2;
+  color: var(--fg);
+}
+.sec-sub {
+  margin: calc(var(--ran-space-4, 16px) - var(--ran-space-8, 32px)) 0 var(--ran-space-6, 24px);
+  max-width: 34rem;
+  font-size: var(--type-copy-1, 16px);
+  line-height: var(--type-copy-1-leading, 1.65);
+  color: var(--fg-muted);
+}
+
+/* ---------- 2. live proof ---------- */
+/* The same tray-and-frame as the example: three small products on one stage. */
+.proof-stage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--cine-inset);
+  padding: var(--cine-inset);
+  border: 1px solid var(--rule);
+  border-radius: var(--cine-radius-outer);
+  background: var(--bg-soft);
+}
+.proof-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ran-space-3, 12px);
+  margin: 0;
+  padding: var(--ran-space-6, 24px);
+  border: 1px solid var(--rule);
+  border-radius: var(--cine-radius-inner);
+  background: var(--bg);
+  min-width: 0;
+}
+.proof-cap {
+  margin-bottom: var(--ran-space-1, 4px);
+  font-family: var(--font-mono);
+  font-size: var(--type-label-3, 12px);
+  font-weight: var(--type-label-weight, 500);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.proof-file {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--ran-space-3, 12px);
+  font-size: var(--type-label-1, 14px);
+  color: var(--fg);
+}
+.proof-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: ltr;
+}
+.proof-pct {
+  font-family: var(--font-mono);
+  font-size: var(--type-label-2, 13px);
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+.proof-bar {
+  display: block;
+  width: 100%;
+}
+.proof-action {
+  align-self: flex-end;
+  margin-top: auto;
+}
+.proof-steps {
+  display: grid;
+  gap: var(--ran-space-3, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--type-label-1, 14px);
+  color: var(--fg);
+}
+.proof-steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--ran-space-2, 8px);
+}
+.proof-steps li:last-child {
+  color: var(--fg-muted);
+}
+.proof-meter {
+  display: block;
+  margin-top: auto;
+}
+.proof-skel {
+  display: flex;
+  align-items: center;
+  gap: var(--ran-space-3, 12px);
+}
+.proof-avatar {
+  flex: 0 0 auto;
+  --ran-skeleton-width: 32px;
+  --ran-skeleton-height: 32px;
+  --ran-skeleton-border-radius: var(--ran-radius-full, 9999px);
+}
+.proof-lines {
+  flex: 1;
+  display: grid;
+  gap: var(--ran-space-2, 8px);
+  --ran-skeleton-height: 12px;
+  --ran-skeleton-border-radius: var(--ran-radius-xs, 4px);
+}
+.proof-short {
+  --ran-skeleton-width: 60%;
+}
+.proof-text {
+  display: grid;
+  gap: var(--ran-space-2, 8px);
+  margin-top: var(--ran-space-2, 8px);
+  --ran-skeleton-height: 12px;
+  --ran-skeleton-border-radius: var(--ran-radius-xs, 4px);
+}
+
+/* ---------- 3. choose a pillar ---------- */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ran-space-8, 32px);
+}
+/* Three ways in, not three cards: a shared top rule and the spine say it. */
+.pillar {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--ran-space-6, 24px);
+  border-top: 1px solid var(--rule);
+}
+.pillar-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: var(--fg-muted);
+}
+.pillar-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.pillar h3 {
+  margin: var(--ran-space-4, 16px) 0 0;
+  border: 0;
+  font-size: var(--type-heading-3, 20px);
+  font-weight: var(--type-heading-weight, 600);
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.pillar p {
+  flex: 1;
+  margin: var(--ran-space-2, 8px) 0 0;
+  font-size: var(--type-copy-2, 14px);
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+.pillar-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ran-space-1, 4px);
+  margin-top: var(--ran-space-4, 16px);
+  font-size: var(--type-label-1, 14px);
+  font-weight: var(--type-label-weight, 500);
+  color: var(--fg);
+}
+.pillar-more svg {
+  width: 16px;
+  height: 16px;
+}
+.choose-agents {
+  margin: var(--ran-space-8, 32px) 0 0;
+  font-size: var(--type-label-1, 14px);
+  font-weight: var(--type-label-weight, 500);
+}
+.choose-agents a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ran-space-1, 4px);
+  min-height: 40px;
+  padding: 0 var(--ran-space-1, 4px);
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+.choose-agents a:hover {
+  color: var(--fg);
+}
+.choose-agents a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.choose-agents svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Two columns, no boxes: the column heads' rules are the only lines. */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ran-space-8, 32px);
+}
+.caps-col-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ran-space-2, 8px);
+  padding-bottom: var(--ran-space-3, 12px);
+  border-bottom: 1px solid var(--rule);
+}
+.caps-lib {
+  font-size: var(--type-heading-4, 16px);
+  font-weight: var(--type-heading-weight, 600);
+  color: var(--fg);
+}
+.caps-lib-tag {
+  font-family: var(--font-mono);
+  font-size: var(--type-label-3, 12px);
+  font-weight: var(--type-label-weight, 500);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.caps-list {
+  display: grid;
+  gap: var(--ran-space-6, 24px);
+  margin: var(--ran-space-6, 24px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.caps-list li {
+  display: block;
+}
+.caps-item {
+  display: flex;
+  gap: var(--ran-space-3, 12px);
+  padding: var(--ran-space-1, 4px);
+  margin: calc(var(--ran-space-1, 4px) * -1);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--ran-radius-sm, 8px);
+}
+.caps-item .caps-name {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ran-space-1, 4px);
+  color: var(--link);
+}
+.caps-item .caps-name svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  color: var(--link);
+}
+.caps-item:hover .caps-name {
+  text-decoration: underline;
+}
+.caps-item:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+/* One title line tall at the title's size, so the icon centres on the name rather than
+   hanging from the top of the row. */
+.caps-ico {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 1lh;
+  font-size: var(--type-label-1, 14px);
+  color: var(--fg-muted);
+}
+.caps-ico svg {
+  width: 20px;
+  height: 20px;
+}
+.caps-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ran-space-1, 4px);
+  min-width: 0;
+}
+.caps-name {
+  font-size: var(--type-label-1, 14px);
+  font-weight: var(--type-heading-weight, 600);
+  color: var(--fg);
+}
+.caps-name code {
+  margin-inline-start: var(--ran-space-1, 4px);
+  font-family: var(--font-mono);
+  font-size: var(--type-label-3, 12px);
+  font-weight: var(--type-label-weight, 500);
+  color: var(--fg-muted);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.caps-desc {
+  font-size: var(--type-copy-2, 14px);
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+
+/* ---------- 4. install ---------- */
+.cmd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ran-space-3, 12px);
+  max-width: 100%;
+  margin-bottom: var(--ran-space-8, 32px);
+  padding: 6px 6px 6px var(--ran-space-3, 12px);
+  border: 1px solid var(--rule);
+  border-radius: var(--ran-radius-sm, 8px);
+  background: var(--bg-soft);
+  font-family: var(--font-mono);
+  font-size: var(--type-code, 13px);
+  color: var(--fg);
+}
+.cmd code::before {
+  content: '$ ';
+  color: var(--fg-muted);
+}
+/* 8px outer radius less a 6px inset leaves 2px, too little to read as concentric. */
+.copy {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rule);
+  border-radius: var(--ran-radius-xs, 4px);
+  background: var(--bg);
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+.copy:hover {
+  color: var(--fg);
+  border-color: var(--rule-strong);
+}
+.copy:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.copy.done {
+  color: var(--ran-color-success, var(--ran-green-900, #0a7d4f));
+}
+.panel {
+  display: grid;
+  /* minmax(0, …): a track left at its min-content width grows to the longest code line,
+     and the snippet's own scroll never engages. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+}
+.code-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.code-cell + .code-cell {
+  border-inline-start: 1px solid var(--rule);
+}
+/* The first column starts on the spine; the second is inset past its divider. */
+.code-cell + .code-cell .code-head,
+.code-cell + .code-cell .snippet {
+  padding-inline-start: var(--ran-space-6, 24px);
+}
+.code-head {
+  padding-block: var(--ran-space-3, 12px);
+  padding-inline: 0 var(--ran-space-6, 24px);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--type-label-3, 12px);
+  font-weight: var(--type-label-weight, 500);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+/* See the note in docs.css: code reads left-to-right whatever the page's direction. */
+.snippet,
+.cmd {
+  direction: ltr;
+  text-align: start;
+}
+.snippet {
+  flex: 1;
+  margin: 0;
+  padding-block: var(--ran-space-4, 16px);
+  padding-inline: 0 var(--ran-space-6, 24px);
+  font-family: var(--font-mono);
+  font-size: var(--type-code, 13px);
+  line-height: 1.75;
+  overflow-x: auto;
+  color: var(--fg);
+}
+/* The code is left-to-right, so in a right-to-left page its insets swap sides: the right
+   column's code clears the divider, and the left column's stands on the spine. */
+[dir='rtl'] .snippet {
+  padding-inline: var(--ran-space-6, 24px) 0;
+}
+[dir='rtl'] .code-cell + .code-cell .snippet {
+  padding-inline: 0 var(--ran-space-6, 24px);
+}
+.snippet .c-com,
+.snippet .c-attr {
+  color: var(--fg-muted);
+}
+.snippet .c-kw {
+  font-weight: 600;
+}
+.snippet .c-str {
+  color: var(--fg-muted);
+}
+
+/* Persian joins its letters; tracking breaks the joins, so labels and heads set none. */
+.headline:lang(fa),
+.sec-head h2:lang(fa),
+.live-head:lang(fa),
+.proof-cap:lang(fa),
+.caps-lib-tag:lang(fa),
+.code-head:lang(fa) {
+  letter-spacing: 0;
+}
+/* The mono face has no Arabic glyphs; its fallback sets each letter on its own cell and
+   breaks the joins too. Persian labels read in the sans face instead. */
+.live-head:lang(fa),
+.proof-cap:lang(fa),
+.caps-lib-tag:lang(fa),
+.code-head:lang(fa) {
+  font-family: var(--font-sans);
+}
+
+/* ---------- glass specimen ---------- */
+/* Backdrop and pane share one grid cell. The backdrop is the scene the glass bends, drawn
+   in the text colour so it stays monochrome in both themes: stripes, a disc and a ring
+   give the refraction something to work on without adding a hue to the page. */
+.proof-glass-stage {
+  display: grid;
+  flex: 1;
+  min-height: 136px;
+  border-radius: var(--ran-radius-md, 12px);
+  overflow: hidden;
+}
+.proof-backdrop,
+.proof-pane {
+  grid-area: 1 / 1;
+}
+.proof-backdrop {
+  position: relative;
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--fg) 12%, transparent) 0 6px,
+    transparent 6px 14px
+  );
+}
+.proof-backdrop i {
+  position: absolute;
+  border-radius: var(--ran-radius-full, 9999px);
+}
+.proof-backdrop i:nth-child(1) {
+  width: 46%;
+  aspect-ratio: 1;
+  left: 4%;
+  top: 6%;
+  background: var(--fg);
+}
+.proof-backdrop i:nth-child(2) {
+  width: 40%;
+  aspect-ratio: 1;
+  right: 2%;
+  bottom: -14%;
+  border: 6px solid var(--fg);
+}
+.proof-backdrop i:nth-child(3) {
+  width: 14%;
+  aspect-ratio: 1;
+  right: 30%;
+  top: 8%;
+  background: var(--fg-muted);
+}
+.proof-pane {
+  display: block;
+  align-self: center;
+  justify-self: center;
+  width: 78%;
+}
+/* The label sits on its own chip of page colour rather than on a tinted pane, so the glass
+   stays clear. 70% page colour is the lowest share that kept the label at 4.5:1 over the
+   white disc in dark (measured 5.7:1 dark, 9.6:1 light; 62% gave 4.3:1). */
+.proof-pane code {
+  display: block;
+  width: fit-content;
+  margin: var(--ran-space-6, 24px) auto;
+  padding: var(--ran-space-1, 4px) var(--ran-space-3, 12px);
+  border-radius: var(--ran-radius-full, 9999px);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--type-label-2, 13px);
+  color: var(--fg);
+}
+
+/* Four states need about 260px each; between the phone column and that width, two by two. */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .proof-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .cine {
+    padding-top: var(--ran-space-10, 40px);
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ran-space-10, 40px);
+  }
+  .headline {
+    font-size: var(--type-display-2, 44px);
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .section {
+    margin-top: var(--ran-space-16, 64px);
+  }
+  .proof-stage,
+  .pillars,
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pillars {
+    gap: var(--ran-space-6, 24px);
+  }
+  .bento {
+    gap: var(--ran-space-10, 40px);
+  }
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Stacked, the second cell's divider is the row hairline, and the inset that cleared a
+     side divider would give the column a second edge. */
+  .code-cell + .code-cell {
+    border-inline-start: 0;
+  }
+  .code-cell + .code-cell .code-head,
+  .code-cell + .code-cell .snippet,
+  [dir='rtl'] .snippet,
+  [dir='rtl'] .code-cell + .code-cell .snippet {
+    padding-inline: 0;
+  }
+}
+@media (max-width: 520px) {
+  .headline {
+    font-size: var(--type-heading-1, 32px);
+  }
+  .sec-head h2 {
+    font-size: var(--type-heading-2, 24px);
+  }
+}
+
+/*
+ * Liquid glass: the landing keeps Graphite's content-first layout (pillars stay rules, not
+ * cards). Only the hero live tray picks up Regular glass so it sits with the floating header.
+ */
+:root[data-ran-surface='glass'] .hero-live {
+  /*
+   * Content-layer plate under sticky header chrome and the invite Role menu.
+   * Frost lives on ::before (same as .site-header__inner): backdrop-filter on this
+   * box would composite above a portaled r-dropdown even when z-index is 0.
+   */
+  position: relative;
+  z-index: 0;
+  overflow: visible;
+  isolation: isolate;
+  background: transparent;
+  border-color: var(--glass-rim);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-ran-surface='glass'] .hero-live::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  background: var(--glass-specular, none), color-mix(in srgb, var(--glass-white) 42%, transparent);
+  box-shadow: var(--glass-depth, none), var(--glass-inset, none);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  pointer-events: none;
+}
+:root[data-ran-surface='glass'] .hero-live > * {
+  position: relative;
+  z-index: 1;
+}
+:root[data-ran-surface='glass'] .example {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  border-color: color-mix(in srgb, var(--rule) 70%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-white) 65%, transparent);
+}
+:root[data-ran-theme='dark'][data-ran-surface='glass'] .hero-live::before {
+  background: var(--glass-specular, none), color-mix(in srgb, var(--glass-slate) 55%, transparent);
+}
+:root[data-ran-theme='dark'][data-ran-surface='glass'] .example {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-white) 8%, transparent);
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-ran-surface='glass'] .hero-live::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--bg-soft);
+    box-shadow: none;
+  }
+}

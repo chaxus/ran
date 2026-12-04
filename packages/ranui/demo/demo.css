@@ -1,0 +1,852 @@
+/* ranui demo — Geist-based design system showcase.
+   A small multi-route app (r-router, history mode). The page chrome is driven
+   entirely by the same --ran-* tokens the components consume, so toggling dark
+   mode re-themes everything at once. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Honor reduced-motion (see DESIGN.md §5): no smooth scroll, no transitions,
+   no hover transforms. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .home-card:hover,
+  .cta:hover,
+  .swatch:hover {
+    /* Keep the accessibility preference above the later hover declarations. */
+    transform: none !important;
+  }
+}
+
+body {
+  position: relative;
+  font-family: var(--ran-font-family);
+  font-size: var(--ran-font-size);
+  line-height: var(--ran-line-height);
+  color: var(--ran-color-text);
+  background: var(--ran-color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle dotted grid backdrop, fading out down the page. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: radial-gradient(var(--ran-gray-alpha-200) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% -10%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% -10%, #000 0%, transparent 75%);
+  pointer-events: none;
+}
+
+/* ── Top bar ─────────────────────────────────────────────────────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ran-space-4);
+  padding: var(--ran-space-3) var(--ran-space-6);
+  background: color-mix(in srgb, var(--ran-color-bg) 72%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ran-color-border);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ran-space-3);
+  white-space: nowrap;
+}
+
+.brand strong {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.brand span {
+  color: var(--ran-color-text-secondary);
+  font-size: 13px;
+}
+
+/* route navigation (r-link) */
+.route-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.route-link {
+  display: block;
+  color: var(--ran-color-text-secondary);
+  border-radius: var(--ran-radius-sm);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.route-link:hover {
+  color: var(--ran-color-text);
+}
+
+.route-link.active {
+  color: var(--ran-color-text);
+  background: var(--ran-color-bg-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ran-space-2);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ran-color-text-secondary);
+  text-decoration: none;
+  padding: var(--ran-space-2) var(--ran-space-3);
+  border-radius: var(--ran-radius-sm);
+}
+
+.nav-link:hover {
+  color: var(--ran-color-text);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--ran-color-primary);
+  outline-offset: 2px;
+}
+
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ran-color-text-secondary);
+}
+
+.lang-switch:hover {
+  color: var(--ran-color-text);
+}
+
+/* Globe sits out of flow at the control's leading edge, so the select's box (and
+   therefore its dropdown) starts at the same x — keeping trigger and dropdown
+   aligned. The select text is padded to clear the globe. `inset-inline-start`
+   rather than `left` so it moves to the other edge under `dir="rtl"` (Persian). */
+.lang-switch > r-icon {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.lang-select {
+  /* Wide enough for the longest label ("Português") plus the room the globe
+     takes; a fixed width keeps the header from reflowing as you switch. */
+  width: 116px;
+  /* 13px to match the links and the theme toggle either side of it; the
+     component's own default is 14px, which made the language the largest text
+     in the header. */
+  --ran-select-font-size: 13px;
+  --ran-select-root-font-size: 13px;
+  /* and 400, the weight the links carry — the select defaults to 500 */
+  --ran-select-font-weight: 400;
+  --ran-select-root-font-weight: 400;
+  --ran-select-item-left: 24px;
+  /* no arrow, so the item doesn't need to reserve room on the right */
+  --ran-select-item-right: 8px;
+  --ran-select-color: currentColor;
+  --ran-select-root-color: currentColor;
+  /* drop the chevron — the globe leads instead */
+  --ran-select-icon-display: none;
+}
+
+/* The select's padding tokens are physical, so the room reserved for the globe
+   has to move to the other side by hand when the page flips. */
+[dir='rtl'] .lang-select {
+  --ran-select-item-left: 8px;
+  --ran-select-item-right: 24px;
+}
+
+#theme-toggle {
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  min-width: 6.5em;
+  color: var(--ran-color-text);
+  background: var(--ran-color-bg-elevated);
+  border: 1px solid var(--ran-color-border);
+  border-radius: var(--ran-radius-full);
+  padding: var(--ran-space-2) var(--ran-space-4);
+}
+
+#theme-toggle:hover {
+  border-color: var(--ran-color-text-secondary);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--ran-color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────── */
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--ran-space-10) var(--ran-space-6) var(--ran-space-24);
+  counter-reset: section;
+}
+
+/* ── Hero (Overview) ─────────────────────────────────────────────────── */
+/* Left-aligned, high-contrast, restrained — the Geist way. No gradient text
+   (it lowers contrast) and no decorative glow. */
+.hero {
+  max-width: 760px;
+  padding: var(--ran-space-16) 0 var(--ran-space-10);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--ran-space-6);
+  padding: 5px 12px;
+  font-family: var(--ran-font-mono);
+  font-size: 12px;
+  color: var(--ran-color-text-secondary);
+  background: var(--ran-color-bg-elevated);
+  border: 1px solid var(--ran-color-border);
+  border-radius: var(--ran-radius-full);
+}
+
+.hero h1 {
+  margin: 0 0 var(--ran-space-6);
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--ran-color-text);
+}
+
+.hero p {
+  margin: 0;
+  max-width: 600px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ran-color-text-secondary);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ran-space-3);
+  margin-top: var(--ran-space-8);
+}
+
+/* CTA / route links render their box model via the `sheet` attr (see index.ts);
+   demo.css owns the surface (color, background, border, hover). */
+.cta {
+  display: inline-flex;
+  height: 42px;
+  border-radius: var(--ran-radius-full);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--ran-motion-duration-base);
+}
+
+.cta-primary {
+  color: #fff;
+  background: var(--ran-color-primary);
+}
+
+.cta-primary:hover {
+  background: var(--ran-color-primary-hover);
+  transform: translateY(-1px);
+}
+
+.cta-ghost {
+  color: var(--ran-color-text);
+  background: var(--ran-color-bg-elevated);
+  border-color: var(--ran-color-border);
+}
+
+.cta-ghost:hover {
+  border-color: var(--ran-color-text-secondary);
+  transform: translateY(-1px);
+}
+
+/* ── Home feature cards (r-link) ─────────────────────────────────────── */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--ran-space-4);
+  margin-top: var(--ran-space-10);
+}
+
+.home-card {
+  display: block;
+  cursor: pointer;
+  border: 1px solid var(--ran-color-border);
+  border-radius: var(--ran-radius-lg);
+  background: var(--ran-color-bg-elevated);
+  color: var(--ran-color-text);
+  transition:
+    transform var(--ran-motion-duration-base),
+    border-color var(--ran-motion-duration-base),
+    box-shadow var(--ran-motion-duration-base);
+}
+
+.home-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ran-color-text-disabled);
+  box-shadow: var(--ran-shadow-menu);
+}
+
+.home-card-no {
+  font-family: var(--ran-font-mono);
+  font-size: 12px;
+  color: var(--ran-color-primary);
+}
+
+.home-card-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.home-card-desc {
+  font-size: 14px;
+  color: var(--ran-color-text-secondary);
+  line-height: 1.5;
+}
+
+/* ── Page header (Design / Components / Guide) ───────────────────────── */
+.page-head {
+  padding: var(--ran-space-10) 0 var(--ran-space-8);
+  border-bottom: 1px solid var(--ran-color-border);
+}
+
+.page-head h1 {
+  margin: 0 0 var(--ran-space-3);
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.page-head p {
+  margin: 0;
+  max-width: 640px;
+  font-size: 16px;
+  color: var(--ran-color-text-secondary);
+}
+
+.page-head a {
+  color: var(--ran-color-link);
+  text-decoration: none;
+}
+
+.page-head a:hover {
+  text-decoration: underline;
+}
+
+/* ── Sections ────────────────────────────────────────────────────────── */
+section {
+  margin-top: var(--ran-space-10);
+  scroll-margin-top: var(--ran-space-16);
+}
+
+section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--ran-space-2);
+  font-family: var(--ran-font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ran-color-text-secondary);
+}
+
+section > h2::before {
+  counter-increment: section;
+  content: counter(section, decimal-leading-zero);
+  color: var(--ran-color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+section > p.lead {
+  margin: 0 0 var(--ran-space-6);
+  max-width: 640px;
+  color: var(--ran-color-text-secondary);
+}
+
+.panel {
+  padding: var(--ran-space-8);
+  border: 1px solid var(--ran-color-border);
+  border-radius: var(--ran-radius-lg);
+  background: var(--ran-color-bg-elevated);
+  box-shadow: var(--ran-shadow-elevated);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ran-space-4);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--ran-space-4);
+}
+
+.inline-link {
+  color: var(--ran-color-link);
+  cursor: pointer;
+}
+
+/* ── Code blocks ─────────────────────────────────────────────────────── */
+.code {
+  margin: 0;
+  padding: var(--ran-space-6);
+  border: 1px solid var(--ran-color-border);
+  border-radius: var(--ran-radius-md);
+  background: var(--ran-color-bg-muted);
+  font-family: var(--ran-font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ran-color-text);
+  overflow-x: auto;
+}
+
+/* ── Typography samples ──────────────────────────────────────────────── */
+.type-samples {
+  display: grid;
+  gap: var(--ran-space-4);
+}
+
+.type-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ran-space-4);
+}
+
+.type-meta {
+  width: 64px;
+  flex-shrink: 0;
+  font-family: var(--ran-font-mono);
+  font-size: 11px;
+  color: var(--ran-color-text-secondary);
+}
+
+.type-h {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.type-b {
+  font-size: 16px;
+}
+
+.type-m {
+  font-family: var(--ran-font-mono);
+  font-size: 15px;
+  color: var(--ran-color-text-secondary);
+}
+
+/* ── Color palette ───────────────────────────────────────────────────── */
+.swatch-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ran-space-4);
+}
+
+.swatch-row + .swatch-row {
+  margin-top: var(--ran-space-3);
+}
+
+.swatch-label {
+  width: 56px;
+  flex-shrink: 0;
+  font-family: var(--ran-font-mono);
+  font-size: 12px;
+  color: var(--ran-color-text-secondary);
+  text-transform: capitalize;
+}
+
+.swatch-track {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.swatch {
+  position: relative;
+  height: 44px;
+  border-radius: var(--ran-radius-sm);
+  border: 1px solid var(--ran-gray-alpha-200);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 3px;
+  transition:
+    transform var(--ran-motion-duration-fast),
+    box-shadow var(--ran-motion-duration-fast);
+}
+
+.swatch:hover {
+  transform: scale(1.1);
+  z-index: 1;
+  box-shadow: var(--ran-shadow-menu);
+}
+
+.swatch span {
+  font-size: 9px;
+  color: var(--ran-gray-alpha-700);
+  mix-blend-mode: difference;
+  filter: invert(1) grayscale(1) contrast(9);
+}
+
+/* ── Scale showcases (radius / shadow) ──────────────────────────────── */
+.tile,
+.shadow-tile {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ran-font-mono);
+  font-size: 12px;
+  color: var(--ran-color-text-secondary);
+}
+
+.tile {
+  background: var(--ran-color-bg-muted);
+  border: 1px solid var(--ran-color-border);
+}
+
+.tile.r-sm {
+  border-radius: var(--ran-radius-sm);
+}
+.tile.r-md {
+  border-radius: var(--ran-radius-md);
+}
+.tile.r-lg {
+  border-radius: var(--ran-radius-lg);
+}
+
+.shadow-tile {
+  background: var(--ran-color-bg-elevated);
+  border-radius: var(--ran-radius-md);
+}
+.shadow-tile.s-1 {
+  box-shadow: var(--ran-shadow-elevated);
+}
+.shadow-tile.s-2 {
+  box-shadow: var(--ran-shadow-menu);
+}
+.shadow-tile.s-3 {
+  box-shadow: var(--ran-shadow-modal);
+}
+
+/* ── Component cards ────────────────────────────────────────────────── */
+.demo-card {
+  display: grid;
+  /* Stages share a content spine; taller neighbors do not distribute spare space into controls. */
+  align-content: start;
+  gap: var(--ran-space-4);
+  padding: var(--ran-space-6);
+  border: 1px solid var(--ran-color-border);
+  border-radius: var(--ran-radius-md);
+  background: var(--ran-color-bg-elevated);
+}
+
+/* A component stage contains actions; it is not itself an action. */
+
+/* Grid items have a definite row height. Let the field row size to its content
+   so labels and validation messages remain inside their card. */
+#component-input {
+  --ran-input-height: auto;
+}
+
+.demo-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.demo-card h3::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--ran-radius-full);
+  background: var(--ran-color-primary);
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: var(--ran-space-2);
+  color: var(--ran-color-text);
+}
+
+footer {
+  margin-top: var(--ran-space-24);
+  padding-top: var(--ran-space-8);
+  border-top: 1px solid var(--ran-color-border);
+  color: var(--ran-color-text-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
+footer a {
+  color: var(--ran-color-link);
+  text-decoration: none;
+}
+
+/* ── Methodology: color state legend ─────────────────────────────────── */
+.state-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--ran-space-2) var(--ran-space-4);
+  margin-top: var(--ran-space-4);
+}
+
+.state-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ran-space-3);
+  font-size: 13px;
+}
+
+.state-chip {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: var(--ran-radius-sm);
+  border: 1px solid var(--ran-gray-alpha-200);
+}
+
+.state-step {
+  font-family: var(--ran-font-mono);
+  font-size: 12px;
+  color: var(--ran-color-text-secondary);
+  width: 34px;
+  flex-shrink: 0;
+}
+
+.state-role {
+  color: var(--ran-color-text);
+}
+
+/* ── Methodology: spacing scale ──────────────────────────────────────── */
+.space-scale {
+  display: grid;
+  gap: var(--ran-space-3);
+}
+
+.space-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ran-space-4);
+}
+
+.space-item code {
+  font-family: var(--ran-font-mono);
+  font-size: 12px;
+  color: var(--ran-color-text-secondary);
+  width: 48px;
+  flex-shrink: 0;
+  /* `end`, not `right`: the label hugs the bar it labels in either direction. */
+  text-align: end;
+}
+
+.space-bar {
+  height: 16px;
+  border-radius: 3px;
+  background: var(--ran-color-primary);
+}
+
+/* ── Methodology: type roles ─────────────────────────────────────────── */
+.role-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ran-space-6);
+  padding: var(--ran-space-4) 0;
+  border-top: 1px solid var(--ran-color-border-secondary);
+}
+
+.role-row:first-child {
+  border-top: 0;
+}
+
+.role-meta {
+  width: 120px;
+  flex-shrink: 0;
+  font-family: var(--ran-font-mono);
+  font-size: 12px;
+  color: var(--ran-color-text-secondary);
+}
+
+/* ── Methodology: motion ─────────────────────────────────────────────── */
+.motion-grid {
+  display: grid;
+  gap: 0;
+}
+
+.motion-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ran-space-6);
+  padding: var(--ran-space-3) 0;
+  border-top: 1px solid var(--ran-color-border-secondary);
+}
+
+.motion-row:first-child {
+  border-top: 0;
+}
+
+.motion-dur {
+  width: 96px;
+  flex-shrink: 0;
+  font-family: var(--ran-font-mono);
+  font-size: 13px;
+  color: var(--ran-color-primary);
+}
+
+.motion-use {
+  color: var(--ran-color-text-secondary);
+}
+
+/* ── Methodology: do / don't ─────────────────────────────────────────── */
+.dodont {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--ran-space-4);
+}
+
+.guideline {
+  padding: var(--ran-space-6);
+  border: 1px solid var(--ran-color-border);
+  border-radius: var(--ran-radius-md);
+  background: var(--ran-color-bg-elevated);
+}
+
+.guideline-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--ran-space-3);
+  font-family: var(--ran-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.guideline.do .guideline-tag {
+  color: var(--ran-color-success);
+}
+
+.guideline.dont .guideline-tag {
+  color: var(--ran-color-danger);
+}
+
+.guideline p {
+  margin: 0 0 var(--ran-space-2);
+  color: var(--ran-color-text);
+}
+
+.guideline .sample {
+  font-family: var(--ran-font-mono);
+  font-size: 13px;
+  color: var(--ran-color-text-secondary);
+}
+
+/* ── Methodology: accessibility list ─────────────────────────────────── */
+.a11y-list {
+  display: grid;
+  gap: var(--ran-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.a11y-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ran-space-3);
+  color: var(--ran-color-text);
+}
+
+.a11y-list li::before {
+  content: '✓';
+  flex-shrink: 0;
+  color: var(--ran-color-success);
+  font-weight: 600;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  /* Keep route navigation reachable — drop it to its own full-width row
+     rather than hiding it. */
+  .topbar {
+    flex-wrap: wrap;
+    padding-inline: var(--ran-space-3);
+    gap: var(--ran-space-2);
+  }
+  .topbar-actions {
+    gap: var(--ran-space-1);
+    flex-shrink: 0;
+  }
+  .nav-link {
+    padding-inline: var(--ran-space-2);
+  }
+  .brand span {
+    display: none;
+  }
+  .nav-link-text {
+    display: none;
+  }
+  .route-nav {
+    --demo-nav-padding-inline: var(--ran-space-2);
+    flex-wrap: wrap;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}

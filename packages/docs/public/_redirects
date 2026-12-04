@@ -1,0 +1,192 @@
+# Cloudflare Pages redirects — 301 map for pages removed from the docs site.
+#
+# GSC was reporting 404s for URLs Google still had indexed from before the
+# deletions (article slugs renamed/pruned in the SEO/i18n cleanup, old ranui
+# component names, ranuts utils that moved or were removed). Every deleted page
+# 301s to the closest surviving page so link equity passes instead of dying,
+# and the 404 list in Search Console drains as Google re-crawls.
+#
+# First match wins — keep the catch-all `.html` rule LAST.
+#
+# ── Articles (all pruned article slugs → the surviving flagship article) ──────
+# Articles and notes moved to chaxus.com; these point at it directly, so a
+# pruned slug is still one hop. build/urls.ts owns the moved pages themselves.
+/src/article/design_mode https://chaxus.com/writing/doc_preview/ 301
+/src/article/babel https://chaxus.com/writing/doc_preview/ 301
+/src/article/bundle https://chaxus.com/writing/doc_preview/ 301
+/src/article/imagemin https://chaxus.com/writing/doc_preview/ 301
+/src/article/system_design https://chaxus.com/writing/doc_preview/ 301
+/src/article/ast_parse/tokenizer https://chaxus.com/writing/doc_preview/ 301
+/src/article/javascript/dom_load https://chaxus.com/writing/doc_preview/ 301
+/src/article/typescript https://chaxus.com/writing/doc_preview/ 301
+/src/article/typescript/ https://chaxus.com/writing/doc_preview/ 301
+/src/article/typescript/* https://chaxus.com/writing/doc_preview/ 301
+
+/cn/src/article/design_mode https://chaxus.com/zh/writing/doc_preview/ 301
+/cn/src/article/babel https://chaxus.com/zh/writing/doc_preview/ 301
+/cn/src/article/bundle https://chaxus.com/zh/writing/doc_preview/ 301
+/cn/src/article/imagemin https://chaxus.com/zh/writing/doc_preview/ 301
+/cn/src/article/system_design https://chaxus.com/zh/writing/doc_preview/ 301
+/cn/src/article/ast_parse/tokenizer https://chaxus.com/zh/writing/doc_preview/ 301
+/cn/src/article/javascript/dom_load https://chaxus.com/zh/writing/doc_preview/ 301
+/cn/src/article/typescript https://chaxus.com/zh/writing/doc_preview/ 301
+/cn/src/article/typescript/ https://chaxus.com/zh/writing/doc_preview/ 301
+/cn/src/article/typescript/* https://chaxus.com/zh/writing/doc_preview/ 301
+
+# ── Notes (ubuntu note removed → the surviving Linux note) ───────────────────
+/src/note/ubuntu https://chaxus.com/writing/centos/ 301
+/cn/src/note/ubuntu https://chaxus.com/zh/writing/centos/ 301
+
+# ── Blockchain section (removed entirely → home) ─────────────────────────────
+/src/blockchain / 301
+/src/blockchain/ / 301
+/src/blockchain/* / 301
+/cn/src/blockchain /cn/ 301
+/cn/src/blockchain/ /cn/ 301
+/cn/src/blockchain/* /cn/ 301
+
+# ── ranui components (renamed / removed → current equivalents) ───────────────
+/src/ranui/tabs /ranui/tab/ 301
+/src/ranui/tabs/ /ranui/tab/ 301
+/src/ranui/video /ranui/player/ 301
+/src/ranui/video/ /ranui/player/ 301
+/cn/src/ranui/tabs /cn/ranui/tab/ 301
+/cn/src/ranui/tabs/ /cn/ranui/tab/ 301
+/cn/src/ranui/video /cn/ranui/player/ 301
+/cn/src/ranui/video/ /cn/ranui/player/ 301
+
+# ── ranuts (removed sections → library overview, removed utils → closest live) ─
+/src/ranuts/binary_tree /ranuts/ 301
+/src/ranuts/binary_tree/ /ranuts/ 301
+/src/ranuts/bundler /ranuts/ 301
+/src/ranuts/bundler/ /ranuts/ 301
+/src/ranuts/mode/subscribe /ranuts/utils/create_signal 301
+/src/ranuts/utils/change_hump_to_lower_case /ranuts/utils/ 301
+/src/ranuts/utils/get_host /ranuts/utils/ 301
+/src/ranuts/utils/get_query /ranuts/utils/querystring 301
+/src/ranuts/utils/is_bang_device /ranuts/utils/ 301
+/src/ranuts/utils/ocr /ranuts/utils/ 301
+/src/ranuts/utils/remove_ghosting /ranuts/utils/ 301
+/src/ranuts/utils/retain /ranuts/utils/ 301
+/src/ranuts/utils/set_attribute_by_global /ranuts/utils/ 301
+/src/ranuts/utils/str2xml /ranuts/utils/ 301
+
+/cn/src/ranuts/binary_tree /cn/ranuts/ 301
+/cn/src/ranuts/binary_tree/ /cn/ranuts/ 301
+/cn/src/ranuts/bundler /cn/ranuts/ 301
+/cn/src/ranuts/bundler/ /cn/ranuts/ 301
+/cn/src/ranuts/mode/subscribe /cn/ranuts/utils/create_signal 301
+/cn/src/ranuts/utils/change_hump_to_lower_case /cn/ranuts/utils/ 301
+/cn/src/ranuts/utils/get_host /cn/ranuts/utils/ 301
+/cn/src/ranuts/utils/get_query /cn/ranuts/utils/querystring 301
+/cn/src/ranuts/utils/is_bang_device /cn/ranuts/utils/ 301
+/cn/src/ranuts/utils/ocr /cn/ranuts/utils/ 301
+/cn/src/ranuts/utils/remove_ghosting /cn/ranuts/utils/ 301
+/cn/src/ranuts/utils/retain /cn/ranuts/utils/ 301
+/cn/src/ranuts/utils/set_attribute_by_global /cn/ranuts/utils/ 301
+/cn/src/ranuts/utils/str2xml /cn/ranuts/utils/ 301
+
+# ── Ran Design (five reference pages merged into one guide) ─────────────────
+# Only Chinese has a translation of the guide; every other language lands on the English page.
+/design/composition /design/guide 301
+/src/design/composition /design/guide 301
+/design/interaction /design/guide 301
+/src/design/interaction /design/guide 301
+/design/acceptance /design/guide 301
+/src/design/acceptance /design/guide 301
+/design/patterns /design/guide 301
+/src/design/patterns /design/guide 301
+/design/rules /design/guide 301
+/src/design/rules /design/guide 301
+
+/cn/design/composition /cn/design/guide 301
+/cn/src/design/composition /cn/design/guide 301
+/cn/design/interaction /cn/design/guide 301
+/cn/src/design/interaction /cn/design/guide 301
+/cn/design/acceptance /cn/design/guide 301
+/cn/src/design/acceptance /cn/design/guide 301
+/cn/design/patterns /cn/design/guide 301
+/cn/src/design/patterns /cn/design/guide 301
+/cn/design/rules /cn/design/guide 301
+/cn/src/design/rules /cn/design/guide 301
+
+/ja/design/composition /design/guide 301
+/ja/src/design/composition /design/guide 301
+/ja/design/interaction /design/guide 301
+/ja/src/design/interaction /design/guide 301
+/ja/design/acceptance /design/guide 301
+/ja/src/design/acceptance /design/guide 301
+/ja/design/patterns /design/guide 301
+/ja/src/design/patterns /design/guide 301
+/ja/design/rules /design/guide 301
+/ja/src/design/rules /design/guide 301
+
+/es/design/composition /design/guide 301
+/es/src/design/composition /design/guide 301
+/es/design/interaction /design/guide 301
+/es/src/design/interaction /design/guide 301
+/es/design/acceptance /design/guide 301
+/es/src/design/acceptance /design/guide 301
+/es/design/patterns /design/guide 301
+/es/src/design/patterns /design/guide 301
+/es/design/rules /design/guide 301
+/es/src/design/rules /design/guide 301
+
+/pt/design/composition /design/guide 301
+/pt/src/design/composition /design/guide 301
+/pt/design/interaction /design/guide 301
+/pt/src/design/interaction /design/guide 301
+/pt/design/acceptance /design/guide 301
+/pt/src/design/acceptance /design/guide 301
+/pt/design/patterns /design/guide 301
+/pt/src/design/patterns /design/guide 301
+/pt/design/rules /design/guide 301
+/pt/src/design/rules /design/guide 301
+
+/ko/design/composition /design/guide 301
+/ko/src/design/composition /design/guide 301
+/ko/design/interaction /design/guide 301
+/ko/src/design/interaction /design/guide 301
+/ko/design/acceptance /design/guide 301
+/ko/src/design/acceptance /design/guide 301
+/ko/design/patterns /design/guide 301
+/ko/src/design/patterns /design/guide 301
+/ko/design/rules /design/guide 301
+/ko/src/design/rules /design/guide 301
+
+/de/design/composition /design/guide 301
+/de/src/design/composition /design/guide 301
+/de/design/interaction /design/guide 301
+/de/src/design/interaction /design/guide 301
+/de/design/acceptance /design/guide 301
+/de/src/design/acceptance /design/guide 301
+/de/design/patterns /design/guide 301
+/de/src/design/patterns /design/guide 301
+/de/design/rules /design/guide 301
+/de/src/design/rules /design/guide 301
+
+/fa/design/composition /design/guide 301
+/fa/src/design/composition /design/guide 301
+/fa/design/interaction /design/guide 301
+/fa/src/design/interaction /design/guide 301
+/fa/design/acceptance /design/guide 301
+/fa/src/design/acceptance /design/guide 301
+/fa/design/patterns /design/guide 301
+/fa/src/design/patterns /design/guide 301
+/fa/design/rules /design/guide 301
+/fa/src/design/rules /design/guide 301
+
+# ── Clean URLs: the retired `/src/…` trees ──────────────────────────────────
+# The build replaces the next line with the rules from build/urls.ts, one hop from every
+# old `/src/` and `/<lang>/src/` URL to its page. They follow the specific rules above
+# and precede the `.html` catch-alls below; the host takes the first match.
+# @generated legacyRedirects
+
+# ── Legacy `.html` URLs (GitHub Pages era) → extensionless ───────────────────
+# VitePress cleanUrls serves `/foo` from `foo.html`; a direct `/foo.html`
+# request used to 404. 301 it to the clean form. `index.html` forms (root and
+# directory) are routed straight to their clean destination instead of hopping
+# through the catch-all below.
+/index.html / 301
+/*/index.html /:splat/ 301
+/*.html /:splat 301

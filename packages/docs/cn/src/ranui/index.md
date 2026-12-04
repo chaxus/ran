@@ -1,0 +1,238 @@
+---
+description: 'ranui 是基于原生自定义元素（<r-*>）的 Web Components UI 组件库，内置 TypeScript 类型、明暗主题、Shadow DOM、SSR 与 PWA 支持。'
+---
+
+# ranui
+
+一个建立在**原生自定义元素**之上的 UI 组件库。每个组件都是一个 `<r-*>` 标签，所以在 React、Vue、
+Svelte、Solid、Astro 乃至一个纯 HTML 文件里，用法完全一样：不需要适配层，也不用操心框架版本。
+TypeScript 类型、基于设计令牌的明暗主题、Shadow DOM 封装和服务端渲染都是内置的。
+
+<PackageFacts package="ranui" />
+
+- ranui 仍处于 **alpha** 阶段，版本之间可能有破坏性变更。请锁定具体版本号，升级前先读
+  [更新日志](/cn/ranui/changelog)。
+
+## 安装
+
+```bash
+npm install ranui
+```
+
+```html
+<!-- 或者直接用 CDN，不需要构建步骤 -->
+<script src="https://unpkg.com/ranui/dist/index.iife.js"></script>
+```
+
+## 使用
+
+引入即完成注册，之后写标签就行。
+
+```js
+import 'ranui'; // 全部组件
+import 'ranui/button'; // 或只要一个
+```
+
+```html
+<r-button type="primary">部署项目</r-button>
+```
+
+在任何框架里写的都是同一个标签，差别只在各框架怎么传值、怎么绑事件，这部分
+[编码规范](/cn/ranui/coding-guides/#framework-integration)里有完整说明：
+
+::: code-group
+
+```html [HTML]
+<script src="https://unpkg.com/ranui/dist/index.iife.js"></script>
+
+<body>
+  <r-button>Button</r-button>
+</body>
+```
+
+```jsx [React]
+import 'ranui';
+
+export const App = () => <r-button type="primary">部署</r-button>;
+// 复杂值和事件监听要通过 ref 传，见编码规范。
+```
+
+```vue [Vue]
+<template>
+  <r-button type="primary" @click="deploy">部署</r-button>
+</template>
+
+<!-- 需要在构建配置的 compilerOptions.isCustomElement 里放行 `r-` 前缀。 -->
+```
+
+```js [原生 JS]
+import 'ranui';
+
+const button = document.createElement('r-button');
+button.textContent = '部署';
+document.body.appendChild(button);
+```
+
+:::
+
+## 入口
+
+每个入口只注册它名字所指的那部分。页面如果只需要主题，就不会把整个组件库一起打进去。
+
+| 引入                                              | 内容                                        |
+| ------------------------------------------------- | ------------------------------------------- |
+| `ranui`                                           | 全部组件                                    |
+| `ranui/<component>`                               | 单个组件，如 `ranui/button`、`ranui/select` |
+| [`ranui/theme`](/cn/ranui/theme/)                 | 明暗主题与令牌覆盖；不含元素                |
+| [`ranui/i18n`](/cn/ranui/i18n/)                   | 翻译引擎；不含元素                          |
+| `ranui/fonts`                                     | 自托管的 Geist Sans + Geist Mono            |
+| `ranui/style`                                     | 样式表，供构建工具没有自动引入时使用        |
+| [`ranui/builder`](/cn/ranui/builder/)             | 带细粒度响应式的链式 DOM 构建器             |
+| [`ranui/ssr`](/cn/ranui/ssr/)、`ranui/ssr-stream` | 服务端渲染                                  |
+| `ranui/testing`                                   | 在测试中进入 closed shadow root 的助手      |
+| `ranui/typings`                                   | JSX / TS 环境类型声明                       |
+
+## 组件
+
+共 43 个元素。每个元素的属性（attribute / property）、事件、插槽和 `::part()` 名称，都列在
+[元素 API 参考](/cn/ranui/api)里。
+
+**通用**：[Button 按钮](/cn/ranui/button/) · [Icon 图标](/cn/ranui/icon/) ·
+[Loading 加载中](/cn/ranui/loading/)
+
+**数据录入**：[Input 输入框](/cn/ranui/input/) ·
+[CheckBox 多选框](/cn/ranui/checkbox/) · [Select 选择框](/cn/ranui/select/) ·
+[ColorPicker 颜色选择器](/cn/ranui/colorpicker/) ·
+[Attachments 附件条](/cn/ranui/attachments/) ·
+[VoiceButton 语音按钮](/cn/ranui/voice-button/) · [表单](/cn/ranui/form/)
+
+**数据展示**：[Card 卡片](/cn/ranui/card/) · [Section 区块](/cn/ranui/section/) ·
+[Tabs 标签页](/cn/ranui/tab/) · [Image 图片](/cn/ranui/image/) ·
+[Progress 进度条](/cn/ranui/progress/) · [Radar 雷达图](/cn/ranui/radar/) ·
+[Player 播放器](/cn/ranui/player/) · [Preview 预览](/cn/ranui/preview/) ·
+[Glass 毛玻璃](/cn/ranui/glass/) · [Scratch 刮刮卡](/cn/ranui/scratch/) ·
+[StateDot 状态点](/cn/ranui/state-dot/) ·
+[DisclosureRow 折叠行](/cn/ranui/disclosure-row/)
+
+**内容渲染**：[Markdown 富文本](/cn/ranui/markdown/) ·
+[Math 数学公式](/cn/ranui/math/) · [Mermaid 图表](/cn/ranui/mermaid/)
+
+**AI 与对话**：[Conversation 对话](/cn/ranui/conversation/) ·
+[Reasoning 思维链](/cn/ranui/reasoning/) ·
+[ToolCard 工具卡片](/cn/ranui/tool-card/) ·
+[TokenMeter 上下文用量](/cn/ranui/token-meter/)
+
+**浮层与反馈**：[Modal 对话框](/cn/ranui/modal/) ·
+[Popover 气泡卡片](/cn/ranui/popover/) · [Dropdown 下拉面板](/cn/ranui/dropdown/) ·
+[Message 全局提示](/cn/ranui/message/) · [Skeleton 骨架屏](/cn/ranui/skeleton/)
+
+**导航**：[Router 路由](/cn/ranui/router/) · [Route 路由出口](/cn/ranui/route/) ·
+[Link 链接](/cn/ranui/link/)
+
+**基础能力**：[Theme 主题系统](/cn/ranui/theme/) ·
+[ThemeSwitch 主题切换](/cn/ranui/theme-switch/) · [i18n 国际化](/cn/ranui/i18n/)
+
+有五个元素没有独立页面，因为它们只会出现在另一个组件内部：`<r-option>`（Select）、
+`<r-tabs>`（Tabs）、`<r-img>`（Image）、`<r-dropdown-item>`（Dropdown）、
+`<r-content>`（Popover）。它们和其他元素一样都在 API 参考里。
+
+### 实时示例
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px">
+  <r-button type="primary">主要按钮</r-button>
+  <r-button type="warning">警告按钮</r-button>
+  <r-button type="text">文字按钮</r-button>
+  <r-button>默认按钮</r-button>
+  <r-icon name="lock" size="28"></r-icon>
+  <r-icon name="user" size="28"></r-icon>
+  <r-icon name="loading" size="28" color="#1E90FF" spin></r-icon>
+</div>
+
+<div style="width:100%;margin-bottom:12px">
+  <r-progress percent="0.7" type="drag"></r-progress>
+</div>
+
+<r-markdown copy content="**流式** Markdown，支持 `代码`、表格、mermaid 与数学公式。"></r-markdown>
+
+## 自定义样式
+
+组件渲染在 **closed** shadow root 里，页面 CSS 进不去，选择器也穿不透。想定制样式有四条路，按推荐
+顺序排列如下。
+
+**1. 设计令牌（CSS 自定义属性）**。它们能穿过 shadow 边界继承下去，所以设在 `:root`、外层容器或元素
+本身上都有效：
+
+```html
+<r-progress
+  percent="0.7"
+  type="drag"
+  style="--ran-progress-track-background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f)"
+></r-progress>
+```
+
+<div style="width:100%;margin:12px 0">
+  <r-progress percent="0.7" type="drag" style="--ran-progress-track-background:linear-gradient(to right, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);"></r-progress>
+</div>
+
+**2. `::part()`**：做令牌覆盖不到的结构性调整 · **3. `sheet` 属性**：把 CSS 注入 shadow root ·
+**4. 插槽内容**：它本来就留在你的文档里，页面 CSS 直接生效。
+
+令牌名称见[设计系统](/cn/design/design-system/)，怎么取舍见
+[设计规范](/cn/design/design-guides/)，机制细节见
+[编码规范](/cn/ranui/coding-guides/#styling-across-the-shadow-boundary)。
+
+## 事件
+
+组件派发的是 `CustomEvent`，数据放在 `detail` 里。请把监听器绑在元素本身上：事件是否冒泡由各组件
+自行决定，API 参考里逐个标注了。
+
+```html
+<r-select id="env"></r-select>
+
+<script>
+  document.getElementById('env').addEventListener('change', (event) => {
+    console.log(event.detail.value);
+  });
+</script>
+```
+
+`onchange="…"` 属性写法和 `el.onchange = …` 赋值写法也都能用（它们本来就是普通 DOM 元素），但这
+两种写法只能挂一个处理函数，也用不了捕获阶段，所以首选 `addEventListener`。
+
+## 接下来读什么
+
+| 如果你想……               | 读                                    |
+| ------------------------ | ------------------------------------- |
+| 查某个元素的确切接口     | [元素 API](/cn/ranui/api)             |
+| 知道该用哪个令牌、为什么 | [设计系统](/cn/design/design-system/) |
+| 做出像一套系统的界面     | [设计规范](/cn/design/design-guides/) |
+| 把 ranui 正确接进应用    | [编码规范](/cn/ranui/coding-guides/)  |
+| 接入明暗主题，或整体换皮 | [主题系统](/cn/ranui/theme/)          |
+| 把界面翻译成别的语言     | [i18n 国际化](/cn/ranui/i18n/)        |
+| 在服务端渲染             | [服务端渲染](/cn/ranui/ssr/)          |
+| 不用框架写响应式视图     | [Builder 构建器](/cn/ranui/builder/)  |
+| 升级前看看改了什么       | [更新日志](/cn/ranui/changelog)       |
+
+## 兼容性
+
+支持所有现代浏览器：组件库建立在 Custom Elements v1、Shadow DOM v1 和 CSS 自定义属性之上。
+**不支持 Internet Explorer。**
+
+![](../../../assets/ranui/customElements.png)
+
+## 贡献者
+
+<a href="https://github.com/chaxus/ran/graphs/contributors">
+  <img loading="lazy" src="https://contrib.rocks/image?repo=chaxus/ran" alt="ran 的 GitHub 贡献者" />
+</a>
+
+## 延伸阅读
+
+这个库所依据的标准：[W3C](https://www.w3.org/) ·
+[ECMA](https://www.ecma-international.org/) · [RFC](https://www.rfc-editor.org/) ·
+[Can I use](https://caniuse.com/)
+
+值得常备的设计参考：[Checklist Design](https://www.checklist.design/) ·
+[Laws of UX](https://lawsofux.com/) · [Geist](https://vercel.com/geist) ·
+[Ant Design](https://ant.design/index-cn) · [Element UI](https://element.eleme.cn/#/zh-CN) ·
+[Animista](https://animista.net/) · [WebGradients](https://webgradients.com/)

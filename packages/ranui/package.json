@@ -1,0 +1,490 @@
+{
+  "name": "ranui",
+  "version": "0.5.6",
+  "description": "A framework-agnostic Web Components UI library built on native custom elements, with TypeScript types, light/dark theming, SSR and PWA support.",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "builder": [
+        "./dist/builder.d.ts"
+      ],
+      "ssr": [
+        "./dist/ssr.d.ts"
+      ],
+      "ssr-stream": [
+        "./dist/ssr-stream.d.ts"
+      ],
+      "testing": [
+        "./dist/testing.d.ts"
+      ],
+      "theme": [
+        "./dist/theme.d.ts"
+      ],
+      "i18n": [
+        "./dist/i18n.d.ts"
+      ],
+      "typings": [
+        "./dist/typings.d.ts"
+      ],
+      "button": [
+        "./dist/components/button/index.d.ts"
+      ],
+      "icon": [
+        "./dist/components/icon/index.d.ts"
+      ],
+      "image": [
+        "./dist/components/image/index.d.ts"
+      ],
+      "input": [
+        "./dist/components/input/index.d.ts"
+      ],
+      "message": [
+        "./dist/components/message/index.d.ts"
+      ],
+      "skeleton": [
+        "./dist/components/skeleton/index.d.ts"
+      ],
+      "tab": [
+        "./dist/components/tab/index.d.ts"
+      ],
+      "tabpane": [
+        "./dist/components/tabpane/index.d.ts"
+      ],
+      "radar": [
+        "./dist/components/radar/index.d.ts"
+      ],
+      "modal": [
+        "./dist/components/modal/index.d.ts"
+      ],
+      "select": [
+        "./dist/components/select/index.d.ts"
+      ],
+      "progress": [
+        "./dist/components/progress/index.d.ts"
+      ],
+      "player": [
+        "./dist/components/player/index.d.ts"
+      ],
+      "popover": [
+        "./dist/components/popover/index.d.ts"
+      ],
+      "dropdown": [
+        "./dist/components/dropdown/index.d.ts"
+      ],
+      "loading": [
+        "./dist/components/loading/index.d.ts"
+      ],
+      "colorpicker": [
+        "./dist/components/colorpicker/index.d.ts"
+      ],
+      "math": [
+        "./dist/components/math/index.d.ts"
+      ],
+      "mermaid": [
+        "./dist/components/mermaid/index.d.ts"
+      ],
+      "markdown": [
+        "./dist/components/markdown/index.d.ts"
+      ],
+      "checkbox": [
+        "./dist/components/checkbox/index.d.ts"
+      ],
+      "card": [
+        "./dist/components/card/index.d.ts"
+      ],
+      "conversation": [
+        "./dist/components/conversation/index.d.ts"
+      ],
+      "reasoning": [
+        "./dist/components/reasoning/index.d.ts"
+      ],
+      "tool-card": [
+        "./dist/components/tool-card/index.d.ts"
+      ],
+      "token-meter": [
+        "./dist/components/token-meter/index.d.ts"
+      ],
+      "state-dot": [
+        "./dist/components/state-dot/index.d.ts"
+      ],
+      "fan-gallery": [
+        "./dist/components/fan-gallery/index.d.ts"
+      ],
+      "disclosure-row": [
+        "./dist/components/disclosure-row/index.d.ts"
+      ],
+      "attachments": [
+        "./dist/components/attachments/index.d.ts"
+      ],
+      "voice-button": [
+        "./dist/components/voice-button/index.d.ts"
+      ],
+      "scratch": [
+        "./dist/components/scratch/index.d.ts"
+      ],
+      "section": [
+        "./dist/components/section/index.d.ts"
+      ],
+      "router": [
+        "./dist/components/router/index.d.ts"
+      ],
+      "route": [
+        "./dist/components/route/index.d.ts"
+      ],
+      "link": [
+        "./dist/components/link/index.d.ts"
+      ],
+      "theme-switch": [
+        "./dist/components/theme-switch/index.d.ts"
+      ],
+      "surface-switch": [
+        "./dist/components/surface-switch/index.d.ts"
+      ],
+      "menubar": [
+        "./dist/components/menubar/index.d.ts"
+      ],
+      "*": [
+        "./dist/index.d.ts"
+      ],
+      "glass": [
+        "./dist/components/glass/index.d.ts"
+      ],
+      "icons": [
+        "./dist/components/icon/builtin.d.ts"
+      ],
+      "content": [
+        "./dist/components/popover/content/index.d.ts"
+      ]
+    }
+  },
+  "homepage": "https://ran.chaxus.com/ranui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chaxus/ran.git",
+    "directory": "packages/ranui"
+  },
+  "bugs": {
+    "url": "https://github.com/chaxus/ran/issues"
+  },
+  "author": "chaxus",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "sh ./bin/build.sh",
+    "build:release": "sh -c \"RANUI_MINIFY=terser RANUI_CSS_MINIFY=esbuild sh ./bin/build.sh\"",
+    "build:analyze": "sh -c \"RANUI_ANALYZE=true RANUI_MINIFY=esbuild RANUI_CSS_MINIFY=esbuild sh ./bin/build.sh\"",
+    "build:es": "vite build -c ./build/config.es.ts",
+    "build:bundle": "vite build -c ./build/config.bundle.ts",
+    "build:iife": "tsx ./bin/build-iife.ts",
+    "design:bundle": "tsx ./bin/design-bundle.ts",
+    "test": "sh ./bin/test.sh",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:unit:coverage": "vitest run --coverage",
+    "test:ssr": "vitest run --config vitest.config.ssr.ts",
+    "test:ssr:watch": "vitest --config vitest.config.ssr.ts",
+    "test:all": "pnpm -F ranuts build && npm run tsc && npm run test:unit && npm run test:ssr",
+    "e2e:install": "playwright install chromium firefox webkit",
+    "test:e2e": "npm run e2e:install && playwright test",
+    "test:report": "playwright show-report",
+    "test:ui": "npm run e2e:install && playwright test --ui",
+    "test:update": "node ./bin/visual.ts update",
+    "tsc": "tsc --noEmit",
+    "doc:style": "tsx ./bin/generate-style-docs.ts",
+    "doc:style:check": "tsx ./bin/generate-style-docs.ts --check",
+    "doc:api": "tsx ./bin/generate-component-api.ts",
+    "doc:api:check": "tsx ./bin/generate-component-api.ts --check",
+    "doc:changelog": "tsx ./bin/generate-changelog-docs.ts",
+    "doc:changelog:check": "tsx ./bin/generate-changelog-docs.ts --check",
+    "check:attrs": "tsx ./bin/check-component-attrs.ts",
+    "verify:design": "tsx ./bin/verify-design-rules.ts --ignore components/math/temml.css",
+    "prepack": "pnpm run build",
+    "test:visual": "node ./bin/visual.ts check"
+  },
+  "sideEffects": [
+    "*.css",
+    "*.less",
+    "./components/**/*.ts",
+    "./components/**/*.js",
+    "./dist/**/*.css",
+    "./dist/**/*.js",
+    "./dist/fonts/**"
+  ],
+  "files": [
+    "dist",
+    "typings.d.ts",
+    "typings-elements.generated.d.ts",
+    "CLAUDE.md",
+    "docs/DESIGN.md",
+    "docs/assets",
+    "docs/CODING.md",
+    "docs/COMPONENTS.md",
+    "docs/COMPONENTS.json",
+    "docs/style-tokens-public.md",
+    "AGENTS.md",
+    "bin/check-component-attrs.ts"
+  ],
+  "keywords": [
+    "ranui",
+    "ran",
+    "web-components",
+    "web components",
+    "custom-elements",
+    "custom-element",
+    "shadow-dom",
+    "framework-agnostic",
+    "component",
+    "components",
+    "ui",
+    "ui-library",
+    "component-library",
+    "design",
+    "typescript",
+    "ssr",
+    "pwa"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style": "./dist/ranui.css",
+    "./fonts": "./dist/fonts/fonts.css",
+    "./builder": {
+      "types": "./dist/builder.d.ts",
+      "import": "./dist/builder.js"
+    },
+    "./ssr": {
+      "types": "./dist/ssr.d.ts",
+      "import": "./dist/ssr.js"
+    },
+    "./ssr-stream": {
+      "types": "./dist/ssr-stream.d.ts",
+      "import": "./dist/ssr-stream.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "import": "./dist/theme.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
+    },
+    "./i18n": {
+      "types": "./dist/i18n.d.ts",
+      "import": "./dist/i18n.js"
+    },
+    "./button": {
+      "types": "./dist/components/button/index.d.ts",
+      "import": "./dist/button.js"
+    },
+    "./icon": {
+      "types": "./dist/components/icon/index.d.ts",
+      "import": "./dist/icon.js"
+    },
+    "./icons": {
+      "types": "./dist/components/icon/builtin.d.ts",
+      "import": "./dist/icons.js"
+    },
+    "./image": {
+      "types": "./dist/components/image/index.d.ts",
+      "import": "./dist/image.js"
+    },
+    "./input": {
+      "types": "./dist/components/input/index.d.ts",
+      "import": "./dist/input.js"
+    },
+    "./message": {
+      "types": "./dist/components/message/index.d.ts",
+      "import": "./dist/message.js"
+    },
+    "./skeleton": {
+      "types": "./dist/components/skeleton/index.d.ts",
+      "import": "./dist/skeleton.js"
+    },
+    "./tab": {
+      "types": "./dist/components/tab/index.d.ts",
+      "import": "./dist/tab.js"
+    },
+    "./tabpane": {
+      "types": "./dist/components/tabpane/index.d.ts",
+      "import": "./dist/tabpane.js"
+    },
+    "./radar": {
+      "types": "./dist/components/radar/index.d.ts",
+      "import": "./dist/radar.js"
+    },
+    "./modal": {
+      "types": "./dist/components/modal/index.d.ts",
+      "import": "./dist/modal.js"
+    },
+    "./select": {
+      "types": "./dist/components/select/index.d.ts",
+      "import": "./dist/select.js"
+    },
+    "./progress": {
+      "types": "./dist/components/progress/index.d.ts",
+      "import": "./dist/progress.js"
+    },
+    "./player": {
+      "types": "./dist/components/player/index.d.ts",
+      "import": "./dist/player.js"
+    },
+    "./popover": {
+      "types": "./dist/components/popover/index.d.ts",
+      "import": "./dist/popover.js"
+    },
+    "./dropdown": {
+      "types": "./dist/components/dropdown/index.d.ts",
+      "import": "./dist/dropdown.js"
+    },
+    "./content": {
+      "types": "./dist/components/popover/content/index.d.ts",
+      "import": "./dist/content.js"
+    },
+    "./loading": {
+      "types": "./dist/components/loading/index.d.ts",
+      "import": "./dist/loading.js"
+    },
+    "./colorpicker": {
+      "types": "./dist/components/colorpicker/index.d.ts",
+      "import": "./dist/colorpicker.js"
+    },
+    "./math": {
+      "types": "./dist/components/math/index.d.ts",
+      "import": "./dist/math.js"
+    },
+    "./mermaid": {
+      "types": "./dist/components/mermaid/index.d.ts",
+      "import": "./dist/mermaid.js"
+    },
+    "./markdown": {
+      "types": "./dist/components/markdown/index.d.ts",
+      "import": "./dist/markdown.js"
+    },
+    "./checkbox": {
+      "types": "./dist/components/checkbox/index.d.ts",
+      "import": "./dist/checkbox.js"
+    },
+    "./card": {
+      "types": "./dist/components/card/index.d.ts",
+      "import": "./dist/card.js"
+    },
+    "./conversation": {
+      "types": "./dist/components/conversation/index.d.ts",
+      "import": "./dist/conversation.js"
+    },
+    "./reasoning": {
+      "types": "./dist/components/reasoning/index.d.ts",
+      "import": "./dist/reasoning.js"
+    },
+    "./attachments": {
+      "types": "./dist/components/attachments/index.d.ts",
+      "import": "./dist/attachments.js"
+    },
+    "./voice-button": {
+      "types": "./dist/components/voice-button/index.d.ts",
+      "import": "./dist/voice-button.js"
+    },
+    "./tool-card": {
+      "types": "./dist/components/tool-card/index.d.ts",
+      "import": "./dist/tool-card.js"
+    },
+    "./token-meter": {
+      "types": "./dist/components/token-meter/index.d.ts",
+      "import": "./dist/token-meter.js"
+    },
+    "./state-dot": {
+      "types": "./dist/components/state-dot/index.d.ts",
+      "import": "./dist/state-dot.js"
+    },
+    "./fan-gallery": {
+      "types": "./dist/components/fan-gallery/index.d.ts",
+      "import": "./dist/fan-gallery.js"
+    },
+    "./disclosure-row": {
+      "types": "./dist/components/disclosure-row/index.d.ts",
+      "import": "./dist/disclosure-row.js"
+    },
+    "./scratch": {
+      "types": "./dist/components/scratch/index.d.ts",
+      "import": "./dist/scratch.js"
+    },
+    "./section": {
+      "types": "./dist/components/section/index.d.ts",
+      "import": "./dist/section.js"
+    },
+    "./router": {
+      "types": "./dist/components/router/index.d.ts",
+      "import": "./dist/router.js"
+    },
+    "./route": {
+      "types": "./dist/components/route/index.d.ts",
+      "import": "./dist/route.js"
+    },
+    "./link": {
+      "types": "./dist/components/link/index.d.ts",
+      "import": "./dist/link.js"
+    },
+    "./theme-switch": {
+      "types": "./dist/components/theme-switch/index.d.ts",
+      "import": "./dist/theme-switch.js"
+    },
+    "./surface-switch": {
+      "types": "./dist/components/surface-switch/index.d.ts",
+      "import": "./dist/surface-switch.js"
+    },
+    "./menubar": {
+      "types": "./dist/components/menubar/index.d.ts",
+      "import": "./dist/menubar.js"
+    },
+    "./type": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./typings": {
+      "types": "./dist/typings.d.ts"
+    },
+    "./dist/*": {
+      "types": "./dist/*",
+      "import": "./dist/*"
+    },
+    "./glass": {
+      "types": "./dist/components/glass/index.d.ts",
+      "import": "./dist/glass.js"
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "jsdom": "30.1.3",
+    "less": "catalog:",
+    "rollup-plugin-visualizer": "7.1.3",
+    "terser": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "dashjs": "5.3.0",
+    "hls.js": "1.7.4",
+    "mpegts.js": "1.8.2",
+    "mermaid": "11.17.2"
+  },
+  "dependencies": {
+    "dompurify": "3.4.17",
+    "marked": "18.2.0",
+    "ranuts": "workspace:*",
+    "@alixex/ranview": "workspace:*",
+    "remend": "1.4.0",
+    "shiki": "4.6.0",
+    "@shikijs/langs": "4.6.0",
+    "temml": "0.14.0"
+  }
+}

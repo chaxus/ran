@@ -1,0 +1,50 @@
+// Before its definition arrives (a deferred IIFE, a lazy chunk, a slow network), the browser
+// treats a component as an unknown inline element and lays its light-DOM children out in
+// flow. For the components below that is content the upgraded element hides, portals or
+// replaces, so it would flash on screen and push the page around until the upgrade
+// collapses it.
+//
+// Size plates live next to each component (`components/*/fouc.less`) and are aggregated
+// here into ranui.css so they paint before first paint. When build-time Declarative Shadow
+// DOM already paints the control (`data-ran-dsd` from ranview serialize), those plates
+// skip via `:not([data-ran-dsd])` — host padding/min-size must not stack on the shadow's
+// own box (home invite `r-button`: 50px → 32px).
+//
+// Structural hide/visibility rules stay here: they span more than one component.
+
+// Hidden until opened, or rendered from source: nothing of it belongs on screen yet.
+r-content:not(:defined),
+r-popover:not(:defined) > r-content,
+r-select:not(:defined) > r-option,
+r-modal:not(:defined),
+r-route:not(:defined),
+r-reasoning:not(:defined),
+r-markdown:not(:defined),
+r-math:not(:defined),
+r-mermaid:not(:defined) {
+  display: none;
+}
+
+// Only one pane shows once upgraded; the first is the default.
+r-tabs:not(:defined) > r-tab:not(:first-of-type) {
+  display: none;
+}
+
+// The reveal content sits under a cover the component draws. Keep its box so the page does
+// not shift, but do not show the prize before the cover exists.
+r-scratch:not(:defined) {
+  visibility: hidden;
+}
+
+// Per-component FOUC plates (document stylesheet; not the shadow `?inline` sheet).
+@import url('../components/button/fouc.less');
+@import url('../components/input/fouc.less');
+@import url('../components/select/fouc.less');
+@import url('../components/checkbox/fouc.less');
+@import url('../components/theme-switch/fouc.less');
+@import url('../components/surface-switch/fouc.less');
+@import url('../components/progress/fouc.less');
+@import url('../components/loading/fouc.less');
+@import url('../components/skeleton/fouc.less');
+@import url('../components/state-dot/fouc.less');
+@import url('../components/token-meter/fouc.less');
