@@ -251,7 +251,7 @@ export const parseDocument = (markdown: string, options: RenderOptions = {}): Ma
     renderingFences = sources;
     let fragment: DocumentFragment;
     try {
-      fragment = DOMPurify.sanitize(parser.parser(block.tokens), PURIFY_CONFIG);
+      fragment = DOMPurify.sanitize(parser.parser(block.tokens), PURIFY_CONFIG) ?? document.createDocumentFragment();
     } finally {
       renderingFences = previous;
     }
