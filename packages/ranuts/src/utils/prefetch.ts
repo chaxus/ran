@@ -30,15 +30,33 @@ export interface WhenIdleOptions {
 export const whenIdle = (callback: () => void, options: WhenIdleOptions = {}): (() => void) => {
   const { timeout = 8000, fallbackDelay = 2500 } = options;
   if (!hasWindow()) return () => {};
-  const idle = (
-    window as unknown as {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (handle: number) => void;
-    }
-  ).requestIdleCallback;
-  if (idle) {
-    const handle = idle(callback, { timeout });
-    return () => (window as unknown as { cancelIdleCallback?: (h: number) => void }).cancelIdleCallback?.(handle);
+  const win = window as unknown as {
+    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+    cancelIdleCallback?: (handle: number) => void;
+  };
+  if (typeof win.requestIdleCallback === 'function') {
+    let done = false;
+    let handle: number | undefined;
+    const cancelIdle = () => {
+      if (handle === undefined) return;
+      const id = handle;
+      handle = undefined;
+      win.cancelIdleCallback?.(id);
+    };
+    const run = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(guard);
+      cancelIdle();
+      callback();
+    };
+    const guard = setTimeout(run, timeout);
+    handle = win.requestIdleCallback(run, { timeout });
+    return () => {
+      done = true;
+      clearTimeout(guard);
+      cancelIdle();
+    };
   }
   const timer = setTimeout(callback, fallbackDelay);
   return () => clearTimeout(timer);
