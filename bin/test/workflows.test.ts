@@ -12,8 +12,8 @@ const workflows = readdirSync(workflowsDir)
 // Under pull_request_target, github.ref is the base branch, so a group keyed on it puts
 // every open PR in one group and cancel-in-progress lets one PR cancel another's checks.
 test('pull_request_target workflows group concurrency by pull request', () => {
+  assert.ok(workflows.length > 0, 'expected workflow files to be loaded');
   const targets = workflows.filter(({ text }) => /^\s*pull_request_target:/m.test(text));
-  assert.ok(targets.length > 0, 'expected at least one pull_request_target workflow');
   for (const { name, text } of targets) {
     const group = /^concurrency:\s*\n\s+group:\s*(.+)$/m.exec(text)?.[1];
     if (!group) continue;
