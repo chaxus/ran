@@ -110,6 +110,10 @@ jobs:
       - name: Build ranui
         run: pnpm --filter ranui run build
 
+      - name: Build ranpress
+        if: matrix.suite == 'docs'
+        run: pnpm --filter @alixex/ranpress run build
+
       - name: Build documentation preview integration
         if: matrix.suite == 'docs'
         run: pnpm --filter docs run build

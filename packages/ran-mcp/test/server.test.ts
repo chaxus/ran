@@ -67,6 +67,32 @@ test('ran_validate passes valid markup and catches hallucinated tags and attribu
   assert.equal(report.issueCount, 2);
   assert.equal(report.issues[0]!.attribute, 'variant');
   assert.equal(report.issues[1]!.tag, 'r-nonexistent');
+
+  const selfClosing = handleRequest(
+    {
+      jsonrpc: '2.0',
+      id: 51,
+      method: 'tools/call',
+      params: { name: 'ran_validate', arguments: { code: '<r-button/><r-button type="primary" />' } },
+    },
+    catalog,
+  );
+  assert.ok(selfClosing);
+  assert.equal((selfClosing.result as { isError?: boolean }).isError, false);
+
+  const start = performance.now();
+  const pathological = handleRequest(
+    {
+      jsonrpc: '2.0',
+      id: 52,
+      method: 'tools/call',
+      params: { name: 'ran_validate', arguments: { code: `<r--${'\t'.repeat(50000)}` } },
+    },
+    catalog,
+  );
+  assert.ok(pathological);
+  assert.equal((pathological.result as { isError?: boolean }).isError, false);
+  assert.ok(performance.now() - start < 500, 'ran_validate should stay linear on unclosed tags');
 });
 
 test('ran_list_components returns all 43 custom elements', () => {

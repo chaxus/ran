@@ -93,11 +93,30 @@ const DEFAULT_ALIASES: Record<string, string | null> = {
 export const renderMathToHtml = (latex: string, displayMode = false): string =>
   temml.renderToString(latex, { displayMode, throwOnError: false });
 
+/** Strip HTML tags in a single linear pass (avoids ReDoS and nested-tag reassembly). */
+const stripHtmlTags = (input: string): string => {
+  let out = '';
+  let pos = 0;
+  while (pos < input.length) {
+    const lt = input.indexOf('<', pos);
+    if (lt === -1) {
+      out += input.slice(pos);
+      break;
+    }
+    out += input.slice(pos, lt);
+    const gt = input.indexOf('>', lt + 1);
+    if (gt === -1) {
+      out += input.slice(lt);
+      break;
+    }
+    pos = gt + 1;
+  }
+  return out;
+};
+
 /** URL-safe heading slug preserving CJK characters. */
 export const slugifyHeading = (text: string): string => {
-  const slug = text
-    .toLowerCase()
-    .replace(/<[^>]+>/g, '')
+  const slug = stripHtmlTags(text.toLowerCase())
     .replace(/[^\p{L}\p{N}\s-]/gu, '')
     .trim()
     .replace(/\s+/g, '-');
@@ -162,7 +181,7 @@ export async function createStaticMarkdown(options: StaticMarkdownOptions = {}):
 
       renderer.heading = function (this: Renderer, { tokens, depth }: Tokens.Heading): string {
         const inner = this.parser.parseInline(tokens);
-        const plain = inner.replace(/<[^>]+>/g, '').trim();
+        const plain = stripHtmlTags(inner).trim();
         const id = uniqueId(plain);
         if (tocLevels.has(depth)) {
           toc.push({ id, text: plain, level: depth });

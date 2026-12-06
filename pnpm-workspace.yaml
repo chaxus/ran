@@ -31,6 +31,8 @@ overrides:
   source-map-js: 1.2.2
   # Mermaid still requests vulnerable KaTeX 0.16.x; patch its formula renderer.
   'mermaid>katex': 0.18.2
+  # Mermaid still pins vulnerable dompurify 3.4.17 (CVE-2026-140391, CVE-2026-144292).
+  'mermaid>dompurify': 3.5.1
   # Keep the standalone preview package on this monorepo's ranuts implementation.
   '@ranui/preview>ranuts': 'workspace:*'
 allowBuilds:

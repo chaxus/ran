@@ -24,6 +24,16 @@
     "im": {
       "status": "experimental",
       "checks": ["tsc", "test"]
+    },
+    "ran-mcp": {
+      "status": "experimental",
+      "checks": ["test"],
+      "reason": "Zero-dependency Node.js strip-types package without a local tsconfig."
+    },
+    "ranui-cdn": {
+      "status": "experimental",
+      "checks": [],
+      "reason": "Private IIFE CDN collector scaffold without tsc or test scripts yet."
     }
   }
 }

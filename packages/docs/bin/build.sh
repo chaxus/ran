@@ -18,6 +18,12 @@ version=$(date +%s)
 bin=./node_modules/.bin
 dir="./dist"
 
+# Ensure the workspace @alixex/ranpress package is built before running docs scripts
+# (e.g. Cloudflare Pages or standalone `pnpm -F docs build` on a fresh checkout).
+if [ ! -f ../ranpress/dist/index.js ]; then
+  pnpm --filter @alixex/ranpress run build
+fi
+
 # 生成静态站点。构建期校验（死链、锚点、canonical 自指、sitemap 双向一致）跟在后面，
 # 任何一条不过就让构建失败，而不是把自相矛盾的产物发出去。
 $bin/tsx build/build.ts

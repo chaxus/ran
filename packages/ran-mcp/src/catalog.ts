@@ -56,7 +56,7 @@ export interface LookupResult {
   example: string;
 }
 
-const TAG_RE = /<\/?r-([a-z0-9-]+)(\s[^>]*)?\s*\/?>/gi;
+const TAG_PREFIX_RE = /^r-([a-z0-9-]+)(?:$|[\s/])/i;
 const ATTR_RE = /([:@]?[A-Za-z_:][\w:.-]*)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?/g;
 
 const kebab = (name: string): string =>
@@ -158,10 +158,20 @@ export const validateMarkup = (
   }
 
   const issues: ValidationIssue[] = [];
-  for (const match of code.matchAll(TAG_RE)) {
-    const full = match[0];
-    if (full.startsWith('</')) continue;
-    const tag = `r-${match[1]!.toLowerCase()}`;
+  let pos = 0;
+  while (pos < code.length) {
+    const lt = code.indexOf('<', pos);
+    if (lt === -1) break;
+    const gt = code.indexOf('>', lt + 1);
+    if (gt === -1) break;
+    pos = gt + 1;
+
+    const inner = code.slice(lt + 1, gt);
+    if (inner.startsWith('/')) continue;
+    const tagMatch = TAG_PREFIX_RE.exec(inner);
+    if (!tagMatch) continue;
+
+    const tag = `r-${tagMatch[1]!.toLowerCase()}`;
     const entry = allowed.get(tag);
     if (!entry) {
       issues.push({
@@ -171,7 +181,7 @@ export const validateMarkup = (
       });
       continue;
     }
-    const attrChunk = match[2] ?? '';
+    const attrChunk = inner.slice(tagMatch[0].length);
     for (const am of attrChunk.matchAll(ATTR_RE)) {
       const rawName = am[1];
       if (!rawName || isSkippableAttr(rawName)) continue;
