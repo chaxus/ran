@@ -254,6 +254,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
       typescript:
         specifier: 'catalog:'
         version: 7.0.2

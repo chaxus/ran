@@ -1,6 +1,6 @@
 {
   "name": "ranui",
-  "version": "0.5.9",
+  "version": "1.0.0",
   "description": "A framework-agnostic Web Components UI library built on native custom elements, with TypeScript types, light/dark theming, SSR and PWA support.",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -225,8 +225,6 @@
     "./dist/fonts/**",
     "./dist/chunks/**/*.js",
     "./dist/index.js",
-    "./dist/index.iife.js",
-    "./dist/iife/**",
     "./dist/attachments.js",
     "./dist/button.js",
     "./dist/card.js",
