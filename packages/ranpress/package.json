@@ -22,7 +22,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/chaxus/ran",
+    "url": "git+https://github.com/chaxus/ran.git",
     "directory": "packages/ranpress"
   },
   "engines": {
@@ -56,12 +56,20 @@
   "dependencies": {
     "marked": "18.4.0",
     "minisearch": "7.2.0",
-    "shiki": "4.6.0",
-    "vite": "catalog:"
+    "shiki": "4.6.0"
+  },
+  "peerDependencies": {
+    "vite": ">=7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/node": "catalog:",
     "typescript": "catalog:",
+    "vite": "catalog:",
     "vitest": "catalog:"
   }
 }

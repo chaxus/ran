@@ -29,15 +29,14 @@ test.describe('native global navigation', () => {
       await expect(toggle).toBeChecked();
       const navigation = page.locator('.sidebar .mobile-nav');
       await expect(navigation).toBeVisible();
-      const primaryPrefix = prefix === '' || prefix === '/cn' ? prefix : '';
       const destinations = [
         `${prefix}/design/`,
         `${prefix}/ranui/`,
         `${prefix}/ranuts/`,
         `${prefix}/agents/`,
         // Secondary destinations follow the product ones, set apart in the drawer.
-        `${primaryPrefix}/ranview/`,
-        `${primaryPrefix}/ranpress/`,
+        `${prefix}/ranview/`,
+        `${prefix}/ranpress/`,
         `${prefix}/examples/`,
         'https://edit.chaxus.com/',
         'https://github.com/chaxus/ran',
