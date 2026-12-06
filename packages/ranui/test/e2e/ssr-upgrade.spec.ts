@@ -5,6 +5,7 @@ import { expect, test } from '@playwright/test';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(here, '../../dist');
+const cdnDist = path.resolve(here, '../../../ranui-cdn/dist');
 const components = path.resolve(here, '../../components');
 
 /**
@@ -35,7 +36,7 @@ test.describe('a server-rendered element upgrades in place', () => {
       test.skip(!html.includes('shadowrootmode'), `${tag} renders no Declarative Shadow DOM`);
 
       await page.setContent(`<!doctype html><meta charset="utf-8"><body>${html}</body>`);
-      await page.addScriptTag({ content: readFileSync(path.join(dist, 'iife', `${entry}.iife.js`), 'utf8') });
+      await page.addScriptTag({ content: readFileSync(path.join(cdnDist, 'iife', `${entry}.iife.js`), 'utf8') });
 
       // The same element built on the client alone is the reference: an upgrade from
       // server-rendered markup must end with the tree a fresh element has, not more.

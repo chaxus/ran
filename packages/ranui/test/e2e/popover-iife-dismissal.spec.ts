@@ -8,7 +8,7 @@ for (const order of [
   test(`nested portals work across standalone IIFEs loaded ${order.join(' then ')}`, async ({ page }) => {
     for (const component of order) {
       await page.addScriptTag({
-        path: fileURLToPath(new URL(`../../dist/iife/${component}.iife.js`, import.meta.url)),
+        path: fileURLToPath(new URL(`../../../ranui-cdn/dist/iife/${component}.iife.js`, import.meta.url)),
       });
     }
     await page.evaluate(() => {

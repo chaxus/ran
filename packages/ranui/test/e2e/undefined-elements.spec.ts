@@ -6,7 +6,8 @@ import { insideShadow } from '../../testing';
 // chunk). In between, content the upgraded element hides or replaces must not lay out in
 // flow. Each case: the stylesheet alone first, then the component's own IIFE.
 const stylesheet = fileURLToPath(new URL('../../dist/ranui.css', import.meta.url));
-const iife = (name: string): string => fileURLToPath(new URL(`../../dist/iife/${name}.iife.js`, import.meta.url));
+const iife = (name: string): string =>
+  fileURLToPath(new URL(`../../../ranui-cdn/dist/iife/${name}.iife.js`, import.meta.url));
 
 const mount = async (page: Page, markup: string): Promise<void> => {
   await page.setContent(`<!doctype html><body>${markup}<p id="after">after</p></body>`);

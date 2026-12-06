@@ -58,5 +58,5 @@ Starting state on `chaxus/ran`:
 
 ## 6. Leftovers
 
-- Rebase and merge Dependabot PR `#580` (`prettier 3.10.2` + `vite 8.4.1`) once `#588` lands on `main`.
-- Future major/minor: evaluate moving `dist/iife/` + `dist/index.iife.js` out of `ranui` into `@alixex/ranui-cdn` (would cut another ~15–20 MB from `ranui` unpacked size).
+- Rebase and merge Dependabot PR `#580` (`prettier 3.10.2` + `vite 8.4.1`).
+- Run the GitHub Actions **Release libraries** workflow on `main` when ready to publish `ranui@1.0.0` (and `@alixex/ranui-cdn@1.0.0`) to npm.

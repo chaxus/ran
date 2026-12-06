@@ -95,7 +95,7 @@ try {
           `${name}: missing prebundle notices`,
         );
       }
-      for (const file of ['THIRD_PARTY_LICENSES.md', 'IIFE-LICENSES.md']) {
+      for (const file of ['THIRD_PARTY_LICENSES.md']) {
         const notices = await readFile(join(installed, 'dist', file), 'utf8');
         assert.ok(notices.includes('./third-party/math-fonts/NOTICE.md'), `${file}: missing font attribution link`);
         for (const name of ['dashjs', 'hls.js', 'mpegts.js', 'mermaid']) {

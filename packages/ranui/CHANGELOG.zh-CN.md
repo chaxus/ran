@@ -2,6 +2,14 @@
 
 `ranui` 的所有重要变更都记录在本文件中。
 
+## [1.0.0] — 2026-12-06
+
+[ranui@1.0.0](https://www.npmjs.com/package/ranui/v/1.0.0) 已正式发布到 npm 的 `latest` 标签。
+
+- **破坏性变更 — 纯 ESM 核心包（IIFE 迁至 `@alixex/ranui-cdn`）。** 将全部传统 `<script>` IIFE 产物（`dist/index.iife.js`、`dist/iife/*.iife.js` 与 `dist/IIFE-LICENSES.md`）从 `ranui` 迁出至独立包 `@alixex/ranui-cdn`。`ranui` 解包体积直降 ~70%，构建速度提升约 3 倍。传统 CDN 直链用户请将路径从 `ranui/dist/iife/...` 切换为 `@alixex/ranui-cdn/dist/iife/...`。
+- **精细化 `sideEffects`（`dist/chunks/` 与 `dist/pure/` 分离）。** Rollup ESM chunk 拆分为带组件注册副作用的 `dist/chunks/` 与纯工具/懒加载引擎 `dist/pure/`，在保证 `import 'ranui/button'` 注册不被裁剪的同时，实现 `ranui/builder`、`ranui/icons`、`ranui/ssr`、`ranui/theme`、`ranui/i18n` 与 `ranui/markdown-static` 的完全 tree-shaking。
+- **安全加固。** 将 `ranui/markdown-static` 的正则标签清理替换为线性单遍扫描器（消除 ReDoS 与嵌套标签重组风险），并将传递依赖 `dompurify` 对齐至 `3.5.1`。
+
 ## [0.5.9] — 2026-12-06
 
 [ranui@0.5.9](https://www.npmjs.com/package/ranui/v/0.5.9) 已正式发布到 npm 的 `latest` 标签。

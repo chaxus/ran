@@ -1,8 +1,7 @@
 {
   "name": "@alixex/ranui-cdn",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Standalone classic-script IIFE CDN bundles for ranui web components (keeps the core ranui ESM package slim).",
-  "private": true,
   "type": "module",
   "license": "MIT",
   "author": "chaxus",
@@ -14,17 +13,22 @@
     "url": "git+https://github.com/chaxus/ran.git",
     "directory": "packages/ranui-cdn"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist",
     "README.md"
   ],
   "scripts": {
-    "build": "tsx ./bin/collect.ts",
+    "build": "tsx ./bin/build.ts",
+    "prepack": "pnpm run build",
     "tsc": "tsc --noEmit",
     "test": "node --test test/*.test.ts"
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "tsx": "catalog:",
     "typescript": "catalog:"
   }
 }

@@ -12,7 +12,7 @@ test('ranuts IIFEs expose browser globals without a module loader', async ({ pag
 test('ranui full IIFE registers components without a module loader', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.addScriptTag({ path: fileURLToPath(new URL('../../dist/index.iife.js', import.meta.url)) });
+  await page.addScriptTag({ path: fileURLToPath(new URL('../../../ranui-cdn/dist/index.iife.js', import.meta.url)) });
   expect(errors).toEqual([]);
   expect(await page.evaluate('typeof ranui.Button')).toBe('function');
   expect(await page.evaluate('typeof customElements.get("r-input")')).toBe('function');
@@ -28,7 +28,9 @@ test('ranui full IIFE registers components without a module loader', async ({ pa
 });
 
 test('ranui component IIFE stays standalone', async ({ page }) => {
-  await page.addScriptTag({ path: fileURLToPath(new URL('../../dist/iife/button.iife.js', import.meta.url)) });
+  await page.addScriptTag({
+    path: fileURLToPath(new URL('../../../ranui-cdn/dist/iife/button.iife.js', import.meta.url)),
+  });
   expect(await page.evaluate('typeof ranui_button.Button')).toBe('function');
   expect(await page.evaluate('typeof customElements.get("r-input")')).toBe('undefined');
   await page.setContent('<r-button>Ready</r-button>');
@@ -38,7 +40,9 @@ test('ranui component IIFE stays standalone', async ({ page }) => {
 test('standalone Markdown highlights default and custom themes with the JavaScript engine', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.addScriptTag({ path: fileURLToPath(new URL('../../dist/iife/markdown.iife.js', import.meta.url)) });
+  await page.addScriptTag({
+    path: fileURLToPath(new URL('../../../ranui-cdn/dist/iife/markdown.iife.js', import.meta.url)),
+  });
   await page.setContent('<r-markdown highlight></r-markdown>');
   await page.locator('r-markdown').evaluate((node) => {
     (node as HTMLElement & { content: string }).content = '```javascript\nconst value = 42;\n```';

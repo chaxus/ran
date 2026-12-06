@@ -102,7 +102,9 @@ export const bundle: BuildOptions = {
   // esbuild currently emits invalid syntax for the full IIFE dependency graph.
   // Terser preserves a valid classic script; smaller component bundles stay fast.
   minify: minifyMode === 'esbuild' ? 'terser' : minifyMode,
-  outDir: resolve(__dirname, 'dist'),
+  outDir: process.env.RANUI_IIFE_OUT_DIR
+    ? resolve(process.env.RANUI_IIFE_OUT_DIR)
+    : resolve(__dirname, '../ranui-cdn/dist'),
   emptyOutDir: false,
   lib: {
     entry: resolve(__dirname, 'index.ts'),

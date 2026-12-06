@@ -110,6 +110,10 @@ jobs:
       - name: Build ranui
         run: pnpm --filter ranui run build
 
+      - name: Build ranui-cdn IIFE bundles
+        if: matrix.suite == 'ranui-1' || matrix.suite == 'ranui-2'
+        run: pnpm --filter @alixex/ranui-cdn run build
+
       - name: Build ranpress
         if: matrix.suite == 'docs'
         run: pnpm --filter @alixex/ranpress run build

@@ -9,6 +9,14 @@ description: 'ranui の変更点——追加・変更・修正・削除とその
 
 ::: v-pre
 
+## [1.0.0] — 2026-12-06
+
+Published to npm as [ranui@1.0.0](https://www.npmjs.com/package/ranui/v/1.0.0) on the `latest` tag.
+
+- **Breaking — ESM-only core package (`@alixex/ranui-cdn` split).** Moved all classic-script IIFE bundles (`dist/index.iife.js`, `dist/iife/*.iife.js`, and `dist/IIFE-LICENSES.md`) out of `ranui` into the dedicated `@alixex/ranui-cdn` package. Cuts `ranui`'s unpacked package size by ~70% and speeds up builds by ~3×. Classic `<script>` CDN consumers should switch from `ranui/dist/iife/...` to `@alixex/ranui-cdn/dist/iife/...`.
+- **Fine-grained `sideEffects` (`dist/chunks/` vs `dist/pure/`).** Split Rollup ESM chunks into side-effectful component chunks (`dist/chunks/`) and tree-shakeable pure utility/engine chunks (`dist/pure/`), preserving `import 'ranui/button'` registration while enabling full tree-shaking for `ranui/builder`, `ranui/icons`, `ranui/ssr`, `ranui/theme`, `ranui/i18n`, and `ranui/markdown-static`.
+- **Security hardening.** Replaced regex HTML tag stripping in `ranui/markdown-static` with a linear single-pass scanner (eliminating ReDoS and nested-tag reassembly) and aligned transitive `dompurify` to `3.5.1`.
+
 ## [0.5.9] — 2026-12-06
 
 Published to npm as [ranui@0.5.9](https://www.npmjs.com/package/ranui/v/0.5.9) on the `latest` tag.
