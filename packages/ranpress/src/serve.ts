@@ -29,6 +29,7 @@ import { MIME, isExternal, mimeFor, readRedirects, resolveHost } from './host.ts
 export interface PreviewServer {
   close(callback?: (err?: Error) => void): unknown;
   address(): string | { port: number; address?: string; family?: string } | null;
+  once(event: string, listener: (...args: unknown[]) => void): unknown;
 }
 
 export interface ServeOptions {
