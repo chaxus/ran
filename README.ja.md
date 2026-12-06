@@ -11,6 +11,8 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/ranui"><img src="https://img.shields.io/npm/v/ranui?label=ranui" alt="npm の ranui"></a>
   <a href="https://www.npmjs.com/package/ranuts"><img src="https://img.shields.io/npm/v/ranuts?label=ranuts" alt="npm の ranuts"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranview"><img src="https://img.shields.io/npm/v/@alixex/ranview?label=ranview" alt="@alixex/ranview"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranpress"><img src="https://img.shields.io/npm/v/@alixex/ranpress?label=ranpress" alt="@alixex/ranpress"></a>
   <a href="https://github.com/chaxus/ran/actions/workflows/ci.yml"><img src="https://github.com/chaxus/ran/actions/workflows/ci.yml/badge.svg" alt="CI の状態"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/chaxus/ran" alt="MIT ライセンス"></a>
 </p>
@@ -52,13 +54,13 @@ ran は 3 つの部分からなり、それぞれ単独で使えます。**ranui
 
 ## パッケージ
 
-| パッケージ                               | 用途                                                                                                                                        |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ranui](./packages/ranui/README.ja.md)   | カスタム要素で作るフォーム、ダイアログ、テーブル、Markdown、メディアプレーヤー、AI チャット画面。テーマとサーバーレンダリング用ツール付き。 |
-| [ranuts](./packages/ranuts/README.ja.md) | 文字列、色、時刻、ファイル、ストレージ、DOM のためのヘルパーに加え、SSE の解析とストリーミング応答の状態管理。                              |
-| [Ran Design](./design/README.md)         | 構成、インタラクション、モーション、根拠に基づくレビューの手法。エージェント用プラグインとして配布され、ranui がなくても使えます。          |
-
-ranui のビルダーとリアクティブ層は [@alixex/ranview](./packages/ranview/README.md) として別途公開されています。
+| パッケージ                                        | 用途                                                                                                                                        |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ranui](./packages/ranui/README.ja.md)            | カスタム要素で作るフォーム、ダイアログ、テーブル、Markdown、メディアプレーヤー、AI チャット画面。テーマとサーバーレンダリング用ツール付き。 |
+| [ranuts](./packages/ranuts/README.ja.md)          | 文字列、色、時刻、ファイル、ストレージ、DOM のためのヘルパーに加え、SSE の解析とストリーミング応答の状態管理。                              |
+| [@alixex/ranview](./packages/ranview/README.md)   | フレームワーク不要の DOM / SVG ビルダーと細粒度シグナル層。静的 HTML 出力 `@alixex/ranview/static` を同梱。                                 |
+| [@alixex/ranpress](./packages/ranpress/README.md) | [ran.chaxus.com](https://ran.chaxus.com/) を支える静的サイトジェネレーター（frontmatter・marked + shiki・検索・検証）。                     |
+| [Ran Design](./design/README.md)                  | 構成、インタラクション、モーション、根拠に基づくレビューの手法。エージェント用プラグインとして配布され、ranui がなくても使えます。          |
 
 ## クイックスタート
 

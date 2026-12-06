@@ -17,7 +17,7 @@ import {
   parseRedirects,
   prepareDist,
   writeOut,
-} from 'ranpress';
+} from '@alixex/ranpress';
 import { LANGS, ORIGIN } from './config.ts';
 import { componentRenderers, resolveCurrentLink } from './components.ts';
 import { loadDocs } from './content.ts';

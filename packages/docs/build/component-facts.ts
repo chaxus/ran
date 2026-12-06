@@ -7,7 +7,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { slugify } from 'ranpress';
+import { slugify } from '@alixex/ranpress';
 import { localeHref } from './langs/locales.ts';
 import { messagesFor } from './langs/index.ts';
 import { publicUrl } from './urls.ts';

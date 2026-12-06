@@ -11,6 +11,8 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/ranui"><img src="https://img.shields.io/npm/v/ranui?label=ranui" alt="ranui on npm"></a>
   <a href="https://www.npmjs.com/package/ranuts"><img src="https://img.shields.io/npm/v/ranuts?label=ranuts" alt="ranuts on npm"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranview"><img src="https://img.shields.io/npm/v/@alixex/ranview?label=ranview" alt="@alixex/ranview on npm"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranpress"><img src="https://img.shields.io/npm/v/@alixex/ranpress?label=ranpress" alt="@alixex/ranpress on npm"></a>
   <a href="https://github.com/chaxus/ran/actions/workflows/ci.yml"><img src="https://github.com/chaxus/ran/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/chaxus/ran" alt="MIT license"></a>
 </p>
@@ -52,13 +54,13 @@ ran has three parts, each usable on its own: **ranui**, UI components built as n
 
 ## Packages
 
-| Package                               | What it is for                                                                                                                  |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| [ranui](./packages/ranui/README.md)   | Forms, dialogs, tables, Markdown, media players and AI chat views as custom elements, with themes and server-rendering helpers. |
-| [ranuts](./packages/ranuts/README.md) | Helpers for strings, color, time, files, storage and the DOM, plus SSE parsing and streamed-response state.                     |
-| [Ran Design](./design/README.md)      | Methods for composition, interaction, motion and evidence-based review. Ships as an agent plugin and does not require ranui.    |
-
-ranui's builder and reactivity layer is published separately as [@alixex/ranview](./packages/ranview/README.md).
+| Package                                           | What it is for                                                                                                                                |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ranui](./packages/ranui/README.md)               | Forms, dialogs, tables, Markdown (runtime `<r-markdown>` + build-time `ranui/markdown-static`), media players and AI chat views with SSR.     |
+| [ranuts](./packages/ranuts/README.md)             | Helpers for strings, color, time, files, storage and the DOM, plus SSE parsing and streamed-response state.                                   |
+| [@alixex/ranview](./packages/ranview/README.md)   | Framework-free DOM & SVG construction with fine-grained signals, plus zero-runtime static HTML serialization (`@alixex/ranview/static`).      |
+| [@alixex/ranpress](./packages/ranpress/README.md) | Mechanism-only static site generator behind [ran.chaxus.com](https://ran.chaxus.com/): frontmatter, marked + shiki, search index, dev/verify. |
+| [Ran Design](./design/README.md)                  | Methods for composition, interaction, motion and evidence-based review. Ships as an agent plugin and does not require ranui.                  |
 
 ## Quick start
 

@@ -32,15 +32,21 @@ const manifests = (): {
     engines: { node: '>=24.0.0' },
     dependencies: { ranuts: 'workspace:*', '@alixex/ranview': 'workspace:*' },
   },
+  {
+    name: '@alixex/ranpress',
+    version: '0.1.0-rc.0',
+    engines: { node: '>=24.0.0' },
+    dependencies: {},
+  },
 ];
 
-test('releases the three libraries in dependency order and accepts a non-empty subset', () => {
+test('releases the libraries in dependency order and accepts a non-empty subset', () => {
   assert.deepEqual(
     RELEASE_PACKAGES.map((p) => p.name),
     manifests().map((p) => p.name),
   );
   const all = manifests();
-  assert.equal(validatePlan(all, { tag: 'rc', nodeVersion: '24.0.0' }).length, 3);
+  assert.equal(validatePlan(all, { tag: 'rc', nodeVersion: '24.0.0' }).length, 4);
   assert.equal(validatePlan([all[2]], { tag: 'rc', nodeVersion: '24.0.0', allowlist: all }).length, 1);
   assert.equal(validatePlan([all[0], all[2]], { tag: 'rc', allowlist: all }).length, 2);
 });
@@ -96,8 +102,9 @@ test('registry preflight accepts only explicit 404s as unpublished versions', as
       return new Response('', { status: 404 });
     },
   });
-  assert.equal(calls.length, 3);
+  assert.equal(calls.length, 4);
   assert.ok(calls.some((url) => url.includes('%40alixex%2Franview')));
+  assert.ok(calls.some((url) => url.includes('%40alixex%2Franpress')));
   for (const status of [200, 401, 403, 429, 500]) {
     await assert.rejects(
       checkRegistry(manifests(), { request: async () => new Response('{}', { status }) }),
@@ -120,7 +127,7 @@ test('publish retries skip only archives whose registry integrity matches exactl
     resume: true,
     request: async () => Response.json({ dist: { integrity: 'sha512-expected' } }),
   });
-  assert.equal(existing.size, 3);
+  assert.equal(existing.size, 4);
   await assert.rejects(
     checkRegistry(plan, { resume: true, request: async () => Response.json({ dist: { integrity: 'sha512-other' } }) }),
     /integrity/,
@@ -146,7 +153,7 @@ test('artifact verification rejects missing or changed bytes and unexpected path
   }
   const receipt = { tag: 'rc', packages };
   await writeFile(join(root, 'release.json'), JSON.stringify(receipt));
-  assert.equal((await verifyArtifacts(root, plan, 'rc')).packages.length, 3);
+  assert.equal((await verifyArtifacts(root, plan, 'rc')).packages.length, 4);
   const subset = [packages[2]];
   await writeFile(join(root, 'release.json'), JSON.stringify({ tag: 'rc', packages: subset }));
   assert.equal((await verifyArtifacts(root, [plan[2]], 'rc')).packages.length, 1);

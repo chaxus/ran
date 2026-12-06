@@ -9,6 +9,10 @@
       "archiveBytes": 65000,
       "unpackedBytes": 200000
     },
+    "@alixex/ranpress": {
+      "archiveBytes": 120000,
+      "unpackedBytes": 500000
+    },
     "ranui": {
       "archiveBytes": 12000000,
       "unpackedBytes": 42000000

@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { slugify } from 'ranpress';
+import { slugify } from '@alixex/ranpress';
 import { DESIGN_ASSETS, designReferenceMarkdown, designSectionLink } from '../build/design-reference.ts';
 import { LOCALES, localeHref } from '../build/langs/locales.ts';
 

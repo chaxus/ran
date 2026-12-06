@@ -1,6 +1,10 @@
-# ranpress
+# @alixex/ranpress
 
-The static site generator behind **ran.chaxus.com**.
+The static site generator behind **[ran.chaxus.com](https://ran.chaxus.com/)**.
+
+```sh
+npm install -D @alixex/ranpress
+```
 
 It is mechanism, not policy. It knows how to parse frontmatter, render markdown to
 documentation-grade HTML, walk a content tree, put bytes on disk in the right order, serve
@@ -41,7 +45,7 @@ const markdown = createMarkdown({
 Two servers, both answering requests exactly the way Cloudflare Pages does.
 
 ```ts
-import { createDevServer, createPreviewServer } from 'ranpress';
+import { createDevServer, createPreviewServer } from '@alixex/ranpress';
 
 // Build, watch, serve. Returns once the first build has finished.
 await createDevServer({

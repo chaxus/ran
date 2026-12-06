@@ -40,7 +40,7 @@
   "dependencies": {
     "@ranui/preview": "0.3.0",
     "minisearch": "7.2.0",
-    "ranpress": "workspace:*",
+    "@alixex/ranpress": "workspace:*",
     "ranui": "workspace:*",
     "ranuts": "workspace:*"
   },

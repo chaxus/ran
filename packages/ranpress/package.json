@@ -1,13 +1,24 @@
 {
-  "name": "ranpress",
+  "name": "@alixex/ranpress",
   "version": "0.1.0",
-  "description": "The static site generator behind ran.chaxus.com \u2014 mechanism only; the site supplies its own policy",
+  "description": "The static site generator behind ran.chaxus.com — mechanism only; the site supplies its own policy",
   "type": "module",
-  "private": true,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./search": "./src/search.ts",
-    "./search-shared": "./src/search-shared.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./search": {
+      "types": "./dist/search.d.ts",
+      "import": "./dist/search.js"
+    },
+    "./search-shared": {
+      "types": "./dist/search-shared.d.ts",
+      "import": "./dist/search-shared.js"
+    }
   },
   "repository": {
     "type": "git",
@@ -19,7 +30,25 @@
   },
   "author": "chaxus",
   "license": "MIT",
+  "keywords": [
+    "ssg",
+    "static-site-generator",
+    "markdown",
+    "vite",
+    "shiki",
+    "cloudflare-pages"
+  ],
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json && node ../../bin/prepare-declarations.ts dist .",
+    "prepack": "pnpm run build",
     "tsc": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"

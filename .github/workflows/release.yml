@@ -78,6 +78,7 @@ jobs:
         run: |
           pnpm -F ranuts build
           pnpm -F @alixex/ranview build
+          pnpm -F @alixex/ranpress build
           pnpm -F ranui build
 
       - name: Check source and documentation

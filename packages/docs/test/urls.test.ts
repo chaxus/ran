@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseRedirects, matchRedirect } from 'ranpress';
+import { parseRedirects, matchRedirect } from '@alixex/ranpress';
 import { legacyRedirects, legacyUrl, movedRedirects, pageUrl, publicUrl, sourceUrl } from '../build/urls.ts';
 
 describe('public URLs', () => {

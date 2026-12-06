@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import MiniSearch from 'minisearch';
-import { SEARCH_FIELDS, tokenize } from 'ranpress/search-shared';
+import { SEARCH_FIELDS, tokenize } from '@alixex/ranpress/search-shared';
 import { mountCodeCopy, mountNavigation } from '../client/interactions';
 
 const cleanups: Array<() => void> = [];

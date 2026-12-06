@@ -11,6 +11,8 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/ranui"><img src="https://img.shields.io/npm/v/ranui?label=ranui" alt="npm의 ranui"></a>
   <a href="https://www.npmjs.com/package/ranuts"><img src="https://img.shields.io/npm/v/ranuts?label=ranuts" alt="npm의 ranuts"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranview"><img src="https://img.shields.io/npm/v/@alixex/ranview?label=ranview" alt="@alixex/ranview"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranpress"><img src="https://img.shields.io/npm/v/@alixex/ranpress?label=ranpress" alt="@alixex/ranpress"></a>
   <a href="https://github.com/chaxus/ran/actions/workflows/ci.yml"><img src="https://github.com/chaxus/ran/actions/workflows/ci.yml/badge.svg" alt="CI 상태"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/chaxus/ran" alt="MIT 라이선스"></a>
 </p>
@@ -52,13 +54,13 @@ ran은 각각 따로 쓸 수 있는 세 부분으로 이루어져 있습니다. 
 
 ## 패키지
 
-| 패키지                                   | 용도                                                                                                              |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| [ranui](./packages/ranui/README.ko.md)   | 커스텀 엘리먼트로 만드는 폼, 대화상자, 표, Markdown, 미디어 플레이어, AI 채팅 화면. 테마와 서버 렌더링 도구 포함. |
-| [ranuts](./packages/ranuts/README.ko.md) | 문자열, 색상, 시간, 파일, 저장소, DOM을 위한 헬퍼와 SSE 파싱, 스트리밍 응답 상태 관리.                            |
-| [Ran Design](./design/README.md)         | 구성, 인터랙션, 모션, 근거 기반 검수를 위한 방법. 에이전트 플러그인으로 배포되며 ranui 없이도 쓸 수 있습니다.     |
-
-ranui의 빌더와 반응성 계층은 [@alixex/ranview](./packages/ranview/README.md)로 따로 배포됩니다.
+| 패키지                                            | 용도                                                                                                                      |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [ranui](./packages/ranui/README.ko.md)            | 커스텀 엘리먼트로 만드는 폼, 대화상자, 표, Markdown, 미디어 플레이어, AI 채팅 화면. 테마와 서버 렌더링 도구 포함.         |
+| [ranuts](./packages/ranuts/README.ko.md)          | 문자열, 색상, 시간, 파일, 저장소, DOM을 위한 헬퍼와 SSE 파싱, 스트리밍 응답 상태 관리.                                    |
+| [@alixex/ranview](./packages/ranview/README.md)   | 프레임워크 없는 DOM / SVG 빌더와 세밀한 시그널 레이어, 정적 직렬화 `@alixex/ranview/static` 포함.                         |
+| [@alixex/ranpress](./packages/ranpress/README.md) | [ran.chaxus.com](https://ran.chaxus.com/)의 정적 사이트 생성기: frontmatter, marked + shiki, 검색 인덱스, 개발/검증 서버. |
+| [Ran Design](./design/README.md)                  | 구성, 인터랙션, 모션, 근거 기반 검수를 위한 방법. 에이전트 플러그인으로 배포되며 ranui 없이도 쓸 수 있습니다.             |
 
 ## 빠른 시작
 

@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { mountNavigation, mountCodeCopy } from '../client/interactions';
 import { mountSearch } from '../client/search';
 import MiniSearch from 'minisearch';
-import { tokenize, SEARCH_FIELDS } from 'ranpress/search';
+import { tokenize, SEARCH_FIELDS } from '@alixex/ranpress/search';
 
 beforeEach(() => {
   document.body.innerHTML = '';

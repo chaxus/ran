@@ -8,7 +8,7 @@
  * Closed DSD SSR was tried and reverted — attachShadow rebuilds wipe first paint and
  * flash harder. Product links stay plain HTML.
  */
-import type { Assets } from 'ranpress';
+import type { Assets } from '@alixex/ranpress';
 import { LOCALES, SITE } from './config.ts';
 import {
   BD_ANALYSE,

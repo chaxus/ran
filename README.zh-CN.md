@@ -11,6 +11,8 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/ranui"><img src="https://img.shields.io/npm/v/ranui?label=ranui" alt="npm 上的 ranui"></a>
   <a href="https://www.npmjs.com/package/ranuts"><img src="https://img.shields.io/npm/v/ranuts?label=ranuts" alt="npm 上的 ranuts"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranview"><img src="https://img.shields.io/npm/v/@alixex/ranview?label=ranview" alt="npm 上的 @alixex/ranview"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranpress"><img src="https://img.shields.io/npm/v/@alixex/ranpress?label=ranpress" alt="npm 上的 @alixex/ranpress"></a>
   <a href="https://github.com/chaxus/ran/actions/workflows/ci.yml"><img src="https://github.com/chaxus/ran/actions/workflows/ci.yml/badge.svg" alt="CI 状态"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/chaxus/ran" alt="MIT 许可证"></a>
 </p>
@@ -52,13 +54,13 @@ ran 由三部分组成，每部分都能单独使用：**ranui** 是基于原生
 
 ## 包
 
-| 包                                          | 用来做什么                                                                                     |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [ranui](./packages/ranui/README.zh-CN.md)   | 用自定义元素构建表单、弹窗、表格、Markdown、播放器和 AI 对话界面，并提供主题和服务端渲染工具。 |
-| [ranuts](./packages/ranuts/README.zh-CN.md) | 处理字符串、颜色、时间、文件、存储和 DOM 的工具函数，以及 SSE 解析和流式响应的状态管理。       |
-| [Ran Design](./design/README.md)            | 关于构图、交互、动效和基于证据的验收的方法。以 agent 插件的形式发布，不依赖 ranui。            |
-
-ranui 的构建器和响应式层单独发布为 [@alixex/ranview](./packages/ranview/README.md)。
+| 包                                                | 用来做什么                                                                                                                         |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| [ranui](./packages/ranui/README.zh-CN.md)         | 用自定义元素构建表单、弹窗、表格、Markdown（含构建期 `ranui/markdown-static`）、播放器和 AI 对话界面，并提供主题和服务端渲染工具。 |
+| [ranuts](./packages/ranuts/README.zh-CN.md)       | 处理字符串、颜色、时间、文件、存储和 DOM 的工具函数，以及 SSE 解析和流式响应的状态管理。                                           |
+| [@alixex/ranview](./packages/ranview/README.md)   | 无框架 DOM / SVG 构建与细粒度信号响应式层，并提供零运行时静态序列化入口 `@alixex/ranview/static`。                                 |
+| [@alixex/ranpress](./packages/ranpress/README.md) | 驱动 [ran.chaxus.com](https://ran.chaxus.com/) 的纯机制静态站点生成器：frontmatter、marked + shiki、搜索索引、本地预览与构建校验。 |
+| [Ran Design](./design/README.md)                  | 关于构图、交互、动效和基于证据的验收的方法。以 agent 插件的形式发布，不依赖 ranui。                                                |
 
 ## 快速上手
 
