@@ -81,16 +81,30 @@ MUST be able to answer, without scrolling:
   The first paint already follows the reader's theme; nothing flashes light before going dark.
 - Nested corners use **inner radius = outer radius − inset**. When that leaves 2px or less, give the
   inner shape its own radius, or remove the inner box.
+- Popovers and dropdown menus are a **single hairline surface** (`padding: 4px`), never concentric
+  nested boxes: do not put a permanent grey pill fill behind the already-selected option inside a
+  bordered menu card. Mark the active option with full-contrast ink and a subtle check; reserve a
+  faint hover tint (~5% ink) exclusively for pointer hover and keyboard focus.
 
 ![A card with radius 16, an inset panel 8px inside it with radius 8, and a button 4px inside that with radius 4, their corner arcs sharing one centre; beside it, an inner panel that keeps radius 16 makes the band swell from 8px on the edges to about 11px at the corner](./assets/radius-nesting.svg)
 
 - Name the alignment spines, and put headings, rows, actions and empty states on them. Follow the
   left edges of the text blocks down the page: two or three positions, reused on purpose.
+- Single-row headers and toolbars align every item (brand, links, icon buttons) to one optical
+  centerline: give every control the same explicit flex height with `line-height: 1`, wrap text
+  labels in explicit `<span>` flex children, apply `text-box: trim-both cap alphabetic` where
+  supported, and use inline SVGs rather than fallback Unicode arrows (`↗`) so symbol fallback
+  metrics never pull one nav item off the baseline.
 
 ![Three vertical alignment spines through a page: navigation, content and nested form labels, with headings, rows, actions and the empty state all sitting on their declared spine](./assets/alignment-spines.svg)
 
 - Use few type sizes, far apart. Body text keeps a measure of about 45–75 characters and a leading of
   at least 1.5; text a reader needs is never below 12px. **(checked)**
+- Calibrate desktop reading scale to the typeface's actual x-height, not just nominal pixels:
+  long-form desktop prose reads comfortably at `18–20px` (data tables `≥ 15.5–16.5px`, sidebars/TOCs
+  `≥ 14.5–15.5px`). Small-x-height humanist or Garamond-proportioned Latin faces (e.g. `Ysabeau`)
+  need `+2px` optical compensation and `font-weight: 450` on desktop monitors (with
+  `font-synthesis: none` so static CJK faces stay crisp).
 - A heading has more space above it than below, so it binds to what it introduces. **(checked)**
   Headings wrap with `text-wrap: balance`, paragraphs with `text-wrap: pretty`.
 - The surfaces the browser draws still carry the design: text selection, the caret, focus rings,

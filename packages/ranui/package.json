@@ -208,6 +208,7 @@
     "doc:api": "tsx ./bin/generate-component-api.ts",
     "doc:api:check": "tsx ./bin/generate-component-api.ts --check",
     "doc:cem": "tsx ./bin/generate-cem.ts",
+    "doc:tokens": "tsx ./bin/generate-tokens-dtcg.ts",
     "doc:changelog": "tsx ./bin/generate-changelog-docs.ts",
     "doc:changelog:check": "tsx ./bin/generate-changelog-docs.ts --check",
     "check:attrs": "tsx ./bin/check-component-attrs.ts",
@@ -278,6 +279,8 @@
     "docs/COMPONENTS.md",
     "docs/COMPONENTS.json",
     "custom-elements.json",
+    "tokens.json",
+    "docs/TOKENS_QUICKREF.md",
     "docs/style-tokens-public.md",
     "AGENTS.md",
     "bin/check-component-attrs.ts"
@@ -516,6 +519,7 @@
       "import": "./dist/glass.js"
     },
     "./custom-elements.json": "./custom-elements.json",
+    "./tokens.json": "./tokens.json",
     "./auto": {
       "types": "./dist/auto.d.ts",
       "import": "./dist/auto.js"
