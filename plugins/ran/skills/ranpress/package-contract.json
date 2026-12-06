@@ -1,0 +1,8 @@
+{
+  "$comment": "Advisory only. Agents must resolve the host's installed @alixex/ranpress version and read its docs; this file records what the skill was authored against in the ran monorepo.",
+  "package": "@alixex/ranpress",
+  "authoredAgainst": "0.1.0",
+  "apiSource": "installed:README.md",
+  "bundledApi": false,
+  "rule": "Never claim an export that is absent from the host's installed package docs for that version."
+}

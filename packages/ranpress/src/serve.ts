@@ -17,10 +17,19 @@
  *   one markdown file does not take the server down with it.
  */
 import { createServer } from 'node:http';
-import type { IncomingMessage, Server, ServerResponse } from 'node:http';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import { existsSync, readFileSync, watch } from 'node:fs';
 import { join } from 'node:path';
 import { MIME, isExternal, mimeFor, readRedirects, resolveHost } from './host.ts';
+
+/**
+ * Minimal structural handle returned by `createPreviewServer` and `createDevServer`.
+ * Avoids leaking `node:http`'s `Server` type into consumers that do not install `@types/node`.
+ */
+export interface PreviewServer {
+  close(callback?: (err?: Error) => void): unknown;
+  address(): string | { port: number; address?: string; family?: string } | null;
+}
 
 export interface ServeOptions {
   distDir: string;
@@ -115,7 +124,7 @@ const respond =
  * Serve an existing `dist/` the way the host will. Nothing is built and nothing is
  * watched — run it after `build` to inspect the real output.
  */
-export const createPreviewServer = ({ distDir, port, notFoundFile = '404.html' }: ServeOptions): Server => {
+export const createPreviewServer = ({ distDir, port, notFoundFile = '404.html' }: ServeOptions): PreviewServer => {
   if (!existsSync(distDir)) {
     throw new Error(`preview: ${distDir} does not exist — run the build first.`);
   }
@@ -160,7 +169,7 @@ export const createDevServer = async ({
   watch: targets = [],
   label = 'dev',
   note = '',
-}: DevServerOptions): Promise<Server> => {
+}: DevServerOptions): Promise<PreviewServer> => {
   let building: Promise<unknown> | null = null;
   let pending: { reason: string; full: boolean } | null = null;
 

@@ -52,6 +52,19 @@ ran has three parts, each usable on its own: **ranui**, UI components built as n
 - **Themes, server rendering and types included.** Light and dark themes through design tokens, SSR helpers and TypeScript declarations ship with the package.
 - **Install only what you use.** Each package and each component has its own entry point.
 
+## Why ran vs React vs Solid
+
+For content sites, docs, dashboards, and framework-agnostic UI libraries, **ran** (`ranui` + `ranuts` + `@alixex/ranview` + `@alixex/ranpress`) trades a framework runtime for native browser standards:
+
+| Dimension | ran (`ranui` + `ranview` + `ranpress`) | React (Next.js / Vite) | Solid (SolidStart) |
+| --- | --- | --- | --- |
+| **Runtime overhead** | **0 kB** for static SSG pages (`@alixex/ranview/static`); per-element native Web Components only where interactive | ~45 kB+ gzip runtime (`react` + `react-dom`) + hydration cost | ~7 kB gzip fine-grained reactive runtime |
+| **First paint & hydration** | Instant static HTML + SVG + Declarative Shadow DOM; zero VDOM diffing | Full-tree hydration before interactive (unless RSC/islands) | Fast fine-grained hydration; still requires Solid compiler & runtime |
+| **Cross-framework reuse** | **Native `<r-*>` tags** — same component works in React, Vue, Svelte, Solid, or plain HTML with no adapters | React-only ecosystem | Solid-only ecosystem |
+| **Long-term maintainability** | Built on W3C Custom Elements, Shadow DOM, CSS variables, and plain TypeScript — zero major-version framework rewrites | Fast-moving ecosystem (Class → Hooks → RSC), frequent dependency churn | Leaner than React, smaller ecosystem and custom JSX compiler |
+| **AI coding agent friendliness** | Ships standard `custom-elements.json` (CEM 2.1), `COMPONENTS.json`, versioned `plugins/ran` skills (`design`, `ranui`, `ranuts`, `ranview`, `ranpress`), and `check-component-attrs.ts` verifier | Huge training corpus, but high boilerplate and version-drift hallucinations | Smaller LLM training corpus; reactive signal rules can trip agents |
+| **Best fit** | Static publications, documentation sites, design systems, AI chat widgets, multi-framework micro-frontends | Large single-stack SPAs with heavy client state and huge teams | High-frequency interactive SPAs wanting React-like DX with smaller bundles |
+
 ## Packages
 
 | Package                                           | What it is for                                                                                                                                |
@@ -86,7 +99,7 @@ ranui is in alpha and releases can include breaking changes, so pin an exact ver
 
 ## Use with a coding agent
 
-The **ran** plugin adds design, ranui and ranuts skills to Claude Code and Codex. It needs no MCP server or account.
+The **ran** plugin adds `design`, `ranui`, `ranuts`, `ranview` and `ranpress` skills to Claude Code and Codex, and `ranui` ships a standard `custom-elements.json` (CEM 2.1) for zero-config IDE and agent discovery. It needs no MCP server or account.
 
 ```sh
 claude plugin marketplace add chaxus/ran && claude plugin install ran@ran

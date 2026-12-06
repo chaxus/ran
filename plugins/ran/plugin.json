@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ran",
   "version": "2.0.0",
-  "description": "Design, build and verify products with portable design guidance and version-aware ranui and ranuts skills.",
+  "description": "Design, build and verify products with portable design guidance and version-aware ranui, ranuts, ranview and ranpress skills.",
   "author": {
     "name": "chaxus",
     "url": "https://github.com/chaxus/ran"

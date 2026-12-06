@@ -6,6 +6,7 @@
   "module": "dist/index.js",
   "type": "module",
   "types": "./dist/index.d.ts",
+  "customElements": "./custom-elements.json",
   "typesVersions": {
     "*": {
       "builder": [
@@ -203,6 +204,7 @@
     "doc:style:check": "tsx ./bin/generate-style-docs.ts --check",
     "doc:api": "tsx ./bin/generate-component-api.ts",
     "doc:api:check": "tsx ./bin/generate-component-api.ts --check",
+    "doc:cem": "tsx ./bin/generate-cem.ts",
     "doc:changelog": "tsx ./bin/generate-changelog-docs.ts",
     "doc:changelog:check": "tsx ./bin/generate-changelog-docs.ts --check",
     "check:attrs": "tsx ./bin/check-component-attrs.ts",
@@ -229,6 +231,7 @@
     "docs/CODING.md",
     "docs/COMPONENTS.md",
     "docs/COMPONENTS.json",
+    "custom-elements.json",
     "docs/style-tokens-public.md",
     "AGENTS.md",
     "bin/check-component-attrs.ts"
@@ -465,7 +468,8 @@
     "./glass": {
       "types": "./dist/components/glass/index.d.ts",
       "import": "./dist/glass.js"
-    }
+    },
+    "./custom-elements.json": "./custom-elements.json"
   },
   "devDependencies": {
     "@playwright/test": "catalog:",
