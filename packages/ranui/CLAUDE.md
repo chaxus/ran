@@ -66,10 +66,13 @@ packages/ranui/
 ├── index.ts              # Barrel exports + side-effect imports
 ├── theme.ts              # `ranui/theme` public entry (theming only, no components)
 ├── i18n.ts               # `ranui/i18n` public entry (i18n only, no components)
-├── vite.config.ts        # Build + dev server config
+├── vite.config.ts        # Build + dev server config (`dist/chunks/` component chunks vs `dist/pure/` tree-shakeable chunks)
+├── build/shiki-web.ts    # IIFE-only Shiki facade (omits WASM & duplicate `bundledLanguages`; `highlight.ts` loads `@shikijs/langs/*`)
 ├── vitest.config.ts      # Test config (jsdom, 80%+ coverage)
 └── base.less             # Shared LESS variables/mixins (auto-imported)
 ```
+
+> **Build output & `sideEffects` invariant**: `vite.config.ts` splits Rollup ESM chunks into `dist/chunks/` (modules touching `components/`, excluding `components/icon/builtin.ts`) and `dist/pure/` (pure utilities, icons, SSR, and lazy engine chunks like `dash.all.min`, `hls`, `mpegts`, `mermaid.core`). `package.json` `sideEffects` marks `./dist/chunks/**/*.js` and the 40 component entrypoints as side-effectful so `import 'ranui/button'` never gets tree-shaken, while keeping pure subpaths (`ranui/builder`, `ranui/icons`, `ranui/ssr`, `ranui/theme`, `ranui/i18n`, `ranui/markdown-static`) tree-shakeable. Any new component entry must be added to both `componentEntries` in `vite.config.ts` and `sideEffects` in `package.json`.
 
 ---
 

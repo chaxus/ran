@@ -6,7 +6,7 @@ import { DEV_SERVER } from '../../build/config';
 // Exercise the emitted ESM, not the source adapters or mocks. Actual media decoding
 // still depends on browser codecs/MSE and is outside this constructor/rendering smoke test.
 test('built lazy media and diagram engines execute in a browser', async ({ page }) => {
-  const dist = fileURLToPath(new URL('../../dist/', import.meta.url));
+  const dist = fileURLToPath(new URL('../../dist/pure/', import.meta.url));
   const files = await readdir(dist);
   const urls = ['dash.all.min', 'hls', 'mpegts', 'mermaid.core'].map((prefix) => {
     const matches = files.filter((file) => file.startsWith(`${prefix}-`) && file.endsWith('.js'));
