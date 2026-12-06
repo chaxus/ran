@@ -75,15 +75,15 @@ importers:
 
   packages/docs:
     dependencies:
+      '@alixex/ranpress':
+        specifier: workspace:*
+        version: link:../ranpress
       '@ranui/preview':
         specifier: 0.3.0
         version: 0.3.0
       minisearch:
         specifier: 7.2.0
         version: 7.2.0
-      ranpress:
-        specifier: workspace:*
-        version: link:../ranpress
       ranui:
         specifier: workspace:*
         version: link:../ranui

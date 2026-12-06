@@ -22,7 +22,7 @@
     "verify:packages": "node bin/verify-packages.ts",
     "verify:consumers": "pnpm -F ranuts verify:package && node bin/verify-package-consumers.ts",
     "verify:links": "node bin/verify-md-links.ts",
-    "publint": "pnpm exec publint packages/ranui && pnpm exec publint packages/ranuts && pnpm exec publint packages/ranview",
+    "publint": "pnpm exec publint packages/ranui && pnpm exec publint packages/ranuts && pnpm exec publint packages/ranview && pnpm exec publint packages/ranpress",
     "verify:agent-evals": "node --test --test-concurrency=1 plugins/ran/evals/*.test.ts",
     "verify:scripts": "node --test bin/test/*.test.ts",
     "release:check": "node bin/release.ts check",

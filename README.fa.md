@@ -11,6 +11,8 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/ranui"><img src="https://img.shields.io/npm/v/ranui?label=ranui" alt="ranui در npm"></a>
   <a href="https://www.npmjs.com/package/ranuts"><img src="https://img.shields.io/npm/v/ranuts?label=ranuts" alt="ranuts در npm"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranview"><img src="https://img.shields.io/npm/v/@alixex/ranview?label=ranview" alt="@alixex/ranview"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranpress"><img src="https://img.shields.io/npm/v/@alixex/ranpress?label=ranpress" alt="@alixex/ranpress"></a>
   <a href="https://github.com/chaxus/ran/actions/workflows/ci.yml"><img src="https://github.com/chaxus/ran/actions/workflows/ci.yml/badge.svg" alt="وضعیت CI"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/chaxus/ran" alt="مجوز MIT"></a>
 </p>
@@ -52,13 +54,13 @@ ran سه بخش دارد که هر کدام جداگانه قابل استفاد
 
 ## بسته‌ها
 
-| بسته                                     | کاربرد                                                                                                                                                             |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [ranui](./packages/ranui/README.fa.md)   | فرم‌ها، پنجره‌های گفت‌وگو، جدول‌ها، Markdown، پخش‌کننده‌های رسانه و نماهای گفت‌وگوی هوش مصنوعی به‌صورت عنصرهای سفارشی، همراه با پوسته‌ها و ابزارهای رندر سمت سرور. |
-| [ranuts](./packages/ranuts/README.fa.md) | ابزارهایی برای رشته، رنگ، زمان، فایل، ذخیره‌سازی و DOM، به‌علاوهٔ تحلیل SSE و وضعیت پاسخ‌های جریانی.                                                                |
-| [Ran Design](./design/README.md)         | روش‌هایی برای ترکیب‌بندی، تعامل، حرکت و بازبینی مبتنی بر شواهد. به شکل افزونهٔ عامل منتشر می‌شود و به ranui نیازی ندارد.                                            |
-
-لایهٔ سازنده و واکنش‌پذیری ranui جداگانه با نام [@alixex/ranview](./packages/ranview/README.md) منتشر می‌شود.
+| بسته                                              | کاربرد                                                                                                                                                             |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [ranui](./packages/ranui/README.fa.md)            | فرم‌ها، پنجره‌های گفت‌وگو، جدول‌ها، Markdown، پخش‌کننده‌های رسانه و نماهای گفت‌وگوی هوش مصنوعی به‌صورت عنصرهای سفارشی، همراه با پوسته‌ها و ابزارهای رندر سمت سرور. |
+| [ranuts](./packages/ranuts/README.fa.md)          | ابزارهایی برای رشته، رنگ، زمان، فایل، ذخیره‌سازی و DOM، به‌علاوهٔ تحلیل SSE و وضعیت پاسخ‌های جریانی.                                                                |
+| [@alixex/ranview](./packages/ranview/README.md)   | ساخت DOM و SVG بدون فریم‌ورک با سیگنال‌های دقیق و خروجی ایستا `@alixex/ranview/static`.                                                                            |
+| [@alixex/ranpress](./packages/ranpress/README.md) | مولد سایت ایستا پشت [ran.chaxus.com](https://ran.chaxus.com/): frontmatter، marked + shiki، جست‌وجو و اعتبارسنجی.                                                  |
+| [Ran Design](./design/README.md)                  | روش‌هایی برای ترکیب‌بندی، تعامل، حرکت و بازبینی مبتنی بر شواهد. به شکل افزونهٔ عامل منتشر می‌شود و به ranui نیازی ندارد.                                            |
 
 ## شروع سریع
 
