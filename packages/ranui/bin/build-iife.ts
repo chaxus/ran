@@ -27,7 +27,9 @@ import { componentEntries, singleFileResolve, viteConfig } from '../vite.config'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const OUT_DIR = path.resolve(ROOT, 'dist/iife');
+const OUT_DIR = process.env.RANUI_IIFE_OUT_DIR
+  ? path.resolve(process.env.RANUI_IIFE_OUT_DIR, 'iife')
+  : path.resolve(ROOT, '../ranui-cdn/dist/iife');
 
 const toGlobalName = (name: string): string => `ranui_${name.replace(/[^a-zA-Z0-9_$]/g, '_')}`;
 

@@ -1,5 +1,5 @@
 {
-  "installationBytes": 70000000,
+  "installationBytes": 40000000,
   "packages": {
     "ranuts": {
       "archiveBytes": 620000,
@@ -14,8 +14,8 @@
       "unpackedBytes": 500000
     },
     "ranui": {
-      "archiveBytes": 12000000,
-      "unpackedBytes": 42000000
+      "archiveBytes": 3200000,
+      "unpackedBytes": 12000000
     }
   }
 }

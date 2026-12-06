@@ -5,11 +5,12 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const collectorPath = resolve(here, '../bin/collect.ts');
+const builderPath = resolve(here, '../bin/build.ts');
 
-test('collector script exists and targets ranui IIFE artifacts', () => {
-  assert.equal(existsSync(collectorPath), true);
-  const src = readFileSync(collectorPath, 'utf8');
-  assert.ok(src.includes('index.iife.js'));
+test('CDN build script targets ranui IIFE bundles and licenses', () => {
+  assert.equal(existsSync(builderPath), true);
+  const src = readFileSync(builderPath, 'utf8');
+  assert.ok(src.includes('config.bundle.ts'));
+  assert.ok(src.includes('build-iife.ts'));
   assert.ok(src.includes('IIFE-LICENSES.md'));
 });
