@@ -52,6 +52,18 @@ ran は 3 つの部分からなり、それぞれ単独で使えます。**ranui
 - **テーマ、サーバーレンダリング、型を同梱。** デザイントークンによるライト・ダークテーマ、SSR 用ツール、TypeScript の型宣言がパッケージに含まれます。
 - **使うものだけインストール。** パッケージごと、コンポーネントごとに独立したエントリーがあります。
 
+## ran vs React vs Solid
+
+コンテンツサイト、ドキュメント、フレームワーク非依存の UI ライブラリ向けに、**ran**（`ranui` + `ranuts` + `@alixex/ranview` + `@alixex/ranpress`）はフレームワークランタイムをブラウザ標準に置き換えます：
+
+| 比較項目 | ran（`ranui` + `ranview` + `ranpress`） | React（Next.js / Vite） | Solid（SolidStart） |
+| --- | --- | --- | --- |
+| **ランタイム容量** | 静的 SSG は **0 kB**（`@alixex/ranview/static`）；必要な箇所だけネイティブ Web Components を読み込み | ~45 kB+ gzip ランタイム + ハイドレーション | ~7 kB gzip 細粒度リアクティブランタイム |
+| **初期描画** | 静的 HTML + SVG + 宣言的 Shadow DOM、VDOM 差分なし | 全体ハイドレーションが必要 | 高速だが専用コンパイラ・ランタイムが必要 |
+| **クロスフレームワーク** | **ネイティブ `<r-*>` タグ**で React / Vue / Svelte / Solid / 素の HTML すべてで動作 | React 専用 | Solid 専用 |
+| **長期保守性** | W3C Custom Elements + CSS 変数 + TypeScript のみ | 大規模な世代交代が多い | 軽量だがエコシステムは小規模 |
+| **AI エージェント対応** | 標準 `custom-elements.json`（CEM 2.1）、`COMPONENTS.json`、`plugins/ran`（5 スキル）、属性検証ツールを同梱 | 学習データは豊富だがバージョン差による幻覚が多い | 学習データが比較的少ない |
+
 ## パッケージ
 
 | パッケージ                                        | 用途                                                                                                                                        |

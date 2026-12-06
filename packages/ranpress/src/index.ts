@@ -23,7 +23,10 @@ export { verifyDist, verifyOrExit } from './verify.ts';
 export type { VerifyOptions, Failure } from './verify.ts';
 
 export { createDevServer, createPreviewServer } from './serve.ts';
-export type { DevServerOptions, ServeOptions, WatchTarget } from './serve.ts';
+export type { DevServerOptions, PreviewServer, ServeOptions, WatchTarget } from './serve.ts';
+
+export { createBuildCache } from './cache.ts';
+export type { BuildCache, CacheStats } from './cache.ts';
 
 export {
   resolveHost,

@@ -1,0 +1,5164 @@
+{
+  "schemaVersion": "2.1.0",
+  "readme": "README.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "components/attachments/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RAttachmentsElement",
+          "tagName": "r-attachments",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "accept",
+              "type": {
+                "text": "string"
+              },
+              "description": "Comma-separated types or extensions, in the form `<input accept>` takes."
+            },
+            {
+              "kind": "field",
+              "name": "attachments",
+              "type": {
+                "text": "readonly Attachment[]"
+              },
+              "description": "The staged files, in the order they arrived."
+            },
+            {
+              "kind": "field",
+              "name": "files",
+              "type": {
+                "text": "File[]"
+              },
+              "description": "Just the files, for building a request body."
+            },
+            {
+              "kind": "field",
+              "name": "maxCount",
+              "type": {
+                "text": "number"
+              },
+              "description": "Most files that may be staged at once; unlimited when unset."
+            },
+            {
+              "kind": "field",
+              "name": "maxSize",
+              "type": {
+                "text": "number"
+              },
+              "description": "Largest file accepted, in bytes."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "attachmentrejected",
+              "type": {
+                "text": "CustomEvent<{ file: unknown; reason: unknown }>"
+              }
+            },
+            {
+              "name": "attachmentschange",
+              "type": {
+                "text": "CustomEvent<{ attachments: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-attachments",
+          "declaration": {
+            "name": "RAttachmentsElement",
+            "module": "components/attachments/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/button/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RButtonElement",
+          "tagName": "r-button",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "aria-label"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean | string"
+              },
+              "description": "Blocks clicks and keyboard activation and removes the button from the tab order. Off by default; `disabled=\"false\"` counts as enabled."
+            },
+            {
+              "name": "effect",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the click ripple is drawn. On by default; opt out with `effect=\"false\"`."
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of an `<r-icon>` drawn before the label, for example `'search'`. No icon when empty."
+            },
+            {
+              "name": "iconSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon size passed to the inner `<r-icon>`. Defaults to about 1.15× the button's font size; set it only when the icon needs a fixed size."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "surface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for this control (`glass` | `solid`). Paint is CSS-only via"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visual variant: `''` (default) | `'primary'` (monochrome) | `'warning'` | `'text'`. Drives the `:host([type=...])` styles."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean | string"
+              },
+              "description": "Blocks clicks and keyboard activation and removes the button from the tab order. Off by default; `disabled=\"false\"` counts as enabled."
+            },
+            {
+              "kind": "field",
+              "name": "effect",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the click ripple is drawn. On by default; opt out with `effect=\"false\"`."
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of an `<r-icon>` drawn before the label, for example `'search'`. No icon when empty."
+            },
+            {
+              "kind": "field",
+              "name": "iconSize",
+              "type": {
+                "text": "string"
+              },
+              "description": "Icon size passed to the inner `<r-icon>`. Defaults to about 1.15× the button's font size; set it only when the icon needs a fixed size."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "surface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for this control (`glass` | `solid`). Paint is CSS-only via"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visual variant: `''` (default) | `'primary'` (monochrome) | `'warning'` | `'text'`. Drives the `:host([type=...])` styles."
+            }
+          ],
+          "cssParts": [
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-button",
+          "declaration": {
+            "name": "RButtonElement",
+            "module": "components/button/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/card/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RCardElement",
+          "tagName": "r-card",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Secondary text shown under the heading. Empty by default; the header is hidden when the heading, description and `extra` slot are all empty."
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Heading text."
+            },
+            {
+              "name": "hoverable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Interactive card (Geist): hover darkens the border one step. Purely presentational — gate it to cards that are actually clickable."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "surface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for this control (`glass` | `solid`). Paint is CSS-only via"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Secondary text shown under the heading. Empty by default; the header is hidden when the heading, description and `extra` slot are all empty."
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Heading text."
+            },
+            {
+              "kind": "field",
+              "name": "hoverable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Interactive card (Geist): hover darkens the border one step. Purely presentational — gate it to cards that are actually clickable."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "surface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for this control (`glass` | `solid`). Paint is CSS-only via"
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-card",
+          "declaration": {
+            "name": "RCardElement",
+            "module": "components/card/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/checkbox/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RCheckboxElement",
+          "tagName": "r-checkbox",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ checked: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-checkbox",
+          "declaration": {
+            "name": "RCheckboxElement",
+            "module": "components/checkbox/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/colorpicker/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RColorpickerElement",
+          "tagName": "r-colorpicker",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "alpha-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the opacity slider."
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks opening the picker and emitting `change`, and removes the swatch from the tab order. Off by default; `disabled=\"false\"` counts as enabled."
+            },
+            {
+              "name": "hue-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the hue slider."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the swatch that opens the picker. Defaults to `'Choose color'`."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected colour as `#rrggbb` (or `#rgb`), `rgb(...)` or `rgba(...)`; picking a colour writes a hex value, or `rgba(...)` when opacity is below 1. Unparseable values are ignored. Empty until set; the swatch starts white."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "alphaLabel",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the opacity slider."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks opening the picker and emitting `change`, and removes the swatch from the tab order. Off by default; `disabled=\"false\"` counts as enabled."
+            },
+            {
+              "kind": "field",
+              "name": "hueLabel",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the hue slider."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of the swatch that opens the picker. Defaults to `'Choose color'`."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Selected colour as `#rrggbb` (or `#rgb`), `rgb(...)` or `rgba(...)`; picking a colour writes a hex value, or `rgba(...)` when opacity is below 1. Unparseable values are ignored. Empty until set; the swatch starts white."
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-colorpicker",
+          "declaration": {
+            "name": "RColorpickerElement",
+            "module": "components/colorpicker/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/popover/content/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RContentElement",
+          "tagName": "r-content",
+          "customElement": true,
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-content",
+          "declaration": {
+            "name": "RContentElement",
+            "module": "components/popover/content/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/conversation/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RConversationElement",
+          "tagName": "r-conversation",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "empty",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown while the projection has produced no rows."
+            },
+            {
+              "name": "follow",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether new content is followed until the reader scrolls away from the floor."
+            },
+            {
+              "name": "loading-older",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a page is in flight; the affordance stays visible and goes inert."
+            },
+            {
+              "name": "older",
+              "type": {
+                "text": "string"
+              },
+              "description": "Label for the paging affordance above the first row. Empty hides it."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "empty",
+              "type": {
+                "text": "string"
+              },
+              "description": "Text shown while the projection has produced no rows."
+            },
+            {
+              "kind": "field",
+              "name": "follow",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether new content is followed until the reader scrolls away from the floor."
+            },
+            {
+              "kind": "field",
+              "name": "loadingOlder",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a page is in flight; the affordance stays visible and goes inert."
+            },
+            {
+              "kind": "field",
+              "name": "older",
+              "type": {
+                "text": "string"
+              },
+              "description": "Label for the paging affordance above the first row. Empty hides it."
+            },
+            {
+              "kind": "field",
+              "name": "pinned",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the view is currently following new content."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "olderrequest",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "pinnedchange",
+              "type": {
+                "text": "CustomEvent<{ pinned: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-conversation",
+          "declaration": {
+            "name": "RConversationElement",
+            "module": "components/conversation/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/disclosure-row/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RDisclosureRowElement",
+          "tagName": "r-disclosure-row",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the work this row stands for is still running."
+            },
+            {
+              "name": "expandable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the row has a body worth opening."
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "The fixed-width left half of the line."
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Groups rows so that opening one closes the rest."
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the body is shown."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "summary",
+              "type": {
+                "text": "string"
+              },
+              "description": "The truncating right half. Empty drops the separator with it."
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "string"
+              },
+              "description": "`error` colours the summary; anything else is the ordinary tone."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the work this row stands for is still running."
+            },
+            {
+              "kind": "field",
+              "name": "expandable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the row has a body worth opening."
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "The fixed-width left half of the line."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Groups rows so that opening one closes the rest."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the body is shown."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "summary",
+              "type": {
+                "text": "string"
+              },
+              "description": "The truncating right half. Empty drops the separator with it."
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "string"
+              },
+              "description": "`error` colours the summary; anything else is the ordinary tone."
+            }
+          ],
+          "events": [
+            {
+              "name": "disclosurebeforetoggle",
+              "type": {
+                "text": "CustomEvent<{ open: unknown }>"
+              }
+            },
+            {
+              "name": "disclosuretoggle",
+              "type": {
+                "text": "CustomEvent<{ open: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-disclosure-row",
+          "declaration": {
+            "name": "RDisclosureRowElement",
+            "module": "components/disclosure-row/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/dropdown/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RDropdownElement",
+          "tagName": "r-dropdown",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "arrow",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "surface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for this panel (`glass` | `solid`). Paint is CSS-only via"
+            },
+            {
+              "name": "transit",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "arrow",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "surface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for this panel (`glass` | `solid`). Paint is CSS-only via"
+            },
+            {
+              "kind": "field",
+              "name": "transit",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "cssParts": [
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-dropdown",
+          "declaration": {
+            "name": "RDropdownElement",
+            "module": "components/dropdown/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/select/dropdown-item/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RDropdownItemElement",
+          "tagName": "r-dropdown-item",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "active",
+              "type": {
+                "text": "string"
+              },
+              "description": "The transient cursor that pointer hover and arrow keys move; r-select sets it. It shares the hover fill and carries no selection meaning."
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the committed choice with a check mark. Unlike `active` (the transient cursor), it stays put while the cursor moves."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "title",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "string"
+              },
+              "description": "The transient cursor that pointer hover and arrow keys move; r-select sets it. It shares the hover fill and carries no selection meaning."
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Marks the committed choice with a check mark. Unlike `active` (the transient cursor), it stays put while the cursor moves."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "title",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-dropdown-item",
+          "declaration": {
+            "name": "RDropdownItemElement",
+            "module": "components/select/dropdown-item/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/fan-gallery/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RFanGalleryElement",
+          "tagName": "r-fan-gallery",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "spread",
+              "type": {
+                "text": "string"
+              },
+              "description": "Angle in degrees between the first and last child once open. Defaults to `24`; `0` lines them up."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "spread",
+              "type": {
+                "text": "string"
+              },
+              "description": "Angle in degrees between the first and last child once open. Defaults to `24`; `0` lines them up."
+            }
+          ],
+          "cssParts": [
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-fan-gallery",
+          "declaration": {
+            "name": "RFanGalleryElement",
+            "module": "components/fan-gallery/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/glass/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RGlassElement",
+          "tagName": "r-glass",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "backdrop",
+              "type": {
+                "text": "string"
+              },
+              "description": "An `<img>` or `<video>` to refract with the WebGL path: a selector, resolved in the host's"
+            },
+            {
+              "name": "bevel",
+              "type": {
+                "text": "string"
+              },
+              "description": "Width of the curved edge band that bends light, in px."
+            },
+            {
+              "name": "blur"
+            },
+            {
+              "name": "dispersion",
+              "type": {
+                "text": "string"
+              },
+              "description": "How far the colors split at the edge, as a percentage of `displace`. `0` keeps them together."
+            },
+            {
+              "name": "displace",
+              "type": {
+                "text": "string"
+              },
+              "description": "How far the edge pulls the backdrop inward, in px. `0` is a flat pane."
+            },
+            {
+              "name": "interactive",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hover lift + press-scale feedback, for clickable glass. Also makes the host"
+            },
+            {
+              "name": "material",
+              "type": {
+                "text": "string"
+              },
+              "description": "A preset for every optical value: `regular` (default), `thin`, `thick` or `clear`."
+            },
+            {
+              "name": "radius",
+              "type": {
+                "text": "string"
+              },
+              "description": "Corner radius, in px."
+            },
+            {
+              "name": "rim",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opt-in GPU specular rim: an outer and an inner wall line, lit by a key light from the"
+            },
+            {
+              "name": "saturate",
+              "type": {
+                "text": "string"
+              },
+              "description": "Backdrop saturation, as a percentage number (e.g. `180`)."
+            },
+            {
+              "name": "specular",
+              "type": {
+                "text": "string"
+              },
+              "description": "Strength of the highlights, as a percentage (`100` is the material's normal light)."
+            },
+            {
+              "name": "tint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Glass fill tint (any CSS background value)."
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "string"
+              },
+              "description": "What sits behind the glass: `dark` (default) lights the edge, `light` shades it, because a"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "backdrop",
+              "type": {
+                "text": "string"
+              },
+              "description": "An `<img>` or `<video>` to refract with the WebGL path: a selector, resolved in the host's"
+            },
+            {
+              "kind": "field",
+              "name": "bevel",
+              "type": {
+                "text": "string"
+              },
+              "description": "Width of the curved edge band that bends light, in px."
+            },
+            {
+              "kind": "field",
+              "name": "dispersion",
+              "type": {
+                "text": "string"
+              },
+              "description": "How far the colors split at the edge, as a percentage of `displace`. `0` keeps them together."
+            },
+            {
+              "kind": "field",
+              "name": "displace",
+              "type": {
+                "text": "string"
+              },
+              "description": "How far the edge pulls the backdrop inward, in px. `0` is a flat pane."
+            },
+            {
+              "kind": "field",
+              "name": "interactive",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hover lift + press-scale feedback, for clickable glass. Also makes the host"
+            },
+            {
+              "kind": "field",
+              "name": "material",
+              "type": {
+                "text": "string"
+              },
+              "description": "A preset for every optical value: `regular` (default), `thin`, `thick` or `clear`."
+            },
+            {
+              "kind": "field",
+              "name": "optics",
+              "type": {
+                "text": "GlassOptics"
+              },
+              "description": "The material's values with any attribute override applied."
+            },
+            {
+              "kind": "field",
+              "name": "radius",
+              "type": {
+                "text": "string"
+              },
+              "description": "Corner radius, in px."
+            },
+            {
+              "kind": "field",
+              "name": "rim",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opt-in GPU specular rim: an outer and an inner wall line, lit by a key light from the"
+            },
+            {
+              "kind": "field",
+              "name": "saturate",
+              "type": {
+                "text": "string"
+              },
+              "description": "Backdrop saturation, as a percentage number (e.g. `180`)."
+            },
+            {
+              "kind": "field",
+              "name": "sheen",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Animated specular sweep across the surface."
+            },
+            {
+              "kind": "field",
+              "name": "specular",
+              "type": {
+                "text": "string"
+              },
+              "description": "Strength of the highlights, as a percentage (`100` is the material's normal light)."
+            },
+            {
+              "kind": "field",
+              "name": "tint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Glass fill tint (any CSS background value)."
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "string"
+              },
+              "description": "What sits behind the glass: `dark` (default) lights the edge, `light` shades it, because a"
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-glass",
+          "declaration": {
+            "name": "RGlassElement",
+            "module": "components/glass/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/icon/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RIconElement",
+          "tagName": "r-icon",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "aria-label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "spin",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "ariaLabel",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "spin",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "ranui-icon-registered",
+              "type": {
+                "text": "CustomEvent<{ name: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-icon",
+          "declaration": {
+            "name": "RIconElement",
+            "module": "components/icon/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/image/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RImgElement",
+          "tagName": "r-img",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "alt",
+              "description": "Alternative text forwarded to the inner `<img>`. Defaults to `''` (empty),"
+            },
+            {
+              "name": "fallback",
+              "description": "Image shown when `src` fails. Empty by default: a failed image then shows a theme-aware placeholder that fills the box."
+            },
+            {
+              "name": "sheet"
+            },
+            {
+              "name": "src"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "alt",
+              "description": "Alternative text forwarded to the inner `<img>`. Defaults to `''` (empty),"
+            },
+            {
+              "kind": "field",
+              "name": "fallback",
+              "description": "Image shown when `src` fails. Empty by default: a failed image then shows a theme-aware placeholder that fills the box."
+            },
+            {
+              "kind": "field",
+              "name": "sheet"
+            }
+          ],
+          "cssParts": [
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-img",
+          "declaration": {
+            "name": "RImgElement",
+            "module": "components/image/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/input/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RInputElement",
+          "tagName": "r-input",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks typing and focus, greys the field out and leaves it out of form validation. Off by default; `disabled=\"false\"` counts as enabled."
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of an `r-icon` shown before the text, for example `search`. No icon when unset."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Caption rendered above the field and linked to the inner input, so it is the field's accessible name and clicking it focuses the input. No caption when unset."
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Highest accepted number. Applies only when `type` is `'number'`; larger values fail form validation."
+            },
+            {
+              "name": "message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Helper or validation text shown below the field and linked to it with `aria-describedby`. Nothing is rendered when empty."
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Lowest accepted number. Applies only when `type` is `'number'`; smaller values fail form validation."
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key under which the value is submitted with the owning form."
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Hint text shown inside the field while it is empty."
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes an empty value fail native form validation (`checkValidity()`, `:invalid`) and sets `aria-required`. Off by default; setting the property to `false` or `'false'` removes it."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "string"
+              },
+              "description": "Validation state: `'error'` | `'warning'`. Colours the border and label and adds a status icon; pair it with `message` so the state is not shown by colour alone. Empty (neutral) by default."
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "string"
+              },
+              "description": "Granularity of accepted numbers, forwarded to the native input. Applies only when `type` is `'number'`; off-step values fail form validation."
+            },
+            {
+              "name": "surface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for this control (`glass` | `solid`). Paint is CSS-only via"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "Native input type forwarded to the inner `<input>`, such as `text`, `password` or `number`; `number` enables `min`, `max` and `step`. Behaves as `text` when unset."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current text of the field. Updates on every keystroke and is submitted with the owning form under `name`. Empty by default."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks typing and focus, greys the field out and leaves it out of form validation. Off by default; `disabled=\"false\"` counts as enabled."
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of an `r-icon` shown before the text, for example `search`. No icon when unset."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Caption rendered above the field and linked to the inner input, so it is the field's accessible name and clicking it focuses the input. No caption when unset."
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "Highest accepted number. Applies only when `type` is `'number'`; larger values fail form validation."
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "type": {
+                "text": "string"
+              },
+              "description": "Helper or validation text shown below the field and linked to it with `aria-describedby`. Nothing is rendered when empty."
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "Lowest accepted number. Applies only when `type` is `'number'`; smaller values fail form validation."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key under which the value is submitted with the owning form."
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Hint text shown inside the field while it is empty."
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes an empty value fail native form validation (`checkValidity()`, `:invalid`) and sets `aria-required`. Off by default; setting the property to `false` or `'false'` removes it."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "string"
+              },
+              "description": "Validation state: `'error'` | `'warning'`. Colours the border and label and adds a status icon; pair it with `message` so the state is not shown by colour alone. Empty (neutral) by default."
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "string"
+              },
+              "description": "Granularity of accepted numbers, forwarded to the native input. Applies only when `type` is `'number'`; off-step values fail form validation."
+            },
+            {
+              "kind": "field",
+              "name": "surface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for this control (`glass` | `solid`). Paint is CSS-only via"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "Native input type forwarded to the inner `<input>`, such as `text`, `password` or `number`; `number` enables `min`, `max` and `step`. Behaves as `text` when unset."
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The browser's message for the current constraint error; empty while the field is valid."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState | undefined"
+              },
+              "description": "Native `ValidityState` of the field, for reading constraint errors from script. `undefined` where ElementInternals is unavailable."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current text of the field. Updates on every keystroke and is submitted with the owning form under `name`. Empty by default."
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: unknown }>"
+              }
+            },
+            {
+              "name": "input",
+              "type": {
+                "text": "CustomEvent<{ value: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-input",
+          "declaration": {
+            "name": "RInputElement",
+            "module": "components/input/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/link/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RLinkElement",
+          "tagName": "r-link",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "replace",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "replace",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "ran-navigate",
+              "type": {
+                "text": "CustomEvent<{ path: unknown; replace: unknown }>"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-link",
+          "declaration": {
+            "name": "RLinkElement",
+            "module": "components/link/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/loading/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RLoadingElement",
+          "tagName": "r-loading",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name announced by the `status` role. Defaults to \"Loading\"; set it to say what is loading."
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "'double-bounce' | 'rotate' | 'stretch' | 'cube' | 'dot' | 'triple-bounce' | 'scale-out' | 'circle' | 'circle-line' | 'square' | 'pulse' | 'solar' | 'cube-fold' | 'circle-fold' | 'cube-grid' | 'circle-turn' | 'circle-rotate' | 'circle-spin' | 'dot-bar' | 'dot-circle' | 'line' | 'dot-pulse' | 'line-scale' | 'text' | 'cube-dim' | 'dot-line' | 'arc' | 'drop' | 'pacman'"
+              }
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name announced by the `status` role. Defaults to \"Loading\"; set it to say what is loading."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "'double-bounce' | 'rotate' | 'stretch' | 'cube' | 'dot' | 'triple-bounce' | 'scale-out' | 'circle' | 'circle-line' | 'square' | 'pulse' | 'solar' | 'cube-fold' | 'circle-fold' | 'cube-grid' | 'circle-turn' | 'circle-rotate' | 'circle-spin' | 'dot-bar' | 'dot-circle' | 'line' | 'dot-pulse' | 'line-scale' | 'text' | 'cube-dim' | 'dot-line' | 'arc' | 'drop' | 'pacman'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-loading",
+          "declaration": {
+            "name": "RLoadingElement",
+            "module": "components/loading/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/markdown/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RMarkdownElement",
+          "tagName": "r-markdown",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "caret",
+              "type": {
+                "text": "string"
+              },
+              "description": "Shows a blinking caret after the last block while text streams in; remove it when the answer is complete. Any value draws a block caret; `'circle'` draws a dot."
+            },
+            {
+              "name": "content",
+              "type": {
+                "text": "string"
+              },
+              "description": "Markdown source. Resolution order: the `content` property (set via JS, not reflected), the `content` attribute, then the element's text content."
+            },
+            {
+              "name": "copy"
+            },
+            {
+              "name": "download"
+            },
+            {
+              "name": "highlight",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Shiki syntax highlighting for code blocks; off when the attribute is absent. `\"\"` → github-light/github-dark; `\"a\"` → both; `\"a b\"` → light / dark theme."
+            },
+            {
+              "name": "inline-math",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Treats `$…$` as inline math. Off by default because `$` often means currency; `\\(…\\)` always works. Reflects the `inline-math` attribute."
+            },
+            {
+              "name": "label-copy-error"
+            },
+            {
+              "name": "line-numbers",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows line numbers in code blocks. Reflects the `line-numbers` attribute; off by default."
+            },
+            {
+              "name": "link-target",
+              "type": {
+                "text": "string"
+              },
+              "description": "`target` for rendered links, set with `rel=\"noopener noreferrer\"`. Defaults to `'_blank'`; use `'_self'` to open links in place. In-page `#` links are left alone."
+            },
+            {
+              "name": "mode",
+              "type": {
+                "text": "string"
+              },
+              "description": "Parsing mode: `'streaming'` | `'static'`. Default `'streaming'` repairs half-written syntax and re-renders only changed blocks; use `'static'` for finished text."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "theme",
+              "type": {
+                "text": "string"
+              },
+              "description": "Colour scheme: `'auto'` | `'light'` | `'dark'`. Default `'auto'` follows the document theme; embedded Mermaid diagrams use the same value."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "caret",
+              "type": {
+                "text": "string"
+              },
+              "description": "Shows a blinking caret after the last block while text streams in; remove it when the answer is complete. Any value draws a block caret; `'circle'` draws a dot."
+            },
+            {
+              "kind": "field",
+              "name": "content",
+              "type": {
+                "text": "string"
+              },
+              "description": "Markdown source. Resolution order: the `content` property (set via JS, not reflected), the `content` attribute, then the element's text content."
+            },
+            {
+              "kind": "field",
+              "name": "copyable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds a copy button to each code block header. Reflects the `copy` attribute; off by default."
+            },
+            {
+              "kind": "field",
+              "name": "downloadable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Adds a download button to each code block header that saves the code as a file. Reflects the `download` attribute; off by default."
+            },
+            {
+              "kind": "field",
+              "name": "highlight",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Shiki syntax highlighting for code blocks; off when the attribute is absent. `\"\"` → github-light/github-dark; `\"a\"` → both; `\"a b\"` → light / dark theme."
+            },
+            {
+              "kind": "field",
+              "name": "inlineMath",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Treats `$…$` as inline math. Off by default because `$` often means currency; `\\(…\\)` always works. Reflects the `inline-math` attribute."
+            },
+            {
+              "kind": "field",
+              "name": "lineNumbers",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows line numbers in code blocks. Reflects the `line-numbers` attribute; off by default."
+            },
+            {
+              "kind": "field",
+              "name": "linkTarget",
+              "type": {
+                "text": "string"
+              },
+              "description": "`target` for rendered links, set with `rel=\"noopener noreferrer\"`. Defaults to `'_blank'`; use `'_self'` to open links in place. In-page `#` links are left alone."
+            },
+            {
+              "kind": "field",
+              "name": "mode",
+              "type": {
+                "text": "string"
+              },
+              "description": "Parsing mode: `'streaming'` | `'static'`. Default `'streaming'` repairs half-written syntax and re-renders only changed blocks; use `'static'` for finished text."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "theme",
+              "type": {
+                "text": "string"
+              },
+              "description": "Colour scheme: `'auto'` | `'light'` | `'dark'`. Default `'auto'` follows the document theme; embedded Mermaid diagrams use the same value."
+            }
+          ],
+          "events": [
+            {
+              "name": "copied",
+              "type": {
+                "text": "CustomEvent<{ code: unknown; kind: unknown; language: unknown }>"
+              }
+            },
+            {
+              "name": "download",
+              "type": {
+                "text": "CustomEvent<{ filename: unknown; kind: unknown; language: unknown }>"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "CustomEvent<{ message: unknown }>"
+              }
+            },
+            {
+              "name": "render",
+              "type": {
+                "text": "CustomEvent<{ blocks: unknown; changed: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-markdown",
+          "declaration": {
+            "name": "RMarkdownElement",
+            "module": "components/markdown/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/math/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RMathElement",
+          "tagName": "r-math",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "copy"
+            },
+            {
+              "name": "display",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "download"
+            },
+            {
+              "name": "font",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "latex",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "macros",
+              "type": {
+                "text": "Record<string, string> | undefined"
+              }
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "wrap",
+              "type": {
+                "text": "'none' | 'tex' | '=' | undefined"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "copyable",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "copyTarget",
+              "type": {
+                "text": "'source' | 'mathml'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "display",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "downloadable",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "font",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "latex",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "macros",
+              "type": {
+                "text": "Record<string, string> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "wrap",
+              "type": {
+                "text": "'none' | 'tex' | '=' | undefined"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "copied",
+              "type": {
+                "text": "CustomEvent<{ kind: unknown }>"
+              }
+            },
+            {
+              "name": "download",
+              "type": {
+                "text": "CustomEvent<{ format: unknown }>"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "CustomEvent<{ message: unknown }>"
+              }
+            },
+            {
+              "name": "render",
+              "type": {
+                "text": "CustomEvent<{ ok: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-math",
+          "declaration": {
+            "name": "RMathElement",
+            "module": "components/math/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/menubar/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RMenubarElement",
+          "tagName": "r-menubar",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shared viewport morph + content slide duration in milliseconds."
+            },
+            {
+              "name": "leave-delay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds before close after the pointer leaves the bar and viewport."
+            },
+            {
+              "name": "panel-selector",
+              "type": {
+                "text": "string"
+              },
+              "description": "Native panels harvested into the shared viewport. Defaults to `r-dropdown.ran-chrome-menu`."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS injected into the component's shadow DOM."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "description": "Shared viewport morph + content slide duration in milliseconds."
+            },
+            {
+              "kind": "field",
+              "name": "leaveDelay",
+              "type": {
+                "text": "number"
+              },
+              "description": "Milliseconds before close after the pointer leaves the bar and viewport."
+            },
+            {
+              "kind": "field",
+              "name": "panelSelector",
+              "type": {
+                "text": "string"
+              },
+              "description": "Native panels harvested into the shared viewport. Defaults to `r-dropdown.ran-chrome-menu`."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              },
+              "description": "CSS injected into the component's shadow DOM."
+            }
+          ],
+          "cssParts": [
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-menubar",
+          "declaration": {
+            "name": "RMenubarElement",
+            "module": "components/menubar/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/mermaid/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RMermaidElement",
+          "tagName": "r-mermaid",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "code",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "copy"
+            },
+            {
+              "name": "download"
+            },
+            {
+              "name": "fullscreen"
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "theme",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "code",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "copyable",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "downloadable",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fullscreenable",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "theme",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "copied",
+              "type": {
+                "text": "CustomEvent<{ kind: unknown }>"
+              }
+            },
+            {
+              "name": "download",
+              "type": {
+                "text": "CustomEvent<{ format: unknown }>"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "CustomEvent<{ message: unknown }>"
+              }
+            },
+            {
+              "name": "fullscreenchange",
+              "type": {
+                "text": "CustomEvent<{ open: unknown }>"
+              }
+            },
+            {
+              "name": "render",
+              "type": {
+                "text": "CustomEvent<{ ok: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-mermaid",
+          "declaration": {
+            "name": "RMermaidElement",
+            "module": "components/mermaid/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/message/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RMessageElement",
+          "tagName": "r-message",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "content",
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "surface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for this toast (`glass` | `solid`). Paint is CSS-only via"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string | null"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "content",
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "surface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for this toast (`glass` | `solid`). Paint is CSS-only via"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "string | null"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-message",
+          "declaration": {
+            "name": "RMessageElement",
+            "module": "components/message/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/modal/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RModalElement",
+          "tagName": "r-modal",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "autoFocus",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Moves focus to the first focusable element in the dialog (or the dialog itself) when it opens. On by default; turn off with `autoFocus=\"false\"`."
+            },
+            {
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the close button in the corner. On by default; turn off with `closable=\"false\"` when the dialog must be closed by its own actions."
+            },
+            {
+              "name": "closeOnEsc",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Closes the topmost dialog when Escape is pressed. On by default; turn off with `closeOnEsc=\"false\"`."
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Heading text shown in the title bar; falls back to `Modal` when empty."
+            },
+            {
+              "name": "hide-header",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Headerless mode for content-only dialogs such as image lightboxes: drops the title bar and keeps only a floating close button when `closable`. Off by default."
+            },
+            {
+              "name": "lockScroll",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the page behind from scrolling while the dialog is open. On by default; turn off with `lockScroll=\"false\"`."
+            },
+            {
+              "name": "maskClosable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Closes the dialog when the backdrop outside it is clicked. On by default; turn off with `maskClosable=\"false\"` for forms that must not be dismissed by a stray click."
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the dialog when set and closes it when removed. Off by default; `open=\"false\"` counts as closed."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "surface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for this dialog (`glass` | `solid`). Paint is CSS-only via"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "autoFocus",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Moves focus to the first focusable element in the dialog (or the dialog itself) when it opens. On by default; turn off with `autoFocus=\"false\"`."
+            },
+            {
+              "kind": "field",
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the close button in the corner. On by default; turn off with `closable=\"false\"` when the dialog must be closed by its own actions."
+            },
+            {
+              "kind": "field",
+              "name": "closeOnEsc",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Closes the topmost dialog when Escape is pressed. On by default; turn off with `closeOnEsc=\"false\"`."
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "Heading text shown in the title bar; falls back to `Modal` when empty."
+            },
+            {
+              "kind": "field",
+              "name": "hideHeader",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Headerless mode for content-only dialogs such as image lightboxes: drops the title bar and keeps only a floating close button when `closable`. Off by default."
+            },
+            {
+              "kind": "field",
+              "name": "lockScroll",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Stops the page behind from scrolling while the dialog is open. On by default; turn off with `lockScroll=\"false\"`."
+            },
+            {
+              "kind": "field",
+              "name": "maskClosable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Closes the dialog when the backdrop outside it is clicked. On by default; turn off with `maskClosable=\"false\"` for forms that must not be dismissed by a stray click."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the dialog when set and closes it when removed. Off by default; `open=\"false\"` counts as closed."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "surface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for this dialog (`glass` | `solid`). Paint is CSS-only via"
+            }
+          ],
+          "events": [
+            {
+              "name": "afterclose",
+              "type": {
+                "text": "CustomEvent<{ trigger: unknown }>"
+              }
+            },
+            {
+              "name": "afteropen",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "beforeclose",
+              "type": {
+                "text": "CustomEvent<{ trigger: unknown }>"
+              }
+            },
+            {
+              "name": "beforeopen",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "close",
+              "type": {
+                "text": "CustomEvent<{ trigger: unknown }>"
+              }
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-modal",
+          "declaration": {
+            "name": "RModalElement",
+            "module": "components/modal/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/select/option/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "ROptionElement",
+          "tagName": "r-option",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean | string | undefined | null"
+              }
+            },
+            {
+              "name": "sheet"
+            },
+            {
+              "name": "value"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean | string | undefined | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet"
+            },
+            {
+              "kind": "field",
+              "name": "value"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-option",
+          "declaration": {
+            "name": "ROptionElement",
+            "module": "components/select/option/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/player/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RPlayerElement",
+          "tagName": "r-player",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "autoplay",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Start playback as soon as the video can play, via the native `autoplay` flag. Browsers usually block unmuted autoplay, so pair it with `muted`. Off by default."
+            },
+            {
+              "name": "currenttime",
+              "type": {
+                "text": "string"
+              },
+              "description": "Playback position in seconds, also accepted as `currenttime`. In the markup it is the start position; a later change seeks. The getter returns the attribute, not the live position."
+            },
+            {
+              "name": "currentTime",
+              "type": {
+                "text": "string"
+              },
+              "description": "Playback position in seconds, also accepted as `currenttime`. In the markup it is the start position; a later change seeks. The getter returns the attribute, not the live position."
+            },
+            {
+              "name": "debug",
+              "type": {
+                "text": "string"
+              },
+              "description": "Any non-empty value logs every internal `change` event and source-load errors to the console. An empty value (`<r-player debug>`) leaves logging off."
+            },
+            {
+              "name": "disable-error-modal",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Suppress the built-in playback-error panel with its Retry button, for apps that show their own error UI. Off by default, so the panel shows."
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "string"
+              },
+              "description": "Playback engine: `'hls'` | `'dash'` | `'flv'` | `'webrtc'` | `'native'`. Empty by default, which detects it from the `src` extension; set it for signed or extensionless URLs, and always for `webrtc` (a WHEP endpoint)."
+            },
+            {
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Restart from the beginning when playback ends, via the native `loop` flag. Off by default."
+            },
+            {
+              "name": "muted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Start silent: sets volume to 0 and the native `muted` flag. Removing the attribute restores the previous volume, or 50 if none was recorded. Off by default."
+            },
+            {
+              "name": "playbackrate",
+              "type": {
+                "text": "string"
+              },
+              "description": "Speed multiplier such as `1`, `1.5` or `2`, also accepted as `playbackrate`. Applied from the markup and on every change."
+            },
+            {
+              "name": "playbackRate",
+              "type": {
+                "text": "string"
+              },
+              "description": "Speed multiplier such as `1`, `1.5` or `2`, also accepted as `playbackrate`. Applied from the markup and on every change."
+            },
+            {
+              "name": "poster",
+              "type": {
+                "text": "string"
+              },
+              "description": "Image URL shown on the video before playback starts, passed to the native `<video poster>`."
+            },
+            {
+              "name": "remember-position",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Save the position to localStorage, keyed by `src`, on pause and when the page is hidden, and resume there on the next load of the same `src`. The entry is cleared when playback ends. Off by default."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Media URL to play. The engine is picked from its extension unless `format` is set; changing it on a connected player reloads the source."
+            },
+            {
+              "name": "thumbnails",
+              "type": {
+                "text": "string"
+              },
+              "description": "URL of a WebVTT sprite-sheet manifest that shows a preview thumbnail above the seek-bar hover tip."
+            },
+            {
+              "name": "volume",
+              "type": {
+                "text": "string"
+              },
+              "description": "Volume on a 0-100 scale, clamped; `muted` wins. Applied from the markup and on every change; the getter returns the attribute, not the live volume."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "autoplay",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Start playback as soon as the video can play, via the native `autoplay` flag. Browsers usually block unmuted autoplay, so pair it with `muted`. Off by default."
+            },
+            {
+              "kind": "field",
+              "name": "controllerBarTimeId",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "description": "Internal timer id for auto-hiding the control bar. Not meant to be set by consumers."
+            },
+            {
+              "kind": "field",
+              "name": "currentTime",
+              "type": {
+                "text": "string"
+              },
+              "description": "Playback position in seconds, also accepted as `currenttime`. In the markup it is the start position; a later change seeks. The getter returns the attribute, not the live position."
+            },
+            {
+              "kind": "field",
+              "name": "debug",
+              "type": {
+                "text": "string"
+              },
+              "description": "Any non-empty value logs every internal `change` event and source-load errors to the console. An empty value (`<r-player debug>`) leaves logging off."
+            },
+            {
+              "kind": "field",
+              "name": "disableErrorModal",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Suppress the built-in playback-error panel with its Retry button, for apps that show their own error UI. Off by default, so the panel shows."
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "type": {
+                "text": "string"
+              },
+              "description": "Playback engine: `'hls'` | `'dash'` | `'flv'` | `'webrtc'` | `'native'`. Empty by default, which detects it from the `src` extension; set it for signed or extensionless URLs, and always for `webrtc` (a WHEP endpoint)."
+            },
+            {
+              "kind": "field",
+              "name": "labelError",
+              "type": {
+                "text": "string"
+              },
+              "description": "Heading of the built-in playback-error panel. Defaults to `'Playback failed'`."
+            },
+            {
+              "kind": "field",
+              "name": "labelRetry",
+              "type": {
+                "text": "string"
+              },
+              "description": "Label of the panel's retry button. Defaults to `'Retry'`."
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Restart from the beginning when playback ends, via the native `loop` flag. Off by default."
+            },
+            {
+              "kind": "field",
+              "name": "moveProgress",
+              "description": "Internal seek-bar drag state (`percentage`, `mouseDown`), read by the player's own modules. Not meant to be set by consumers."
+            },
+            {
+              "kind": "field",
+              "name": "muted",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Start silent: sets volume to 0 and the native `muted` flag. Removing the attribute restores the previous volume, or 50 if none was recorded. Off by default."
+            },
+            {
+              "kind": "field",
+              "name": "playbackRate",
+              "type": {
+                "text": "string"
+              },
+              "description": "Speed multiplier such as `1`, `1.5` or `2`, also accepted as `playbackrate`. Applied from the markup and on every change."
+            },
+            {
+              "kind": "field",
+              "name": "poster",
+              "type": {
+                "text": "string"
+              },
+              "description": "Image URL shown on the video before playback starts, passed to the native `<video poster>`."
+            },
+            {
+              "kind": "field",
+              "name": "rememberPosition",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Save the position to localStorage, keyed by `src`, on pause and when the page is hidden, and resume there on the next load of the same `src`. The entry is cleared when playback ends. Off by default."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Media URL to play. The engine is picked from its extension unless `format` is set; changing it on a connected player reloads the source."
+            },
+            {
+              "kind": "field",
+              "name": "thumbnails",
+              "type": {
+                "text": "string"
+              },
+              "description": "URL of a WebVTT sprite-sheet manifest that shows a preview thumbnail above the seek-bar hover tip."
+            },
+            {
+              "kind": "field",
+              "name": "tracks",
+              "type": {
+                "text": "PlayerTrackConfig[]"
+              },
+              "description": "Subtitle and caption tracks as `{ src, srclang, label, kind?, default? }` objects; property only, no attribute. Defaults to `[]`."
+            },
+            {
+              "kind": "field",
+              "name": "volume",
+              "type": {
+                "text": "string"
+              },
+              "description": "Volume on a 0-100 scale, clamped; `muted` wins. Applied from the markup and on every change; the getter returns the attribute, not the live volume."
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ currentTime: unknown; data: unknown; duration: unknown; tag: unknown; type: unknown }>"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-player",
+          "declaration": {
+            "name": "RPlayerElement",
+            "module": "components/player/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/popover/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RPopoverElement",
+          "tagName": "r-popover",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is showing."
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "Placement"
+              },
+              "description": "Which side of the trigger the panel sits on, with an optional alignment. Defaults to `'top'`."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "trigger",
+              "type": {
+                "text": "string"
+              },
+              "description": "How the panel opens: `'hover'` | `'click'`. Default `'hover'`. Click toggles the panel in either mode; hover is ignored on mobile devices."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "getPopupContainerId",
+              "type": {
+                "text": "string"
+              },
+              "description": "Id of the element the panel is mounted into, looked up in the popover's own root first and then the document. Defaults to `document.body`."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the panel is showing."
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "type": {
+                "text": "Placement"
+              },
+              "description": "Which side of the trigger the panel sits on, with an optional alignment. Defaults to `'top'`."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "type": {
+                "text": "string"
+              },
+              "description": "How the panel opens: `'hover'` | `'click'`. Default `'hover'`. Click toggles the panel in either mode; hover is ignored on mobile devices."
+            }
+          ],
+          "events": [
+            {
+              "name": "after-hide",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "after-show",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "hide",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "show",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-popover",
+          "declaration": {
+            "name": "RPopoverElement",
+            "module": "components/popover/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/progress/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RProgressElement",
+          "tagName": "r-progress",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "dot",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "percent",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "dot",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "percent",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ percent: unknown; total: unknown; value: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-progress",
+          "declaration": {
+            "name": "RProgressElement",
+            "module": "components/progress/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/radar/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RRadarElement",
+          "tagName": "r-radar",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "abilitys"
+            },
+            {
+              "name": "colorline"
+            },
+            {
+              "name": "colorpolygon"
+            },
+            {
+              "name": "fillcolor"
+            },
+            {
+              "name": "sheet"
+            },
+            {
+              "name": "strokecolor"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "abilitys"
+            },
+            {
+              "kind": "field",
+              "name": "colorLine"
+            },
+            {
+              "kind": "field",
+              "name": "colorPolygon"
+            },
+            {
+              "kind": "field",
+              "name": "fillColor"
+            },
+            {
+              "kind": "field",
+              "name": "fontColor"
+            },
+            {
+              "kind": "field",
+              "name": "sheet"
+            },
+            {
+              "kind": "field",
+              "name": "strokeColor"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-radar",
+          "declaration": {
+            "name": "RRadarElement",
+            "module": "components/radar/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/reasoning/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RReasoningElement",
+          "tagName": "r-reasoning",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "duration",
+              "type": {
+                "text": "number | null"
+              },
+              "description": "How long the model spent, in milliseconds. Rendered beside the label when set."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Summary text. Defaults to `Reasoning`."
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the body is expanded."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "streaming",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether reasoning is still arriving."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "content",
+              "type": {
+                "text": "string"
+              },
+              "description": "The reasoning text. Assigning repeatedly is the streaming path."
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "type": {
+                "text": "number | null"
+              },
+              "description": "How long the model spent, in milliseconds. Rendered beside the label when set."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Summary text. Defaults to `Reasoning`."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the body is expanded."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "streaming",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether reasoning is still arriving."
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-reasoning",
+          "declaration": {
+            "name": "RReasoningElement",
+            "module": "components/reasoning/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/route/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RRouteElement",
+          "tagName": "r-route",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "exact",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Match only the full path, so `/users` no longer shows for `/users/42`. Off by default; set it on a `/` home route."
+            },
+            {
+              "name": "path",
+              "type": {
+                "text": "string"
+              },
+              "description": "Path pattern this route shows for. `:name` segments capture params and `*` matches the rest. Without `exact`, deeper paths also match. Defaults to `'/'`."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Module specifier for lazy, code-split, mount/unmount page rendering."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "exact",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Match only the full path, so `/users` no longer shows for `/users/42`. Off by default; set it on a `/` home route."
+            },
+            {
+              "kind": "field",
+              "name": "params",
+              "type": {
+                "text": "Record<string, string>"
+              },
+              "description": "Read-only. Values captured by the `:name` segments of `path` on the last match, URL-decoded. Empty when the route does not match."
+            },
+            {
+              "kind": "field",
+              "name": "path",
+              "type": {
+                "text": "string"
+              },
+              "description": "Path pattern this route shows for. `:name` segments capture params and `*` matches the rest. Without `exact`, deeper paths also match. Defaults to `'/'`."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Module specifier for lazy, code-split, mount/unmount page rendering."
+            }
+          ],
+          "events": [
+            {
+              "name": "routematch",
+              "type": {
+                "text": "CustomEvent<{ params: unknown; path: unknown }>"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-route",
+          "declaration": {
+            "name": "RRouteElement",
+            "module": "components/route/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/router/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RRouterElement",
+          "tagName": "r-router",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "base",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "mode",
+              "type": {
+                "text": "'history' | 'hash'"
+              }
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "base",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "mode",
+              "type": {
+                "text": "'history' | 'hash'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "routechange",
+              "type": {
+                "text": "CustomEvent<{ path: unknown }>"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-router",
+          "declaration": {
+            "name": "RRouterElement",
+            "module": "components/router/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/scratch/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RScratchElement",
+          "tagName": "r-scratch",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "reveal-label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "revealed-label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "revealedLabel",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "revealLabel",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-scratch",
+          "declaration": {
+            "name": "RScratchElement",
+            "module": "components/scratch/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/section/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RSectionElement",
+          "tagName": "r-section",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "subtitle",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "subtitle",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-section",
+          "declaration": {
+            "name": "RSectionElement",
+            "module": "components/section/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/select/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RSelectElement",
+          "tagName": "r-select",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "defaultvalue",
+              "type": {
+                "text": "string"
+              },
+              "description": "Option value to select initially when `value` is not set; also restored by `form.reset()`. Applied once the matching option exists."
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks opening, selection and search, removes the select from the tab order and closes an open dropdown. Off by default; `disabled=\"false\"` counts as enabled."
+            },
+            {
+              "name": "dropdownclass",
+              "type": {
+                "text": "string"
+              },
+              "description": "Class name set on the dropdown panel when it is first built, so the portaled panel can be styled from outside."
+            },
+            {
+              "name": "dropdownsurface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for the portaled dropdown panel (`glass` | `solid`)."
+            },
+            {
+              "name": "getpopupcontainerid",
+              "type": {
+                "text": "string"
+              },
+              "description": "Id of the element the dropdown panel is mounted into, looked up in the select's own root first and then the document. Defaults to `document.body`."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Caption rendered above the field and used as its accessible name; clicking it focuses the select. No caption when unset."
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the dropdown is showing."
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Empty-field hint; the field's accessible name remains its label."
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "Placement"
+              },
+              "description": "Which side of the trigger the panel opens on, with an optional alignment. Defaults to `'bottom'`."
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes an empty selection fail native form validation and sets `aria-required`. Ignored while disabled. Off by default; setting the property to `false` or `'false'` removes it."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "showsearch",
+              "type": {
+                "text": "string"
+              },
+              "description": "Adds a search box that filters options as you type. Enabled whenever the attribute is present, whatever its value; remove the attribute to turn it off."
+            },
+            {
+              "name": "trigger",
+              "type": {
+                "text": "string"
+              },
+              "description": "How the dropdown opens: `'click'` | `'hover'`. Default `'click'`. Hover is ignored on mobile devices."
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visual style. `'text'` drops the border, background and arrow so the select reads as inline text; any other value keeps the boxed field."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value of the selected option, submitted with the owning form. Setting it selects the matching option; an empty value clears the selection."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "Option value to select initially when `value` is not set; also restored by `form.reset()`. Applied once the matching option exists."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks opening, selection and search, removes the select from the tab order and closes an open dropdown. Off by default; `disabled=\"false\"` counts as enabled."
+            },
+            {
+              "kind": "field",
+              "name": "dropdownclass",
+              "type": {
+                "text": "string"
+              },
+              "description": "Class name set on the dropdown panel when it is first built, so the portaled panel can be styled from outside."
+            },
+            {
+              "kind": "field",
+              "name": "dropdownsurface",
+              "type": {
+                "text": "string"
+              },
+              "description": "Surface language for the portaled dropdown panel (`glass` | `solid`)."
+            },
+            {
+              "kind": "field",
+              "name": "getPopupContainerId",
+              "type": {
+                "text": "string"
+              },
+              "description": "Id of the element the dropdown panel is mounted into, looked up in the select's own root first and then the document. Defaults to `document.body`."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Caption rendered above the field and used as its accessible name; clicking it focuses the select. No caption when unset."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the dropdown is showing."
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Empty-field hint; the field's accessible name remains its label."
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "type": {
+                "text": "Placement"
+              },
+              "description": "Which side of the trigger the panel opens on, with an optional alignment. Defaults to `'bottom'`."
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes an empty selection fail native form validation and sets `aria-required`. Ignored while disabled. Off by default; setting the property to `false` or `'false'` removes it."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "showSearch",
+              "type": {
+                "text": "string"
+              },
+              "description": "Adds a search box that filters options as you type. Enabled whenever the attribute is present, whatever its value; remove the attribute to turn it off."
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "type": {
+                "text": "string"
+              },
+              "description": "How the dropdown opens: `'click'` | `'hover'`. Default `'click'`. Hover is ignored on mobile devices."
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visual style. `'text'` drops the border, background and arrow so the select reads as inline text; any other value keeps the boxed field."
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The browser's message for the current constraint error; empty while the field is valid."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState | undefined"
+              },
+              "description": "Native `ValidityState` of the field, for reading constraint errors from script. `undefined` where ElementInternals is unavailable."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value of the selected option, submitted with the owning form. Setting it selects the matching option; an empty value clears the selection."
+            }
+          ],
+          "events": [
+            {
+              "name": "after-hide",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "after-show",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ label: unknown; value: unknown }>"
+              }
+            },
+            {
+              "name": "hide",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "search",
+              "type": {
+                "text": "CustomEvent<{ value: unknown }>"
+              }
+            },
+            {
+              "name": "show",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-select",
+          "declaration": {
+            "name": "RSelectElement",
+            "module": "components/select/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/skeleton/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RSkeletonElement",
+          "tagName": "r-skeleton",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-skeleton",
+          "declaration": {
+            "name": "RSkeletonElement",
+            "module": "components/skeleton/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/state-dot/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RStateDotElement",
+          "tagName": "r-state-dot",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "'idle' | 'running' | 'success' | 'warning' | 'error'"
+              },
+              "description": "Which lifecycle step to show. Unknown values render as `idle`."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "state",
+              "type": {
+                "text": "'idle' | 'running' | 'success' | 'warning' | 'error'"
+              },
+              "description": "Which lifecycle step to show. Unknown values render as `idle`."
+            }
+          ],
+          "cssParts": [
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-state-dot",
+          "declaration": {
+            "name": "RStateDotElement",
+            "module": "components/state-dot/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/surface-switch/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RSurfaceSwitchElement",
+          "tagName": "r-surface-switch",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "label-glass"
+            },
+            {
+              "name": "label-solid"
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forwarded to the inner `r-select` so hosts (e.g. docs header hover menus) can open/close it."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "RanSurfaceName"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ surface: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-surface-switch",
+          "declaration": {
+            "name": "RSurfaceSwitchElement",
+            "module": "components/surface-switch/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/tabpane/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RTabElement",
+          "tagName": "r-tab",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "effect"
+            },
+            {
+              "name": "icon"
+            },
+            {
+              "name": "iconsize"
+            },
+            {
+              "name": "key"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "sheet"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "effect"
+            },
+            {
+              "kind": "field",
+              "name": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "iconSize"
+            },
+            {
+              "kind": "field",
+              "name": "key"
+            },
+            {
+              "kind": "field",
+              "name": "label"
+            },
+            {
+              "kind": "field",
+              "name": "sheet"
+            }
+          ],
+          "cssParts": [
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-tab",
+          "declaration": {
+            "name": "RTabElement",
+            "module": "components/tabpane/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/tab/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RTabsElement",
+          "tagName": "r-tabs",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "active",
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "effect",
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "effect",
+              "type": {
+                "text": "string | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ active: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-tabs",
+          "declaration": {
+            "name": "RTabsElement",
+            "module": "components/tab/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/theme-switch/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RThemeSwitchElement",
+          "tagName": "r-theme-switch",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "label-dark"
+            },
+            {
+              "name": "label-light"
+            },
+            {
+              "name": "label-system"
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Forwarded to the inner `r-select` so hosts (e.g. docs header hover menus) can open/close it."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "RanThemeName"
+              },
+              "description": "Current color theme; falls back to 'system' when nothing is forced."
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ theme: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-theme-switch",
+          "declaration": {
+            "name": "RThemeSwitchElement",
+            "module": "components/theme-switch/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/token-meter/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RTokenMeterElement",
+          "tagName": "r-token-meter",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Prefix for the readout. Defaults to `Context`; an empty string leaves only the counts."
+            },
+            {
+              "name": "limit",
+              "type": {
+                "text": "number"
+              },
+              "description": "Context window size in tokens. Zero or absent hides the bar and shows only counts."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "spent",
+              "type": {
+                "text": "number"
+              },
+              "description": "Tokens billed across the conversation so far."
+            },
+            {
+              "name": "used",
+              "type": {
+                "text": "number"
+              },
+              "description": "Tokens the next request will carry — the history, not the whole conversation."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Prefix for the readout. Defaults to `Context`; an empty string leaves only the counts."
+            },
+            {
+              "kind": "field",
+              "name": "level",
+              "type": {
+                "text": "'ok' | 'warn' | 'over'"
+              },
+              "description": "How full the window is. Derived; assigning it is overwritten on the next update."
+            },
+            {
+              "kind": "field",
+              "name": "limit",
+              "type": {
+                "text": "number"
+              },
+              "description": "Context window size in tokens. Zero or absent hides the bar and shows only counts."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "spent",
+              "type": {
+                "text": "number"
+              },
+              "description": "Tokens billed across the conversation so far."
+            },
+            {
+              "kind": "field",
+              "name": "used",
+              "type": {
+                "text": "number"
+              },
+              "description": "Tokens the next request will carry — the history, not the whole conversation."
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-token-meter",
+          "declaration": {
+            "name": "RTokenMeterElement",
+            "module": "components/token-meter/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/tool-card/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RToolCardElement",
+          "tagName": "r-tool-card",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the body is expanded."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "ToolCardStatus"
+              },
+              "description": "Lifecycle of the call, reflected so styling can key off it."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "call",
+              "type": {
+                "text": "ToolCallView | null"
+              },
+              "description": "The pending view, derived from the call's arguments."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the body is expanded."
+            },
+            {
+              "kind": "field",
+              "name": "result",
+              "type": {
+                "text": "ToolResultView | null"
+              },
+              "description": "The completed view. Replaces the pending one once set."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "ToolCardStatus"
+              },
+              "description": "Lifecycle of the call, reflected so styling can key off it."
+            }
+          ],
+          "events": [
+            {
+              "name": "locationclick",
+              "type": {
+                "text": "CustomEvent<{ location: unknown }>"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-tool-card",
+          "declaration": {
+            "name": "RToolCardElement",
+            "module": "components/tool-card/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/voice-button/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "RVoiceButtonElement",
+          "tagName": "r-voice-button",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "active-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible cancel/stop name while capture is pending or listening."
+            },
+            {
+              "name": "cancel-hint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Replaces {@link holdHint} once the finger has slid far enough to discard."
+            },
+            {
+              "name": "cancelling"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disable the button so no capture can start. Off by default. Where speech recognition is unsupported the button is hidden instead, regardless of this."
+            },
+            {
+              "name": "hold-hint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Shown above the button while a finger is held down."
+            },
+            {
+              "name": "holding"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name while idle."
+            },
+            {
+              "name": "listening",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a capture is running. Reflected, so `:host([listening])` can style it."
+            },
+            {
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "activeLabel",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible cancel/stop name while capture is pending or listening."
+            },
+            {
+              "kind": "field",
+              "name": "cancelHint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Replaces {@link holdHint} once the finger has slid far enough to discard."
+            },
+            {
+              "kind": "field",
+              "name": "continuous",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Keep listening across pauses instead of stopping at the first one. On by default; set `continuous=\"false\"` to stop at the first pause."
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disable the button so no capture can start. Off by default. Where speech recognition is unsupported the button is hidden instead, regardless of this."
+            },
+            {
+              "kind": "field",
+              "name": "holdHint",
+              "type": {
+                "text": "string"
+              },
+              "description": "Shown above the button while a finger is held down."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name while idle."
+            },
+            {
+              "kind": "field",
+              "name": "lang",
+              "type": {
+                "text": "string"
+              },
+              "description": "Language being spoken, as a BCP 47 tag."
+            },
+            {
+              "kind": "field",
+              "name": "listening",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a capture is running. Reflected, so `:host([listening])` can style it."
+            },
+            {
+              "kind": "field",
+              "name": "sheet",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "supported",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether this platform can recognize speech at all."
+            }
+          ],
+          "events": [
+            {
+              "name": "voiceend",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "voiceerror",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "voiceresult",
+              "type": {
+                "text": "CustomEvent<{ isFinal: unknown; transcript: unknown }>"
+              }
+            },
+            {
+              "name": "voicestart",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "cssParts": [
+            {},
+            {},
+            {}
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "r-voice-button",
+          "declaration": {
+            "name": "RVoiceButtonElement",
+            "module": "components/voice-button/index.ts"
+          }
+        }
+      ]
+    }
+  ]
+}
