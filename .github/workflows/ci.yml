@@ -82,6 +82,9 @@ jobs:
       - name: Verify coordinated release metadata
         run: pnpm release:check
 
+      - name: Build ranpress
+        run: pnpm --filter @alixex/ranpress run build
+
       # Generated docs (ranui COMPONENTS.md / style tokens, ranuts API.md and its two
       # docs-site copies) are committed. Without this, a component API change that
       # skipped `doc:api` leaves the reference silently wrong.
