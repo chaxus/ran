@@ -34,16 +34,15 @@ export interface LocaleDef {
   mirrors: readonly string[];
 }
 
-/** Every content tree; EN + CN mirror all packages including ranview & ranpress, while other locales fall back to EN for new trees. */
-const ALL = ['/design/', '/agents/', '/ranui/', '/ranuts/', '/examples/'] as const;
-const PRIMARY = [...ALL, '/ranview/', '/ranpress/'] as const;
+/** Every content tree; each locale mirrors all of them. */
+const ALL = ['/design/', '/agents/', '/ranui/', '/ranuts/', '/ranview/', '/ranpress/', '/examples/'] as const;
 
 /**
  * Menu order is deliberate: Chinese and English first (the author's own), then the rest.
  */
 export const LOCALES: readonly LocaleDef[] = [
-  { id: 'cn', dir: 'cn', lang: 'zh-CN', label: '简体中文', ogLocale: 'zh_CN', mirrors: PRIMARY },
-  { id: 'root', dir: '', lang: 'en', label: 'English', ogLocale: 'en_US', mirrors: PRIMARY },
+  { id: 'cn', dir: 'cn', lang: 'zh-CN', label: '简体中文', ogLocale: 'zh_CN', mirrors: ALL },
+  { id: 'root', dir: '', lang: 'en', label: 'English', ogLocale: 'en_US', mirrors: ALL },
   { id: 'ja', dir: 'ja', lang: 'ja', label: '日本語', ogLocale: 'ja_JP', mirrors: ALL },
   { id: 'es', dir: 'es', lang: 'es', label: 'Español', ogLocale: 'es_ES', mirrors: ALL },
   { id: 'pt', dir: 'pt', lang: 'pt', label: 'Português', ogLocale: 'pt_BR', mirrors: ALL },

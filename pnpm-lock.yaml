@@ -142,7 +142,14 @@ importers:
         specifier: 'catalog:'
         version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
 
-  packages/ran-mcp: {}
+  packages/ran-mcp:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   packages/ranpress:
     dependencies:
@@ -155,9 +162,6 @@ importers:
       shiki:
         specifier: 4.6.0
         version: 4.6.0
-      vite:
-        specifier: 'catalog:'
-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -165,6 +169,9 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
       vitest:
         specifier: 'catalog:'
         version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
@@ -242,7 +249,14 @@ importers:
         specifier: 'catalog:'
         version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
 
-  packages/ranui-cdn: {}
+  packages/ranui-cdn:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
 
   packages/ranuts:
     dependencies:

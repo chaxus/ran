@@ -12,7 +12,6 @@
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { build as viteBuild } from 'vite';
 
 export interface Assets {
   css: string[];
@@ -87,6 +86,7 @@ export const prepareDist = async ({
   if (publicDir && existsSync(publicDir)) cpSync(publicDir, distDir, { recursive: true });
 
   if (reuse) return reuse;
+  const { build: viteBuild } = await import('vite');
   await viteBuild({ root, logLevel: 'warn' });
   const assets = resolveAssets(distDir);
   bundled.set(distDir, assets);

@@ -19,6 +19,12 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsx ./bin/collect.ts"
+    "build": "tsx ./bin/collect.ts",
+    "tsc": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
   }
 }

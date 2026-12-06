@@ -165,6 +165,15 @@ export const es: BuildOptions = {
   rollupOptions: {
     ...chunkOptimization.rollupOptions,
     external: (id: string): boolean => FRAMEWORK_EXTERNAL.includes(id) || isRuntimeDependency(id),
+    output: {
+      ...chunkOptimization.rollupOptions?.output,
+      chunkFileNames: (chunkInfo): string => {
+        const hasComponent = chunkInfo.moduleIds.some(
+          (id) => id.includes('/components/') && !id.endsWith('/components/icon/builtin.ts'),
+        );
+        return hasComponent ? 'chunks/[name]-[hash].js' : 'pure/[name]-[hash].js';
+      },
+    },
   },
   outDir: resolve(__dirname, 'dist'),
   lib: {

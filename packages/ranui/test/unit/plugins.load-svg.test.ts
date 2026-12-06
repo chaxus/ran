@@ -12,7 +12,9 @@ it.each(['', '?raw'])('exports SVG text rather than a file result object (%s)', 
     await writeFile(file, svg);
     const load = loadSvg({ defaultImport: 'raw' }).load;
     if (typeof load !== 'function') throw new Error('Expected a load hook');
-    expect(await load.call({} as never, `${file}${query}`)).toBe(`export default ${JSON.stringify(svg)}`);
+    expect(await (load as (this: never, id: string) => unknown).call({} as never, `${file}${query}`)).toBe(
+      `export default ${JSON.stringify(svg)}`,
+    );
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
