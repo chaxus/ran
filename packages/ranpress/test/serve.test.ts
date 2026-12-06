@@ -11,11 +11,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Server } from 'node:http';
-import { createPreviewServer } from '../src/serve.ts';
+import { createPreviewServer, type PreviewServer } from '../src/serve.ts';
 
 let dist: string;
-let server: Server;
+let server: PreviewServer;
 let origin: string;
 
 /** `--path-as-is`: the request must reach the server exactly as written. */
