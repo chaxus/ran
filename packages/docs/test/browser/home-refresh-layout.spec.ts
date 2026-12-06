@@ -27,10 +27,11 @@ test('home invite button is 32px with DSD before and after upgrade', async ({ br
     }
     const page = await context.newPage();
     await page.goto('http://127.0.0.1:5281/', {
-      waitUntil: blockScripts ? 'domcontentloaded' : 'networkidle',
+      waitUntil: blockScripts ? 'domcontentloaded' : 'load',
     });
     if (!blockScripts) {
       await page.waitForFunction(() => customElements.get('r-button'), null, { timeout: 15000 });
+      await page.evaluate(() => document.fonts.ready);
     }
     const metrics = await page.evaluate(() => {
       const btn = document.querySelector('.example__submit');
