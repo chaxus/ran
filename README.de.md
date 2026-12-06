@@ -56,13 +56,13 @@ ran besteht aus drei Teilen, die sich einzeln nutzen lassen: **ranui**, UI-Kompo
 
 Für Content-Sites, Dokumentation und frameworkunabhängige UI-Bibliotheken ersetzt **ran** (`ranui` + `ranuts` + `@alixex/ranview` + `@alixex/ranpress`) Framework-Laufzeiten durch Webstandards:
 
-| Kriterium | ran (`ranui` + `ranview` + `ranpress`) | React (Next.js / Vite) | Solid (SolidStart) |
-| --- | --- | --- | --- |
-| **Laufzeitgröße** | **0 kB** für statisches SSG (`@alixex/ranview/static`); native Web Components nur bei Interaktion | ~45 kB+ gzip Runtime + Hydration | ~7 kB gzip feingranulare Runtime |
-| **Erstes Rendering** | Statisches HTML + SVG + Declarative Shadow DOM, kein VDOM-Diff | Vollständige Hydration nötig | Schnell, erfordert aber Solid-Compiler & Runtime |
-| **Wiederverwendbarkeit** | **Native `<r-*>`-Tags** in React, Vue, Svelte, Solid oder reinem HTML | Nur React | Nur Solid |
-| **Wartbarkeit** | W3C Custom Elements, CSS-Variablen und reines TypeScript | Häufige Ökosystem-Umbrüche | Schlank, kleineres Ökosystem |
-| **KI-Agent-Tauglichkeit** | Standard `custom-elements.json` (CEM 2.1), `COMPONENTS.json`, `plugins/ran` (5 Skills) und Attribut-Validator | Großer Trainingskorpus, aber viel Boilerplate | Kleinerer Trainingskorpus |
+| Kriterium                 | ran (`ranui` + `ranview` + `ranpress`)                                                                        | React (Next.js / Vite)                        | Solid (SolidStart)                               |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------ |
+| **Laufzeitgröße**         | **0 kB** für statisches SSG (`@alixex/ranview/static`); native Web Components nur bei Interaktion             | ~45 kB+ gzip Runtime + Hydration              | ~7 kB gzip feingranulare Runtime                 |
+| **Erstes Rendering**      | Statisches HTML + SVG + Declarative Shadow DOM, kein VDOM-Diff                                                | Vollständige Hydration nötig                  | Schnell, erfordert aber Solid-Compiler & Runtime |
+| **Wiederverwendbarkeit**  | **Native `<r-*>`-Tags** in React, Vue, Svelte, Solid oder reinem HTML                                         | Nur React                                     | Nur Solid                                        |
+| **Wartbarkeit**           | W3C Custom Elements, CSS-Variablen und reines TypeScript                                                      | Häufige Ökosystem-Umbrüche                    | Schlank, kleineres Ökosystem                     |
+| **KI-Agent-Tauglichkeit** | Standard `custom-elements.json` (CEM 2.1), `COMPONENTS.json`, `plugins/ran` (5 Skills) und Attribut-Validator | Großer Trainingskorpus, aber viel Boilerplate | Kleinerer Trainingskorpus                        |
 
 ## Pakete
 

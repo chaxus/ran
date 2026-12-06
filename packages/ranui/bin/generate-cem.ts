@@ -62,7 +62,9 @@ const modules = doc.elements.map((el) => {
   }));
   const events = (el.events ?? []).map((ev) => ({
     name: ev.name,
-    type: { text: ev.detail?.length ? `CustomEvent<{ ${ev.detail.map((d) => `${d}: unknown`).join('; ')} }>` : 'CustomEvent' },
+    type: {
+      text: ev.detail?.length ? `CustomEvent<{ ${ev.detail.map((d) => `${d}: unknown`).join('; ')} }>` : 'CustomEvent',
+    },
     ...(ev.desc ? { description: ev.desc } : {}),
   }));
 
@@ -79,12 +81,19 @@ const modules = doc.elements.map((el) => {
         ...(attributes.length ? { attributes } : {}),
         ...(members.length ? { members } : {}),
         ...(events.length ? { events } : {}),
-        ...(el.slots?.length ? { slots: el.slots.map((s) => ({ name: s.name, ...(s.desc ? { description: s.desc } : {}) })) } : {}),
+        ...(el.slots?.length
+          ? { slots: el.slots.map((s) => ({ name: s.name, ...(s.desc ? { description: s.desc } : {}) })) }
+          : {}),
         ...(el.parts?.length
           ? { cssParts: el.parts.map((p) => ({ name: p.name, ...(p.desc ? { description: p.desc } : {}) })) }
           : {}),
         ...(el.cssProperties?.length
-          ? { cssProperties: el.cssProperties.map((c) => ({ name: c.name, ...(c.desc ? { description: c.desc } : {}) })) }
+          ? {
+              cssProperties: el.cssProperties.map((c) => ({
+                name: c.name,
+                ...(c.desc ? { description: c.desc } : {}),
+              })),
+            }
           : {}),
       },
     ],

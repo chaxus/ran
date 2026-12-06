@@ -56,13 +56,13 @@ O ran tem três partes que podem ser usadas separadamente: **ranui**, componente
 
 Para sites de conteúdo, documentação e bibliotecas de UI independentes de framework, **ran** (`ranui` + `ranuts` + `@alixex/ranview` + `@alixex/ranpress`) troca runtimes de framework por padrões nativos do navegador:
 
-| Dimensão | ran (`ranui` + `ranview` + `ranpress`) | React (Next.js / Vite) | Solid (SolidStart) |
-| --- | --- | --- | --- |
-| **Tamanho em runtime** | **0 kB** em SSG estático (`@alixex/ranview/static`); Web Components nativos sob demanda | ~45 kB+ gzip + hidratação | ~7 kB gzip reativo fino |
-| **Primeiro paint** | HTML + SVG estático + Declarative Shadow DOM, sem VDOM | Requer hidratação completa | Rápido, mas exige compilador e runtime Solid |
-| **Portabilidade** | **Tags `<r-*>` nativas** em React, Vue, Svelte, Solid ou HTML puro | Apenas React | Apenas Solid |
-| **Manutenibilidade** | W3C Custom Elements, variáveis CSS e TypeScript puro | Mudanças frequentes de ecossistema | Enxuto, ecossistema menor |
-| **Pronto para agentes de IA** | `custom-elements.json` (CEM 2.1), `COMPONENTS.json`, `plugins/ran` (5 skills) e validador de atributos | Grande corpus, mas mais boilerplate | Corpus menor em LLMs |
+| Dimensão                      | ran (`ranui` + `ranview` + `ranpress`)                                                                 | React (Next.js / Vite)              | Solid (SolidStart)                           |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------- | -------------------------------------------- |
+| **Tamanho em runtime**        | **0 kB** em SSG estático (`@alixex/ranview/static`); Web Components nativos sob demanda                | ~45 kB+ gzip + hidratação           | ~7 kB gzip reativo fino                      |
+| **Primeiro paint**            | HTML + SVG estático + Declarative Shadow DOM, sem VDOM                                                 | Requer hidratação completa          | Rápido, mas exige compilador e runtime Solid |
+| **Portabilidade**             | **Tags `<r-*>` nativas** em React, Vue, Svelte, Solid ou HTML puro                                     | Apenas React                        | Apenas Solid                                 |
+| **Manutenibilidade**          | W3C Custom Elements, variáveis CSS e TypeScript puro                                                   | Mudanças frequentes de ecossistema  | Enxuto, ecossistema menor                    |
+| **Pronto para agentes de IA** | `custom-elements.json` (CEM 2.1), `COMPONENTS.json`, `plugins/ran` (5 skills) e validador de atributos | Grande corpus, mas mais boilerplate | Corpus menor em LLMs                         |
 
 ## Pacotes
 

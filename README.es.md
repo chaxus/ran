@@ -56,13 +56,13 @@ ran tiene tres partes que se pueden usar por separado: **ranui**, componentes de
 
 Para sitios de contenido, documentación y bibliotecas UI independientes de framework, **ran** (`ranui` + `ranuts` + `@alixex/ranview` + `@alixex/ranpress`) sustituye el runtime de framework por estándares web nativos:
 
-| Dimensión | ran (`ranui` + `ranview` + `ranpress`) | React (Next.js / Vite) | Solid (SolidStart) |
-| --- | --- | --- | --- |
-| **Tamaño en runtime** | **0 kB** en SSG estático (`@alixex/ranview/static`); Web Components nativos solo donde hay interactividad | ~45 kB+ gzip + hidratación | ~7 kB gzip reactivo de grano fino |
-| **Primer pintado** | HTML + SVG estático + Declarative Shadow DOM, sin VDOM | Requiere hidratación completa | Rápido, pero requiere compilador y runtime propios |
-| **Portabilidad** | **Etiquetas `<r-*>` nativas** en React, Vue, Svelte, Solid o HTML plano | Solo React | Solo Solid |
-| **Mantenibilidad** | W3C Custom Elements, variables CSS y TypeScript puro | Cambios frecuentes de paradigma | Más ligero, ecosistema menor |
-| **Amigable para agentes IA** | Incluye `custom-elements.json` (CEM 2.1), `COMPONENTS.json`, `plugins/ran` (5 skills) y validador de atributos | Mucho corpus, pero más boilerplate | Menor corpus en LLMs |
+| Dimensión                    | ran (`ranui` + `ranview` + `ranpress`)                                                                         | React (Next.js / Vite)             | Solid (SolidStart)                                 |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------- | -------------------------------------------------- |
+| **Tamaño en runtime**        | **0 kB** en SSG estático (`@alixex/ranview/static`); Web Components nativos solo donde hay interactividad      | ~45 kB+ gzip + hidratación         | ~7 kB gzip reactivo de grano fino                  |
+| **Primer pintado**           | HTML + SVG estático + Declarative Shadow DOM, sin VDOM                                                         | Requiere hidratación completa      | Rápido, pero requiere compilador y runtime propios |
+| **Portabilidad**             | **Etiquetas `<r-*>` nativas** en React, Vue, Svelte, Solid o HTML plano                                        | Solo React                         | Solo Solid                                         |
+| **Mantenibilidad**           | W3C Custom Elements, variables CSS y TypeScript puro                                                           | Cambios frecuentes de paradigma    | Más ligero, ecosistema menor                       |
+| **Amigable para agentes IA** | Incluye `custom-elements.json` (CEM 2.1), `COMPONENTS.json`, `plugins/ran` (5 skills) y validador de atributos | Mucho corpus, pero más boilerplate | Menor corpus en LLMs                               |
 
 ## Paquetes
 

@@ -56,14 +56,14 @@ ran 由三部分组成，每部分都能单独使用：**ranui** 是基于原生
 
 面向内容型网站、文档站、组件库与跨框架产品 UI，**ran**（`ranui` + `ranuts` + `@alixex/ranview` + `@alixex/ranpress`）用浏览器原生标准替代框架运行时：
 
-| 对比维度 | ran（`ranui` + `ranview` + `ranpress`） | React（Next.js / Vite） | Solid（SolidStart） |
-| --- | --- | --- | --- |
-| **运行时体积** | 静态 SSG 页面 **0 kB** 框架运行时（`@alixex/ranview/static`）；仅在需要交互处按需加载原生 Web Components | ~45 kB+ gzip 运行时（`react` + `react-dom`）与水合开销 | ~7 kB gzip 细粒度响应式运行时 |
-| **首屏与水合性能** | 纯静态 HTML + SVG + 声明式 Shadow DOM，零 VDOM diff，首屏直出 | 需整树水合后才可交互（除非上 RSC / 孤岛架构） | 细粒度更新极快，但仍依赖专用编译器与运行时 |
-| **跨框架复用性** | **原生 `<r-*>` 标签**，同一套组件零适配直通 React、Vue、Svelte、Solid 或纯 HTML | 仅限 React 生态 | 仅限 Solid 生态 |
-| **长期可维护性** | 基于 W3C Custom Elements、Shadow DOM、CSS 变量与纯 TypeScript，不随框架大版本颠覆重写 | 生态演进快（Class → Hooks → RSC），升级维护成本高 | 比 React 轻巧，但社区生态和插件体量较小 |
-| **AI Agent 友好度** | 内置标准 `custom-elements.json`（CEM 2.1）、`COMPONENTS.json`、版本对齐的 `plugins/ran` 技能（`design`、`ranui`、`ranuts`、`ranview`、`ranpress`）与 `check-component-attrs.ts` 属性校验器 | 训练语料最广，但样板多、跨版本 API 幻觉高 | LLM 训练语料较少，响应式解构规则易写错 |
-| **最适合的场景** | 博客与出版物、文档站、跨框架设计系统、AI 对话组件、多技术栈微前端 | 超大型单技术栈 SPA、重客户端复杂状态应用 | 追求极致客户端高频更新且偏好 JSX 体验的 SPA |
+| 对比维度            | ran（`ranui` + `ranview` + `ranpress`）                                                                                                                                                    | React（Next.js / Vite）                                | Solid（SolidStart）                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------- |
+| **运行时体积**      | 静态 SSG 页面 **0 kB** 框架运行时（`@alixex/ranview/static`）；仅在需要交互处按需加载原生 Web Components                                                                                   | ~45 kB+ gzip 运行时（`react` + `react-dom`）与水合开销 | ~7 kB gzip 细粒度响应式运行时               |
+| **首屏与水合性能**  | 纯静态 HTML + SVG + 声明式 Shadow DOM，零 VDOM diff，首屏直出                                                                                                                              | 需整树水合后才可交互（除非上 RSC / 孤岛架构）          | 细粒度更新极快，但仍依赖专用编译器与运行时  |
+| **跨框架复用性**    | **原生 `<r-*>` 标签**，同一套组件零适配直通 React、Vue、Svelte、Solid 或纯 HTML                                                                                                            | 仅限 React 生态                                        | 仅限 Solid 生态                             |
+| **长期可维护性**    | 基于 W3C Custom Elements、Shadow DOM、CSS 变量与纯 TypeScript，不随框架大版本颠覆重写                                                                                                      | 生态演进快（Class → Hooks → RSC），升级维护成本高      | 比 React 轻巧，但社区生态和插件体量较小     |
+| **AI Agent 友好度** | 内置标准 `custom-elements.json`（CEM 2.1）、`COMPONENTS.json`、版本对齐的 `plugins/ran` 技能（`design`、`ranui`、`ranuts`、`ranview`、`ranpress`）与 `check-component-attrs.ts` 属性校验器 | 训练语料最广，但样板多、跨版本 API 幻觉高              | LLM 训练语料较少，响应式解构规则易写错      |
+| **最适合的场景**    | 博客与出版物、文档站、跨框架设计系统、AI 对话组件、多技术栈微前端                                                                                                                          | 超大型单技术栈 SPA、重客户端复杂状态应用               | 追求极致客户端高频更新且偏好 JSX 体验的 SPA |
 
 ## 包
 

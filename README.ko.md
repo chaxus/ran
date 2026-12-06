@@ -56,13 +56,13 @@ ran은 각각 따로 쓸 수 있는 세 부분으로 이루어져 있습니다. 
 
 콘텐츠 사이트, 문서, 프레임워크 독립적인 UI 라이브러리를 위해 **ran**(`ranui` + `ranuts` + `@alixex/ranview` + `@alixex/ranpress`)은 프레임워크 런타임 대신 웹 표준을 사용합니다:
 
-| 항목 | ran (`ranui` + `ranview` + `ranpress`) | React (Next.js / Vite) | Solid (SolidStart) |
-| --- | --- | --- | --- |
-| **런타임 크기** | 정적 SSG **0 kB** (`@alixex/ranview/static`); 필요한 곳만 네이티브 Web Components 로드 | ~45 kB+ gzip 런타임 + 하이드레이션 | ~7 kB gzip 세밀한 반응형 런타임 |
-| **초기 렌더링** | 정적 HTML + SVG + Declarative Shadow DOM, VDOM diff 없음 | 전체 트리 하이드레이션 필요 | 빠르지만 전용 컴파일러·런타임 필요 |
-| **프레임워크 호환** | **네이티브 `<r-*>` 태그**로 React, Vue, Svelte, Solid, 순수 HTML 모두 호환 | React 전용 | Solid 전용 |
-| **장기 유지보수성** | W3C Custom Elements, CSS 변수, 순수 TypeScript 기반 | 잦은 패러다임 변화 | 가볍지만 생태계가 작음 |
-| **AI 에이전트 친화성** | 표준 `custom-elements.json` (CEM 2.1), `COMPONENTS.json`, `plugins/ran` (5개 스킬), 속성 검증기 내장 | 학습 데이터는 많으나 보일러플레이트 과다 | LLM 학습 데이터 상대적으로 적음 |
+| 항목                   | ran (`ranui` + `ranview` + `ranpress`)                                                               | React (Next.js / Vite)                   | Solid (SolidStart)                 |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------- |
+| **런타임 크기**        | 정적 SSG **0 kB** (`@alixex/ranview/static`); 필요한 곳만 네이티브 Web Components 로드               | ~45 kB+ gzip 런타임 + 하이드레이션       | ~7 kB gzip 세밀한 반응형 런타임    |
+| **초기 렌더링**        | 정적 HTML + SVG + Declarative Shadow DOM, VDOM diff 없음                                             | 전체 트리 하이드레이션 필요              | 빠르지만 전용 컴파일러·런타임 필요 |
+| **프레임워크 호환**    | **네이티브 `<r-*>` 태그**로 React, Vue, Svelte, Solid, 순수 HTML 모두 호환                           | React 전용                               | Solid 전용                         |
+| **장기 유지보수성**    | W3C Custom Elements, CSS 변수, 순수 TypeScript 기반                                                  | 잦은 패러다임 변화                       | 가볍지만 생태계가 작음             |
+| **AI 에이전트 친화성** | 표준 `custom-elements.json` (CEM 2.1), `COMPONENTS.json`, `plugins/ran` (5개 스킬), 속성 검증기 내장 | 학습 데이터는 많으나 보일러플레이트 과다 | LLM 학습 데이터 상대적으로 적음    |
 
 ## 패키지
 
