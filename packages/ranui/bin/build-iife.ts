@@ -56,6 +56,7 @@ const main = async (): Promise<void> => {
       build: {
         outDir: OUT_DIR,
         emptyOutDir: false,
+        cssMinify: 'esbuild',
         reportCompressedSize: false,
         lib,
         rollupOptions: {
