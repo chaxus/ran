@@ -30,12 +30,13 @@ paths, secret slot names. Never paste secret values.
 
 ## Index
 
-| Date       | File                                                                           | One-liner                                                                                               |
-| ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| 2026-12-04 | [2026-12-04-ranuts-and-ranui-0.5.7.md](./2026-12-04-ranuts-and-ranui-0.5.7.md) | Upstream 5 modules (`ranuts@0.5.7`), upgrade `dompurify@^3.5.1` (`ranui@0.5.7`), harden `whenIdle` & CI |
-| 2026-10-19 | [2026-10-19.md](./2026-10-19.md)                                               | Stable npm release (`ranuts@0.5.0`, `@alixex/ranview@0.2.0`, `ranui@0.5.0`)                             |
-| 2026-10-18 | [2026-10-18.md](./2026-10-18.md)                                               | Pre-release verification and RC polish                                                                  |
-| 2026-10-17 | [2026-10-17.md](./2026-10-17.md)                                               | Release preparation and verification log                                                                |
-| 2026-07-25 | [2026-07-25.md](./2026-07-25.md)                                               | July milestone process log                                                                              |
-| 2026-07-19 | [2026-07-19.md](./2026-07-19.md)                                               | July milestone process log                                                                              |
-| 2026-07-11 | [2026-07-11.md](./2026-07-11.md)                                               | Initial changelog process log                                                                           |
+| Date       | File                                                                           | One-liner                                                                                                        |
+| ---------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| 2026-12-06 | [2026-12-06-security-and-polish.md](./2026-12-06-security-and-polish.md)       | Resolve all 6 security alerts, fix CI gates, cut install size >37%, split `ranui` `pure`/`chunks`, 8-locale docs |
+| 2026-12-04 | [2026-12-04-ranuts-and-ranui-0.5.7.md](./2026-12-04-ranuts-and-ranui-0.5.7.md) | Upstream 5 modules (`ranuts@0.5.7`), upgrade `dompurify@^3.5.1` (`ranui@0.5.7`), harden `whenIdle` & CI          |
+| 2026-10-19 | [2026-10-19.md](./2026-10-19.md)                                               | Stable npm release (`ranuts@0.5.0`, `@alixex/ranview@0.2.0`, `ranui@0.5.0`)                                      |
+| 2026-10-18 | [2026-10-18.md](./2026-10-18.md)                                               | Pre-release verification and RC polish                                                                           |
+| 2026-10-17 | [2026-10-17.md](./2026-10-17.md)                                               | Release preparation and verification log                                                                         |
+| 2026-07-25 | [2026-07-25.md](./2026-07-25.md)                                               | July milestone process log                                                                                       |
+| 2026-07-19 | [2026-07-19.md](./2026-07-19.md)                                               | July milestone process log                                                                                       |
+| 2026-07-11 | [2026-07-11.md](./2026-07-11.md)                                               | Initial changelog process log                                                                                    |

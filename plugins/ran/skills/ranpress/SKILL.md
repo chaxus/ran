@@ -41,3 +41,4 @@ cache.flush();
 1. **Always run `verifyDist` / `verifyOrExit` in CI**: Catches broken internal links, missing assets, and redirect loops before deployment.
 2. **Bump `versionKey` in `createBuildCache`** whenever you change your Markdown renderer plugins or page template structure.
 3. **Check installed version**: Always verify exported symbols against the host's installed `node_modules/@alixex/ranpress/README.md` and `dist/*.d.ts`.
+4. **`vite` is an optional `peerDependency` (`>=7.0.0`)**: `prepareDist` lazy-imports `vite` at runtime. Install `vite` in the host project when calling `prepareDist`; Markdown, search, cache, sitemap, verify, and preview/dev servers work without installing `vite`.

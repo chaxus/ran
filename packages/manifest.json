@@ -27,13 +27,11 @@
     },
     "ran-mcp": {
       "status": "experimental",
-      "checks": ["test"],
-      "reason": "Zero-dependency Node.js strip-types package without a local tsconfig."
+      "checks": ["tsc", "test"]
     },
     "ranui-cdn": {
       "status": "experimental",
-      "checks": [],
-      "reason": "Private IIFE CDN collector scaffold without tsc or test scripts yet."
+      "checks": ["tsc", "test"]
     }
   }
 }
