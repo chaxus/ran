@@ -8,7 +8,7 @@ description: 'ranuts がエクスポートする全シンボル —— 7 個の�
 `bin/generate-api-docs.ts`（`npm run doc:api`）が自動生成しています。エントリーポイントごとに、
 エクスポートされた各シンボルのシグネチャと一行説明を並べたリファレンスです。説明はソースの
 JSDoc をそのまま取り出したものなので英語のままです。どのエントリーから import するか、実行環境の
-制約、規約といった全体像は、まず [CLAUDE.md](https://github.com/chaxus/ran/blob/main/packages/ranuts/CLAUDE.md) を読んでください。
+制約、規約といった全体像は、まず [AGENTS.md](https://github.com/chaxus/ran/blob/main/packages/ranuts/AGENTS.md) を読んでください。
 
 そのシンボルを持つ**サブパス**から import してください。たとえば `import { debounce } from
 'ranuts/utils'`。ルートの `ranuts` は utils + visual の面を再エクスポートします。

@@ -51,11 +51,11 @@ IIFE ابزارها `ranuts_utils` و بسته کامل `dist/iife/index.iife.js
 
 - [ranuts](https://ran.chaxus.com/fa/ranuts/)
 - [API](./docs/API.md)
-- [مرجع نگهدارندگان و Agentها](./CLAUDE.md)
+- [مرجع نگهدارندگان و Agentها](./AGENTS.md)
 
 ## مشارکت
 
-[مرجع نگهدارندگان و Agentها](./CLAUDE.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
+[مرجع نگهدارندگان و Agentها](./AGENTS.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
 
 ## مجوز
 

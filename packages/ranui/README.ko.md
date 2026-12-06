@@ -84,11 +84,11 @@ setTheme('system');
 - [스타일과 토큰](./docs/style-tokens-public.md)
 - [디자인과 상호작용](./docs/DESIGN.md)
 - [DOM 빌더와 시그널](https://github.com/chaxus/ran/blob/main/packages/ranview/README.md)
-- [유지 관리자와 Agent 참고](./CLAUDE.md)
+- [유지 관리자와 Agent 참고](./docs/REFERENCE.md)
 
 ## 기여
 
-[유지 관리자와 Agent 참고](./CLAUDE.md) · [CODING](./docs/CODING.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
+[유지 관리자와 Agent 참고](./docs/REFERENCE.md) · [CODING](./docs/CODING.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
 
 ## 라이선스
 

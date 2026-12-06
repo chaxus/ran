@@ -7,7 +7,7 @@ description: 'ranuts가 내보내는 모든 심볼 — 7개 진입점, 총 464�
 
 `bin/generate-api-docs.ts`(`npm run doc:api`)가 자동 생성합니다. 진입점별로 내보낸 각 심볼의
 시그니처와 한 줄 설명을 정리한 레퍼런스입니다. 설명은 소스 JSDoc에서 그대로 가져오므로 영어입니다.
-어느 진입점에서 import할지, 실행 환경 제약, 관례 등 전체 그림은 [CLAUDE.md](https://github.com/chaxus/ran/blob/main/packages/ranuts/CLAUDE.md)를 먼저 읽어 주세요.
+어느 진입점에서 import할지, 실행 환경 제약, 관례 등 전체 그림은 [AGENTS.md](https://github.com/chaxus/ran/blob/main/packages/ranuts/AGENTS.md)를 먼저 읽어 주세요.
 
 심볼이 속한 **서브패스**에서 import하세요. 예: `import { debounce } from
 'ranuts/utils'`. 루트 배럴 `ranuts`는 utils + visual 표면을 다시 내보냅니다.

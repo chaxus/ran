@@ -58,7 +58,7 @@
   "files": [
     "dist",
     "typings.d.ts",
-    "CLAUDE.md",
+    "AGENTS.md",
     "docs/API.md"
   ],
   "scripts": {

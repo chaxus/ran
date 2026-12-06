@@ -51,11 +51,11 @@ The utility IIFE exposes `ranuts_utils`; the full `dist/iife/index.iife.js` expo
 
 - [ranuts](https://ran.chaxus.com/ranuts/)
 - [API](./docs/API.md)
-- [Maintainer and agent reference](./CLAUDE.md)
+- [Maintainer and agent reference](./AGENTS.md)
 
 ## Contributing
 
-[Maintainer and agent reference](./CLAUDE.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
+[Maintainer and agent reference](./AGENTS.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
 
 ## License
 

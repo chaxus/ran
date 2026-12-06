@@ -20,7 +20,7 @@ prefer the host's installed docs for that version. If the installed version diff
 2. Read `package.json` `version` and compare it to `package-contract.json` `authoredAgainst`.
 3. Open `docs/COMPONENTS.json` for attributes, properties, events, slots and parts. If JSON is
    missing (older install), fall back to `docs/COMPONENTS.md`.
-4. Open `docs/style-tokens-public.md` only when theming. Open `docs/CODING.md` / `CLAUDE.md` /
+4. Open `docs/style-tokens-public.md` only when theming. Open `docs/CODING.md` / `docs/REFERENCE.md` /
    `AGENTS.md` only for lifecycle, form, SSR or testing contracts.
 5. Cross-check the host's `exports` / `.d.ts` for the subpath you will import. Do not use the
    website, training memory or an unreleased checkout as the attr source.
@@ -39,8 +39,8 @@ Read only the installed reference needed for the task:
 | Attributes, events, slots and parts | `docs/COMPONENTS.json` (preferred) or `docs/COMPONENTS.md` |
 | Theme overrides | `docs/style-tokens-public.md` and shipped styles |
 | Consumer quick start | `AGENTS.md` |
-| Component implementation and lifecycle | `docs/CODING.md` and relevant `CLAUDE.md` sections |
-| Form integration, submission and SSR | Relevant `CLAUDE.md` sections and exported types |
+| Component implementation and lifecycle | `docs/CODING.md` and relevant `docs/REFERENCE.md` sections |
+| Form integration, submission and SSR | Relevant `docs/REFERENCE.md` sections and exported types |
 
 For product composition, interaction, motion and browser acceptance, use the sibling
 [design skill](../design/SKILL.md). Generic design guidance does not depend on installing ranui.

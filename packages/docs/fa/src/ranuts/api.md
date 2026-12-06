@@ -8,7 +8,7 @@ description: 'همهٔ نمادهایی که ranuts صادر می‌کند — 4
 این صفحه را `bin/generate-api-docs.ts` (`npm run doc:api`) می‌سازد: مرجعی به تفکیک نقطهٔ ورود،
 شامل امضا و توضیح یک‌خطی هر نماد صادرشده که از کد و JSDoc استخراج شده و به همین دلیل انگلیسی
 است. برای آشنایی کلی (اینکه از کدام نقطهٔ ورود import کنید، محدودیت‌های محیط اجرا و قراردادها)
-نخست [CLAUDE.md](https://github.com/chaxus/ran/blob/main/packages/ranuts/CLAUDE.md) را بخوانید.
+نخست [AGENTS.md](https://github.com/chaxus/ran/blob/main/packages/ranuts/AGENTS.md) را بخوانید.
 
 از همان **زیرمسیری** که نماد به آن تعلق دارد import کنید، مثلاً `import { debounce } from
 'ranuts/utils'`. نقطهٔ ورود ریشه یعنی `ranuts` سطح utils و visual را دوباره صادر می‌کند.
