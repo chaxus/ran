@@ -10,7 +10,8 @@ test('initialize and tools/list expose ran_lookup, ran_validate, and ran_list_co
   assert.ok(init?.result);
 
   const list = handleRequest({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, catalog);
-  const tools = (list?.result as { tools: Array<{ name: string }> }).tools;
+  assert.ok(list);
+  const tools = (list.result as { tools: Array<{ name: string }> }).tools;
   assert.deepEqual(
     tools.map((t) => t.name),
     ['ran_lookup', 'ran_validate', 'ran_list_components'],
@@ -22,7 +23,8 @@ test('ran_lookup returns compact structured contract for r-button', () => {
     { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'ran_lookup', arguments: { query: 'button' } } },
     catalog,
   );
-  const text = (res?.result as { content: Array<{ text: string }> }).content[0]!.text;
+  assert.ok(res);
+  const text = (res.result as { content: Array<{ text: string }> }).content[0]!.text;
   const parsed = JSON.parse(text) as { count: number; matches: Array<{ tag: string; importPath: string }> };
   assert.equal(parsed.count, 1);
   assert.equal(parsed.matches[0]!.tag, 'r-button');
@@ -39,7 +41,8 @@ test('ran_validate passes valid markup and catches hallucinated tags and attribu
     },
     catalog,
   );
-  assert.equal((ok?.result as { isError?: boolean }).isError, false);
+  assert.ok(ok);
+  assert.equal((ok.result as { isError?: boolean }).isError, false);
 
   const bad = handleRequest(
     {
@@ -53,8 +56,9 @@ test('ran_validate passes valid markup and catches hallucinated tags and attribu
     },
     catalog,
   );
-  assert.equal((bad?.result as { isError?: boolean }).isError, true);
-  const report = JSON.parse((bad?.result as { content: Array<{ text: string }> }).content[0]!.text) as {
+  assert.ok(bad);
+  assert.equal((bad.result as { isError?: boolean }).isError, true);
+  const report = JSON.parse((bad.result as { content: Array<{ text: string }> }).content[0]!.text) as {
     valid: boolean;
     issueCount: number;
     issues: Array<{ tag: string; attribute?: string }>;
@@ -70,7 +74,8 @@ test('ran_list_components returns all 43 custom elements', () => {
     { jsonrpc: '2.0', id: 6, method: 'tools/call', params: { name: 'ran_list_components', arguments: {} } },
     catalog,
   );
-  const parsed = JSON.parse((res?.result as { content: Array<{ text: string }> }).content[0]!.text) as {
+  assert.ok(res);
+  const parsed = JSON.parse((res.result as { content: Array<{ text: string }> }).content[0]!.text) as {
     count: number;
   };
   assert.equal(parsed.count, 43);

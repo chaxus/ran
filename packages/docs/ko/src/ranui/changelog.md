@@ -14,7 +14,7 @@ description: 'ranui에서 무엇이 바뀌었는지 — 추가·변경·수정·
 Published to npm as [ranui@0.5.9](https://www.npmjs.com/package/ranui/v/0.5.9) on the `latest` tag.
 
 - **Auto-loader (`ranui/auto`, ~1 kB gzip).** Added a zero-config `MutationObserver` lazy loader (`packages/ranui/auto.ts`) that detects `<r-*>` elements in the DOM and dynamically imports only the matching component subpaths on demand ([#582](https://github.com/chaxus/ran/pull/582)).
-- **Tightened `sideEffects` & optional slim build.** Narrowed `package.json` `sideEffects` to exact registration and stylesheet entries for cleaner bundler tree-shaking, and added `RANUI_SKIP_IIFE=1` support in `bin/build.sh` paired with `@alixex/ranui-cdn` ([#582](https://github.com/chaxus/ran/pull/582)).
+- **Optional slim build (`RANUI_SKIP_IIFE=1`).** Added `RANUI_SKIP_IIFE=1` support in `bin/build.sh` to skip the legacy UMD/IIFE bundles for ESM-only pipelines, paired with `@alixex/ranui-cdn` ([#582](https://github.com/chaxus/ran/pull/582)).
 - **Custom Elements Manifest 2.1 (`custom-elements.json`).** Added standard CEM 2.1 output covering all 43 custom elements and wired `"customElements": "./custom-elements.json"` for IDE and Agent tooling ([#581](https://github.com/chaxus/ran/pull/581)).
 - **W3C DTCG Design Tokens (`tokens.json`) & 1-page quick reference.** Generated machine-readable `tokens.json` (178 tokens) and `docs/TOKENS_QUICKREF.md`, and upgraded `docs/DESIGN.md` with flat menu chrome, optical header alignment, and desktop reading scale guidelines ([#584](https://github.com/chaxus/ran/pull/584)).
 

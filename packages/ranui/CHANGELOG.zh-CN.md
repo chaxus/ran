@@ -7,7 +7,7 @@
 [ranui@0.5.9](https://www.npmjs.com/package/ranui/v/0.5.9) 已正式发布到 npm 的 `latest` 标签。
 
 - **新增按需自动加载器（`ranui/auto`，~1 kB gzip）。** 通过零配置的 `MutationObserver` 懒加载器（`packages/ranui/auto.ts`）监听 DOM 中出现的 `<r-*>` 标签并按需动态导入对应组件子路径（[#582](https://github.com/chaxus/ran/pull/582)）。
-- **收紧 `sideEffects` 与精简构建模式。** 将 `package.json` 中的 `sideEffects` 精确收窄到组件注册入口与样式文件以释放打包器 Tree-shaking，并在 `bin/build.sh` 中增加 `RANUI_SKIP_IIFE=1` 配合 `@alixex/ranui-cdn` 使用（[#582](https://github.com/chaxus/ran/pull/582)）。
+- **精简构建模式（`RANUI_SKIP_IIFE=1`）。** 在 `bin/build.sh` 中增加 `RANUI_SKIP_IIFE=1` 开关，供纯 ESM 构建流程跳过体积较大的 IIFE 产物，并与 `@alixex/ranui-cdn` 配套使用（[#582](https://github.com/chaxus/ran/pull/582)）。
 - **标准 Custom Elements Manifest 2.1（`custom-elements.json`）。** 输出覆盖全部 43 个自定义元素的标准 CEM 2.1 清单并在 `package.json` 声明 `"customElements": "./custom-elements.json"`，便于 IDE 与编程 Agent 零幻觉查验（[#581](https://github.com/chaxus/ran/pull/581)）。
 - **W3C DTCG 设计令牌（`tokens.json`）与 1 页速查表。** 生成机读 `tokens.json`（178 条 Token）与 `docs/TOKENS_QUICKREF.md`，并在 `docs/DESIGN.md` 中沉淀菜单零嵌套框、顶栏光学对齐与桌面阅读字阶三条视觉工程准则（[#584](https://github.com/chaxus/ran/pull/584)）。
 
