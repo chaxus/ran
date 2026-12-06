@@ -15,7 +15,7 @@ host's installed `docs/API.md` for that version. If the installed version differ
 `authoredAgainst`, say so and do not invent exports from memory or from a newer checkout.
 
 Read package-relative `docs/API.md` for generated utility signatures, then relevant sections of
-`CLAUDE.md` and exported declarations for other subpaths. Prefer the smallest supported public entry.
+`AGENTS.md` and exported declarations for other subpaths. Prefer the smallest supported public entry.
 Do not copy a function inventory into the product or invent an export from a newer example.
 
 Check each operation's browser, Node or SSR requirements. A package being importable in Node does

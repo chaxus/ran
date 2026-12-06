@@ -8,7 +8,7 @@ description: 'Todos los símbolos que exporta ranuts: 464 exportaciones en 7 pun
 Generada automáticamente por `bin/generate-api-docs.ts` (`npm run doc:api`). Referencia por
 punto de entrada de cada símbolo exportado, con su firma y una descripción de una línea,
 extraídas del código y su JSDoc, por lo que permanecen en inglés. Para orientarte (qué
-entrada importar, restricciones de ejecución, convenciones) lee antes [CLAUDE.md](https://github.com/chaxus/ran/blob/main/packages/ranuts/CLAUDE.md).
+entrada importar, restricciones de ejecución, convenciones) lee antes [AGENTS.md](https://github.com/chaxus/ran/blob/main/packages/ranuts/AGENTS.md).
 
 Importa desde la **subruta** dueña del símbolo, p. ej. `import { debounce } from
 'ranuts/utils'`. El barril raíz `ranuts` reexporta la superficie de utils + visual.

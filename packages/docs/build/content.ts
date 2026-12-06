@@ -112,7 +112,7 @@ export const loadDocs = (root: string, markdown: MarkdownRenderer): DocContent =
     ignore: ['node_modules', 'public', 'dist', 'bin', 'build', 'client', 'styles', 'assets', 'design-i18n'],
     // Orientation for maintainers, not a page — and VitePress excludes it for the same
     // reason, which is how its own "a bare {{ breaks the build" note used to break it.
-    ignoreFiles: ['CLAUDE.md'],
+    ignoreFiles: ['AGENTS.md', 'CLAUDE.md'],
     labelPrefix: 'docs',
   });
 

@@ -84,11 +84,11 @@ setTheme('system');
 - [سبک و توکن‌ها](./docs/style-tokens-public.md)
 - [طراحی و تعامل](./docs/DESIGN.md)
 - [سازنده DOM و سیگنال‌ها](https://github.com/chaxus/ran/blob/main/packages/ranview/README.md)
-- [مرجع نگهدارندگان و Agentها](./CLAUDE.md)
+- [مرجع نگهدارندگان و Agentها](./docs/REFERENCE.md)
 
 ## مشارکت
 
-[مرجع نگهدارندگان و Agentها](./CLAUDE.md) · [CODING](./docs/CODING.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
+[مرجع نگهدارندگان و Agentها](./docs/REFERENCE.md) · [CODING](./docs/CODING.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
 
 ## مجوز
 

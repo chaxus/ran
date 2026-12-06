@@ -8,7 +8,7 @@ description: 'Jedes von ranuts exportierte Symbol — 464 Exporte über 7 Entry 
 Von `bin/generate-api-docs.ts` (`npm run doc:api`) generiert. Referenz je Entry Point über
 jedes exportierte Symbol, mit Signatur und einzeiliger Beschreibung, aus Quelltext und JSDoc
 extrahiert — und deshalb englisch. Zur Orientierung (welchen Entry Point importieren, welche
-Laufzeit-Einschränkungen, welche Konventionen) lies zuerst [CLAUDE.md](https://github.com/chaxus/ran/blob/main/packages/ranuts/CLAUDE.md).
+Laufzeit-Einschränkungen, welche Konventionen) lies zuerst [AGENTS.md](https://github.com/chaxus/ran/blob/main/packages/ranuts/AGENTS.md).
 
 Importiere aus dem **Subpfad**, dem das Symbol gehört, z. B. `import { debounce } from
 'ranuts/utils'`. Das Root-Barrel `ranuts` reexportiert die Oberfläche von utils + visual.

@@ -100,7 +100,7 @@ describe('executable interface guidance', () => {
     const markdown = [
       '[bare](docs/DESIGN.md#visual)',
       '[sibling](./INTERACTION.md)',
-      '[parent](../CLAUDE.md)',
+      '[parent](../AGENTS.md)',
       '[normalized](../docs/../docs/CODING.md)',
       '[external](https://example.com/guide)',
       '[section](#feedback)',
@@ -114,10 +114,10 @@ describe('executable interface guidance', () => {
     expect(localReadingDependencies(markdown, 'docs/INDEX.md')).toEqual([
       'docs/docs/DESIGN.md',
       'docs/INTERACTION.md',
-      'CLAUDE.md',
+      'AGENTS.md',
       'docs/CODING.md',
     ]);
-    expect(localReadingDependencies('[bare](docs/DESIGN.md)', 'CLAUDE.md')).toEqual(['docs/DESIGN.md']);
+    expect(localReadingDependencies('[bare](docs/DESIGN.md)', 'AGENTS.md')).toEqual(['docs/DESIGN.md']);
   });
 
   it('checks executable plugin imports against public package exports', () => {
@@ -151,7 +151,7 @@ describe('executable interface guidance', () => {
       expect(files.has(`docs/${owner}.md`), `package omits docs/${owner}.md`).toBe(true);
     }
     const canonical = [...files].filter(
-      (path) => path === 'CLAUDE.md' || /^README(?:\.[^/]+)?\.md$/.test(path) || /^docs\/.+\.md$/.test(path),
+      (path) => path === 'AGENTS.md' || /^README(?:\.[^/]+)?\.md$/.test(path) || /^docs\/.+\.md$/.test(path),
     );
     const omitted = canonical.flatMap((owner) =>
       localReadingDependencies(read(owner), owner)
@@ -159,9 +159,10 @@ describe('executable interface guidance', () => {
         .map((target) => `${owner} -> ${target}`),
     );
     expect(omitted).toEqual([]);
-    expect(files.has('CLAUDE.md')).toBe(true);
+    expect(files.has('AGENTS.md')).toBe(true);
+    expect(files.has('docs/REFERENCE.md')).toBe(true);
     const plugin = read('../../plugins/ran/skills/ranui/SKILL.md');
-    const targets = new Set([...plugin.matchAll(/`((?:docs\/[^`]+\.md|CLAUDE\.md))`/g)].map((match) => match[1]));
+    const targets = new Set([...plugin.matchAll(/`((?:docs\/[^`]+\.md|AGENTS\.md))`/g)].map((match) => match[1]));
     expect(
       targets.size,
       'the installed reference table must be exercised, not silently skipped',

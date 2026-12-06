@@ -1,7 +1,7 @@
 # ranui — consumer orientation
 
 Use this file first when installing or prompting an agent against the published package.
-Contributor recipes live in [CLAUDE.md](./CLAUDE.md) and [docs/CODING.md](./docs/CODING.md).
+Contributor recipes live in [docs/REFERENCE.md](./docs/REFERENCE.md) and [docs/CODING.md](./docs/CODING.md).
 
 ## Install
 
@@ -39,8 +39,8 @@ engines on demand; only import them when the host needs them.
 | Attributes, properties, events, slots, parts | [docs/COMPONENTS.json](./docs/COMPONENTS.json) (preferred) or [docs/COMPONENTS.md](./docs/COMPONENTS.md) |
 | Public CSS variables                         | [docs/style-tokens-public.md](./docs/style-tokens-public.md)                                             |
 | Design methods + ranui token adapter         | [docs/DESIGN.md](./docs/DESIGN.md#ranui-implementation-adapter)                                          |
-| Form-associated fields / `serializeForm`     | CLAUDE.md form sections; `r-input`, `r-checkbox`, `r-select`                                             |
-| SSR                                          | `ranui/ssr` + CLAUDE.md SSR notes                                                                        |
+| Form-associated fields / `serializeForm`     | docs/REFERENCE.md form sections; `r-input`, `r-checkbox`, `r-select`                                     |
+| SSR                                          | `ranui/ssr` + docs/REFERENCE.md SSR notes                                                                |
 | Closed-shadow tests                          | `ranui/testing` (`insideShadow`, `settlePainted`)                                                        |
 | JSX / globals                                | `import type {} from 'ranui/typings'`                                                                    |
 
