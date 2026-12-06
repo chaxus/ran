@@ -3,7 +3,8 @@
 Start with the owner of the change; do not load every reference or introduce a second standard.
 
 For product positioning and website ownership, start with [PRODUCT.md](PRODUCT.md).
-`packages/docs` owns ran.chaxus.com; `packages/ranpress` owns its build mechanism.
+`packages/docs` owns ran.chaxus.com; `packages/ranpress` owns its build mechanism (with optional `vite` peerDependency);
+`packages/ranui` (`1.0.0+`) ships ESM-only (`dist/chunks/` vs `dist/pure/`); `packages/ranui-cdn` owns classic-script IIFE bundles.
 
 | Work                                                                                    | Read first                                                                                                                                           |
 | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |

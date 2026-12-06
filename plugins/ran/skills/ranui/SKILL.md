@@ -66,3 +66,14 @@ separate contracts. Verify keyboard, focus and touch behavior in the actual host
 
 If installed documentation is missing, inspect matching declarations/source and report the gap.
 Do not infer an API from the latest website, assume unreleased components exist, or silently upgrade.
+
+## Upgrading from `0.5.x` to `1.0.0`
+
+When migrating a host project from `ranui@0.5.x` to `ranui@1.0.0`:
+
+1. **Classic `<script>` IIFE bundles moved to `@alixex/ranui-cdn`**: `ranui@1.0.0` is **ESM-only** (`dist/index.iife.js`, `dist/iife/*.iife.js`, and `dist/IIFE-LICENSES.md` were removed from `ranui`, cutting unpacked size by ~75%). Replace any CDN or local script reference:
+   - `ranui/dist/iife/<name>.iife.js` → `@alixex/ranui-cdn/dist/iife/<name>.iife.js`
+   - `ranui/dist/index.iife.js` → `@alixex/ranui-cdn/dist/index.iife.js`
+2. **All ESM subpath imports stay compatible**: `ranui/style`, `ranui/button`, `ranui/auto`, `ranui/ssr`, `ranui/ssr-stream`, `ranui/markdown-static`, `ranui/builder`, `ranui/icons`, `ranui/theme`, `ranui/i18n`, and `ranui/testing` keep the same import paths.
+3. **Tree-shaking & `sideEffects` split**: Component chunks live under `dist/chunks/` (marked side-effectful so `import 'ranui/button'` is preserved); pure utilities and lazy engines (`hls`, `dash`, `mpegts`, `mermaid`) live under `dist/pure/` (tree-shakeable). Do not deep-import hashed files under `dist/chunks/` or `dist/pure/`.
+4. **Companion `@alixex/ranpress` upgrade note**: `vite` (`>=7.0.0`) is now an optional `peerDependency` of `@alixex/ranpress`, lazy-loaded only when calling `prepareDist`. Install `vite` in the host project if using `prepareDist`.

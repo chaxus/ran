@@ -1,6 +1,6 @@
 # Releasing the libraries
 
-The publishable set is **ranuts → @alixex/ranview → ranui**, in dependency order. A release may include any non-empty subset of that set. Other workspaces are not published by this workflow. All workspaces and the published libraries require **Node 24+**. Use pnpm **11.6.0**, pinned in the root `packageManager` field; the release workflow pins npm **11.20.0** for registry operations.
+The publishable set is **ranuts → @alixex/ranview → ranui → @alixex/ranpress**, in dependency order (plus standalone **`@alixex/ranui-cdn`** for classic-script IIFE CDN bundles, which were moved out of `ranui` in `1.0.0`). A release may include any non-empty subset of the 4-package core set. Other workspaces are not published by this workflow. All workspaces and the published libraries require **Node 24+**. Use pnpm **11.6.0**, pinned in the root `packageManager` field; the release workflow pins npm **11.20.0** for registry operations.
 
 ## Published stable release — 2026-11-16
 
