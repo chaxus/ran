@@ -25,12 +25,16 @@ export const NAV: SidebarNode[] = [
 
 /** Reachable from every page, but not part of the product: the page footer and the drawer's end. */
 export const SECONDARY_NAV: SidebarNode[] = [
+  { kind: 'suffix', name: 'ranview', link: '/ranview/' },
+  { kind: 'suffix', name: 'ranpress', link: '/ranpress/' },
   { kind: 'full', key: 'examples', link: '/examples/' },
   { kind: 'full', key: 'doc_editor', link: EDITOR },
   { kind: 'full', key: 'github', link: GITHUB },
 ];
 
 export const SIDEBAR: Record<string, SidebarNode[]> = {
+  '/ranview/': [{ kind: 'full', key: 'overview', link: '/ranview/' }],
+  '/ranpress/': [{ kind: 'full', key: 'overview', link: '/ranpress/' }],
   '/design/': [
     { kind: 'full', key: 'overview', link: '/design/' },
     ...DESIGN_REFERENCE.map(({ key }, i) => ({ kind: 'full' as const, key, link: DESIGN_REFERENCE_LINKS[i] })),
