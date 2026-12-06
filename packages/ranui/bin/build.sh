@@ -7,10 +7,11 @@ dist=./dist
 
 # build es (split per component, cleans dist/)
 $bin/vite build -c ./build/config.es.ts
-# build the standalone full IIFE (append to dist/)
-$bin/vite build -c ./build/config.bundle.ts
-# build standalone per-component iife bundles (dist/iife/<name>.iife.js)
-$bin/tsx ./bin/build-iife.ts
+# build standalone IIFE bundles unless skipped (ESM-only slim builds / @alixex/ranui-cdn split)
+if [ "${RANUI_SKIP_IIFE:-0}" != "1" ]; then
+  $bin/vite build -c ./build/config.bundle.ts
+  $bin/tsx ./bin/build-iife.ts
+fi
 
 $bin/tsc --declaration --emitDeclarationOnly --outDir ./dist --project tsconfig.build.json
 
@@ -33,5 +34,7 @@ printf "\nimport './typings.js';\n" >> "$dist/index.d.ts"
 # Normalize ESM declaration imports for consumers.
 node ../../bin/prepare-declarations.ts dist .
 
-# Include attributions embedded inside upstream media prebundles.
-node ./bin/copy-bundled-notices.ts
+# Include attributions embedded inside upstream media prebundles (when IIFE bundles were built).
+if [ "${RANUI_SKIP_IIFE:-0}" != "1" ]; then
+  node ./bin/copy-bundled-notices.ts
+fi
