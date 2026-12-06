@@ -28,8 +28,8 @@ catalogs:
       specifier: 7.0.2
       version: 7.0.2
     vite:
-      specifier: 8.4.0
-      version: 8.4.0
+      specifier: 8.4.1
+      version: 8.4.1
     vitest:
       specifier: 4.1.12
       version: 4.1.12
@@ -62,8 +62,8 @@ importers:
         specifier: 1.96.0
         version: 1.96.0
       prettier:
-        specifier: 3.10.1
-        version: 3.10.1
+        specifier: 3.10.2
+        version: 3.10.2
       publint:
         specifier: 0.3.25
         version: 0.3.25
@@ -72,7 +72,7 @@ importers:
         version: 7.0.2
       vite:
         specifier: 'catalog:'
-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
 
   packages/docs:
     dependencies:
@@ -109,10 +109,10 @@ importers:
         version: 7.0.2
       vite:
         specifier: 'catalog:'
-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
       vitest:
         specifier: 'catalog:'
-        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
+        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
 
   packages/im:
     dependencies:
@@ -137,10 +137,10 @@ importers:
         version: 7.0.2
       vite:
         specifier: 'catalog:'
-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
       vitest:
         specifier: 'catalog:'
-        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
+        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
 
   packages/ran-mcp:
     devDependencies:
@@ -171,10 +171,10 @@ importers:
         version: 7.0.2
       vite:
         specifier: 'catalog:'
-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
       vitest:
         specifier: 'catalog:'
-        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
+        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
 
   packages/ranui:
     dependencies:
@@ -244,10 +244,10 @@ importers:
         version: 7.0.2
       vite:
         specifier: 'catalog:'
-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
       vitest:
         specifier: 'catalog:'
-        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
+        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
 
   packages/ranui-cdn:
     devDependencies:
@@ -290,10 +290,10 @@ importers:
         version: 7.0.2
       vite:
         specifier: 'catalog:'
-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
       vitest:
         specifier: 'catalog:'
-        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
+        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
 
   packages/ranview:
     dependencies:
@@ -315,10 +315,10 @@ importers:
         version: 7.0.2
       vite:
         specifier: 'catalog:'
-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
       vitest:
         specifier: 'catalog:'
-        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
+        version: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
 
 packages:
 
@@ -2163,8 +2163,8 @@ packages:
     resolution: {integrity: sha512-C+y9x90UElAddDZmV4qOx9W53B61PO7cIqWz2dQsWlwswuq4mr8NEwytdGKboYbQlGZ3awrkTeNvcZiZNHnQ8A==}
     engines: {node: '>=20'}
 
-  prettier@3.10.1:
-    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -2404,8 +2404,8 @@ packages:
   vfile@6.0.3:
     resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
 
-  vite@8.4.0:
-    resolution: {integrity: sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==}
+  vite@8.4.1:
+    resolution: {integrity: sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -3228,7 +3228,7 @@ snapshots:
       obug: 2.1.4
       std-env: 4.2.0
       tinyrainbow: 3.1.1
-      vitest: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
+      vitest: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
 
   '@vitest/expect@4.1.12':
     dependencies:
@@ -3239,13 +3239,13 @@ snapshots:
       chai: 6.2.2
       tinyrainbow: 3.1.1
 
-  '@vitest/mocker@4.1.12(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))':
+  '@vitest/mocker@4.1.12(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -4103,7 +4103,7 @@ snapshots:
 
   powershell-utils@0.2.1: {}
 
-  prettier@3.10.1: {}
+  prettier@3.10.2: {}
 
   probe-image-size@7.4.0:
     dependencies:
@@ -4406,7 +4406,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15):
+  vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -4422,10 +4422,10 @@ snapshots:
       terser: 5.51.4
       tsx: 4.23.15
 
-  vitest@4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)):
+  vitest@4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
+      '@vitest/mocker': 4.1.12(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -4442,7 +4442,7 @@ snapshots:
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.1
-      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.1)(less@4.9.1)(terser@5.51.4)(tsx@4.23.15)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 26.6.11

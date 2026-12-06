@@ -13,7 +13,7 @@ catalog:
   terser: 5.51.4
   tsx: 4.23.15
   typescript: 7.0.2
-  vite: 8.4.0
+  vite: 8.4.1
   vitest: 4.1.12
 # Force patched versions of transitively-pulled build tools (Dependabot advisories).
 overrides:
