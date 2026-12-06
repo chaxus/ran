@@ -2,13 +2,14 @@
 
 The publishable set is **ranuts → @alixex/ranview → ranui → @alixex/ranpress**, in dependency order (plus standalone **`@alixex/ranui-cdn`** for classic-script IIFE CDN bundles, which were moved out of `ranui` in `1.0.0`). A release may include any non-empty subset of the 4-package core set. Other workspaces are not published by this workflow. All workspaces and the published libraries require **Node 24+**. Use pnpm **11.6.0**, pinned in the root `packageManager` field; the release workflow pins npm **11.20.0** for registry operations.
 
-## Published stable release — 2026-11-16
+## Published stable release — 2026-12-06
 
-| Package         | Version | npm tag |
-| --------------- | ------- | ------- |
-| ranuts          | 0.5.7   | latest  |
-| @alixex/ranview | 0.2.5   | latest  |
-| ranui           | 0.5.6   | latest  |
+| Package          | Version | npm tag |
+| ---------------- | ------- | ------- |
+| ranuts           | 0.5.7   | latest  |
+| @alixex/ranview  | 0.2.5   | latest  |
+| ranui            | 1.0.0   | latest  |
+| @alixex/ranpress | 0.2.0   | latest  |
 
 `ranuts@0.5.6` is already on npm; it finishes the [#548](https://github.com/chaxus/ran/issues/548) fix (`parseChineseNumber` sections, financial numerals, `null` for malformed or unsafe values, and the new `parseChineseNumberBigInt` / `parseChineseNumberString`).
 
