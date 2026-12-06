@@ -8,8 +8,8 @@
  * notices until a search console says so months later.
  */
 import { join } from 'node:path';
-import { readSources } from 'ranpress';
-import type { Frontmatter, MarkdownRenderer, Section, TocEntry } from 'ranpress';
+import { readSources } from '@alixex/ranpress';
+import type { Frontmatter, MarkdownRenderer, Section, TocEntry } from '@alixex/ranpress';
 import { setRenderContext } from './render-context.ts';
 import { LOCALES, ROOT_LOCALE, SITE } from './config.ts';
 import type { LocaleDef } from './config.ts';
@@ -18,7 +18,7 @@ import { designReferenceSources } from './design-reference.ts';
 import { componentElements, componentFacts } from './component-facts.ts';
 import { playground } from './playground.ts';
 import { messagesFor } from './langs/index.ts';
-import { slugify } from 'ranpress';
+import { slugify } from '@alixex/ranpress';
 
 export type DocKind = 'page' | 'notfound';
 

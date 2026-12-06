@@ -16,6 +16,7 @@ export const RELEASE_PACKAGES = [
   { directory: 'ranuts', name: 'ranuts' },
   { directory: 'ranview', name: '@alixex/ranview' },
   { directory: 'ranui', name: 'ranui' },
+  { directory: 'ranpress', name: '@alixex/ranpress' },
 ] as const;
 
 export type ReleasePackageName = (typeof RELEASE_PACKAGES)[number]['name'];
@@ -40,6 +41,7 @@ const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT, encodi
 const INTERNAL_DEPS: Record<ReleasePackageName, readonly ReleasePackageName[]> = {
   ranuts: [],
   '@alixex/ranview': ['ranuts'],
+  '@alixex/ranpress': [],
   ranui: ['ranuts', '@alixex/ranview'],
 };
 
@@ -72,10 +74,10 @@ export function validatePlan(
   }: { tag?: string; nodeVersion?: string; allowlist?: readonly unknown[] } = {},
 ) {
   assert.ok(Number(nodeVersion.split('.')[0]) >= 24, 'Release tooling requires Node 24 or newer');
-  assert.ok(values.length >= 1 && values.length <= 3, 'Release one to three libraries');
+  assert.ok(values.length >= 1 && values.length <= RELEASE_PACKAGES.length, 'Release one to four libraries');
   const selected = values.map(packageManifest);
   const libraries = allowlist.map(packageManifest);
-  assert.equal(libraries.length, 3, 'Allowlist must be the three libraries');
+  assert.equal(libraries.length, RELEASE_PACKAGES.length, 'Allowlist must match release libraries');
   for (const [index, manifest] of libraries.entries()) {
     assert.equal(manifest.name, RELEASE_PACKAGES[index].name, 'Unexpected release package or dependency order');
     assert.equal(manifest.engines?.node, '>=24.0.0', `${manifest.name}: engines must be >=24.0.0`);

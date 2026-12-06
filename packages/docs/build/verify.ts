@@ -4,7 +4,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { followRedirects, readRedirects, verifyOrExit } from 'ranpress';
+import { followRedirects, readRedirects, verifyOrExit } from '@alixex/ranpress';
 import { ORIGIN } from './config.ts';
 import { DIST_DIR } from './build.ts';
 import { legacyUrl } from './urls.ts';

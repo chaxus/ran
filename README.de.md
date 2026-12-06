@@ -11,6 +11,8 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/ranui"><img src="https://img.shields.io/npm/v/ranui?label=ranui" alt="ranui auf npm"></a>
   <a href="https://www.npmjs.com/package/ranuts"><img src="https://img.shields.io/npm/v/ranuts?label=ranuts" alt="ranuts auf npm"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranview"><img src="https://img.shields.io/npm/v/@alixex/ranview?label=ranview" alt="@alixex/ranview"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranpress"><img src="https://img.shields.io/npm/v/@alixex/ranpress?label=ranpress" alt="@alixex/ranpress"></a>
   <a href="https://github.com/chaxus/ran/actions/workflows/ci.yml"><img src="https://github.com/chaxus/ran/actions/workflows/ci.yml/badge.svg" alt="CI-Status"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/chaxus/ran" alt="MIT-Lizenz"></a>
 </p>
@@ -52,13 +54,13 @@ ran besteht aus drei Teilen, die sich einzeln nutzen lassen: **ranui**, UI-Kompo
 
 ## Pakete
 
-| Paket                                    | Wofür                                                                                                                                       |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ranui](./packages/ranui/README.de.md)   | Formulare, Dialoge, Tabellen, Markdown, Mediaplayer und KI-Chatansichten als Custom Elements, mit Themes und Hilfen für Server-Rendering.   |
-| [ranuts](./packages/ranuts/README.de.md) | Hilfsfunktionen für Strings, Farben, Zeit, Dateien, Speicher und das DOM, dazu SSE-Parsing und Zustand gestreamter Antworten.               |
-| [Ran Design](./design/README.md)         | Methoden für Komposition, Interaktion, Bewegung und belegbasierte Abnahme. Wird als Agent-Plugin ausgeliefert und setzt ranui nicht voraus. |
-
-Die Builder- und Reaktivitätsschicht von ranui erscheint separat als [@alixex/ranview](./packages/ranview/README.md).
+| Paket                                             | Wofür                                                                                                                                       |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ranui](./packages/ranui/README.de.md)            | Formulare, Dialoge, Tabellen, Markdown, Mediaplayer und KI-Chatansichten als Custom Elements, mit Themes und Hilfen für Server-Rendering.   |
+| [ranuts](./packages/ranuts/README.de.md)          | Hilfsfunktionen für Strings, Farben, Zeit, Dateien, Speicher und das DOM, dazu SSE-Parsing und Zustand gestreamter Antworten.               |
+| [@alixex/ranview](./packages/ranview/README.md)   | Framework-freie DOM- & SVG-Konstruktion mit feingranularen Signalen und statischer Serialisierung `@alixex/ranview/static`.                 |
+| [@alixex/ranpress](./packages/ranpress/README.md) | Statischer Site-Generator hinter [ran.chaxus.com](https://ran.chaxus.com/): Frontmatter, marked + shiki, Suche und Prüfung.                 |
+| [Ran Design](./design/README.md)                  | Methoden für Komposition, Interaktion, Bewegung und belegbasierte Abnahme. Wird als Agent-Plugin ausgeliefert und setzt ranui nicht voraus. |
 
 ## Schnellstart
 

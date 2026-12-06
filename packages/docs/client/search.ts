@@ -10,8 +10,8 @@
  */
 import type MiniSearch from 'minisearch';
 import { interactionCopy } from './copy';
-import { tokenize, SEARCH_FIELDS } from 'ranpress/search-shared';
-import type { SearchDoc } from 'ranpress/search-shared';
+import { tokenize, SEARCH_FIELDS } from '@alixex/ranpress/search-shared';
+import type { SearchDoc } from '@alixex/ranpress/search-shared';
 
 type Hit = SearchDoc & { score: number };
 

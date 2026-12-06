@@ -11,7 +11,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { slugify } from 'ranpress';
+import { slugify } from '@alixex/ranpress';
 import { DESIGN_REFERENCE } from './langs/design-pages.ts';
 import { messagesFor } from './langs/index.ts';
 import { LOCALES, prefixOf, type LocaleDef } from './langs/locales.ts';

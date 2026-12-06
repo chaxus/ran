@@ -11,6 +11,8 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/ranui"><img src="https://img.shields.io/npm/v/ranui?label=ranui" alt="ranui en npm"></a>
   <a href="https://www.npmjs.com/package/ranuts"><img src="https://img.shields.io/npm/v/ranuts?label=ranuts" alt="ranuts en npm"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranview"><img src="https://img.shields.io/npm/v/@alixex/ranview?label=ranview" alt="@alixex/ranview"></a>
+  <a href="https://www.npmjs.com/package/@alixex/ranpress"><img src="https://img.shields.io/npm/v/@alixex/ranpress?label=ranpress" alt="@alixex/ranpress"></a>
   <a href="https://github.com/chaxus/ran/actions/workflows/ci.yml"><img src="https://github.com/chaxus/ran/actions/workflows/ci.yml/badge.svg" alt="estado de CI"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/chaxus/ran" alt="licencia MIT"></a>
 </p>
@@ -52,13 +54,13 @@ ran tiene tres partes que se pueden usar por separado: **ranui**, componentes de
 
 ## Paquetes
 
-| Paquete                                  | Para qué sirve                                                                                                                                                              |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ranui](./packages/ranui/README.es.md)   | Formularios, diálogos, tablas, Markdown, reproductores multimedia y vistas de chat con IA como elementos personalizados, con temas y utilidades de renderizado en servidor. |
-| [ranuts](./packages/ranuts/README.es.md) | Utilidades para cadenas, color, tiempo, archivos, almacenamiento y el DOM, además de análisis de SSE y estado de respuestas en streaming.                                   |
-| [Ran Design](./design/README.md)         | Métodos de composición, interacción, movimiento y revisión basada en evidencias. Se distribuye como plugin para agentes y no requiere ranui.                                |
-
-La capa de construcción y reactividad de ranui se publica por separado como [@alixex/ranview](./packages/ranview/README.md).
+| Paquete                                           | Para qué sirve                                                                                                                                                              |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ranui](./packages/ranui/README.es.md)            | Formularios, diálogos, tablas, Markdown, reproductores multimedia y vistas de chat con IA como elementos personalizados, con temas y utilidades de renderizado en servidor. |
+| [ranuts](./packages/ranuts/README.es.md)          | Utilidades para cadenas, color, tiempo, archivos, almacenamiento y el DOM, además de análisis de SSE y estado de respuestas en streaming.                                   |
+| [@alixex/ranview](./packages/ranview/README.md)   | Construcción DOM y SVG sin framework con señales finas y serialización estática `@alixex/ranview/static`.                                                                   |
+| [@alixex/ranpress](./packages/ranpress/README.md) | Generador de sitios estáticos de [ran.chaxus.com](https://ran.chaxus.com/): frontmatter, marked + shiki, búsqueda y verificación.                                           |
+| [Ran Design](./design/README.md)                  | Métodos de composición, interacción, movimiento y revisión basada en evidencias. Se distribuye como plugin para agentes y no requiere ranui.                                |
 
 ## Inicio rápido
 

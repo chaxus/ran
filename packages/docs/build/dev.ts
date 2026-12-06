@@ -10,7 +10,7 @@
  * which is the slow half, so those are declared as full rebuilds.
  */
 import { join } from 'node:path';
-import { createDevServer } from 'ranpress';
+import { createDevServer } from '@alixex/ranpress';
 import { LOCALES } from './config.ts';
 import { build, DIST_DIR, ROOT } from './build.ts';
 
