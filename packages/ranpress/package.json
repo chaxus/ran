@@ -1,6 +1,6 @@
 {
   "name": "@alixex/ranpress",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The static site generator behind ran.chaxus.com — mechanism only; the site supplies its own policy",
   "type": "module",
   "main": "./dist/index.js",
