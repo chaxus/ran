@@ -4,9 +4,9 @@
   "sources": [
     {
       "source": "design/DESIGN.md",
-      "sha256": "716fe968001d8fc15a702ae5967fbeabee2298adb6e196cb50ab08f34ddbbb39",
+      "sha256": "bc154dcf35e839a704e656815ddf2d587b6b161a16addd465edc121624f5fde6",
       "output": "DESIGN.md",
-      "outputSha256": "b3af7d29b68a24c1ea04f982a7be08b78059147b763b077ba74213d6406bcbcd"
+      "outputSha256": "a85df869a639e51c7dae2d788c914e0d21c6475cb00cb32d166e9c98daac5aa3"
     },
     {
       "source": "design/README.md",
