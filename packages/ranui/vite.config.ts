@@ -174,6 +174,7 @@ export const es: BuildOptions = {
       'utils/i18n': resolve(__dirname, 'utils/i18n/index.ts'),
       ssg: resolve(__dirname, 'utils/ssg.ts'),
       index: resolve(__dirname, 'index.ts'),
+      auto: resolve(__dirname, 'auto.ts'),
       builder: resolve(__dirname, 'builder.ts'),
       ssr: resolve(__dirname, 'ssr.ts'),
       'ssr-stream': resolve(__dirname, 'ssr-stream.ts'),

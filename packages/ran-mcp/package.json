@@ -1,0 +1,30 @@
+{
+  "name": "@alixex/ran-mcp",
+  "version": "0.1.0",
+  "description": "Zero-dependency Model Context Protocol (MCP) server for ran: instant component lookup (ran_lookup) and attribute validation (ran_validate) backed by ranui's custom-elements.json & COMPONENTS.json.",
+  "type": "module",
+  "license": "MIT",
+  "author": "chaxus",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "ran-mcp": "./src/cli.ts"
+  },
+  "exports": {
+    ".": "./src/server.ts",
+    "./catalog": "./src/catalog.ts"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chaxus/ran.git",
+    "directory": "packages/ran-mcp"
+  }
+}
