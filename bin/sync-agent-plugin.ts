@@ -37,12 +37,13 @@ export function verifyLocalLinks(root: string, files: string[]): void {
  * are absent so those tests keep covering portable-reference closure.
  */
 export function verifyPackageContracts(root: string): void {
-  const present = (['ranui', 'ranuts'] as const).filter((name) =>
+  const present = (['ranui', 'ranuts', 'ranview', 'ranpress'] as const).filter((name) =>
     existsSync(path.join(root, 'packages', name, 'package.json')),
   );
   if (present.length === 0) return;
   for (const name of present) {
     const pkg = JSON.parse(readFileSync(path.join(root, 'packages', name, 'package.json'), 'utf8')) as {
+      name: string;
       version: string;
     };
     const contractPath = path.join(root, 'plugins/ran/skills', name, 'package-contract.json');
@@ -54,7 +55,7 @@ export function verifyPackageContracts(root: string): void {
       apiSource?: string;
       tokenSource?: string;
     };
-    if (contract.package !== name) throw new Error(`${name} package-contract.json: wrong package field`);
+    if (contract.package !== pkg.name) throw new Error(`${name} package-contract.json: wrong package field`);
     if (contract.authoredAgainst !== pkg.version)
       throw new Error(
         `${name} package-contract.json authoredAgainst ${contract.authoredAgainst} != packages/${name} ${pkg.version}`,
