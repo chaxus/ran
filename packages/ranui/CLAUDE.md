@@ -12,6 +12,19 @@ SSR is `ranui/ssr`; closed-shadow test helpers are `ranui/testing`.
 Component skeletons, internal imports and repository commands below are for library contributors.
 Consumers start with the installed public API and their host application's existing conventions.
 
+### Quick Index (jump directly instead of reading the whole file)
+
+| Section                                           | Approx. Lines | Use when                                                                                           |
+| ------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------- |
+| [Project Layout](#project-layout)                 | ~55–95        | Build output (`dist/chunks/` vs `dist/pure/`), `sideEffects`, file map                             |
+| [Component Architecture](#component-architecture) | ~95–255       | Canonical skeleton, Shadow DOM, `createRef`, lifecycle, SSR (`pnpm -F ranui new:component <name>`) |
+| [Utility Reference](#utility-reference)           | ~255–660      | `builder`, `FloatingController`, `theme`, `i18n`, `router`, `adoptStyles`                          |
+| [LESS Conventions](#less-conventions)             | ~660–710      | Shadow DOM LESS rules, tokens, dark mode                                                           |
+| [Component Reference](#component-reference)       | ~710–1070     | Per-component implementation notes & edge cases                                                    |
+| [Testing](#testing)                               | ~1070–1345    | Unit/contract tests, SSR tests, Playwright E2E & visual tests                                      |
+| [Build & Config](#build--config)                  | ~1345–1375    | Vite ESM build, declarations, `@alixex/ranui-cdn`                                                  |
+| [Common Pitfalls](#common-pitfalls)               | ~1375–1425    | Known traps & published type consumer contracts                                                    |
+
 ---
 
 ## Standards — choose the relevant owner

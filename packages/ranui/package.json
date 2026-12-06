@@ -212,6 +212,7 @@
     "doc:changelog": "tsx ./bin/generate-changelog-docs.ts",
     "doc:changelog:check": "tsx ./bin/generate-changelog-docs.ts --check",
     "check:attrs": "tsx ./bin/check-component-attrs.ts",
+    "new:component": "tsx ./bin/new-component.ts",
     "verify:design": "tsx ./bin/verify-design-rules.ts --ignore components/math/temml.css",
     "prepack": "pnpm run build",
     "test:visual": "node ./bin/visual.ts check"
