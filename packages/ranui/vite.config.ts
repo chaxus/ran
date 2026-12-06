@@ -177,6 +177,7 @@ export const es: BuildOptions = {
       builder: resolve(__dirname, 'builder.ts'),
       ssr: resolve(__dirname, 'ssr.ts'),
       'ssr-stream': resolve(__dirname, 'ssr-stream.ts'),
+      'markdown-static': resolve(__dirname, 'markdown-static.ts'),
       theme: resolve(__dirname, 'theme.ts'),
       testing: resolve(__dirname, 'testing.ts'),
       i18n: resolve(__dirname, 'i18n.ts'),
