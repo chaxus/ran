@@ -43,5 +43,8 @@ describe('ranui/markdown-static', () => {
     expect(renderMathToHtml('a^2 + b^2 = c^2', false)).toContain('<math');
     expect(slugifyHeading('Hello World 2026!')).toBe('hello-world-2026');
     expect(slugifyHeading('零成本边缘认证')).toBe('零成本边缘认证');
+    expect(slugifyHeading('Hello <code>world</code>')).toBe('hello-world');
+    expect(slugifyHeading('<scr<script>ipt>')).not.toContain('script');
+    expect(slugifyHeading('<'.repeat(50000))).toBe('section');
   });
 });
