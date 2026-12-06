@@ -27,7 +27,7 @@ const OUTPUT_FILE = path.join(ROOT, 'docs', 'API.md');
 // counts, entry-point blurbs); the per-symbol descriptions stay English because they are
 // extracted verbatim from source JSDoc, which is written in English by convention, and each
 // page says so. The per-language trees are manual 1:1 mirrors of `src/` (see
-// packages/docs/CLAUDE.md), enforced by `pnpm -F docs check:langs`.
+// packages/docs/AGENTS.md), enforced by `pnpm -F docs check:langs`.
 const sitePagePath = (dir: DocLocaleDir): string =>
   path.join(ROOT, '..', 'docs', ...(dir ? [dir] : []), 'src', 'ranuts', 'api.md');
 const TSCONFIG = path.join(ROOT, 'tsconfig.json');
@@ -421,13 +421,13 @@ async function main(): Promise<void> {
     };
 
     // The tarball copy: English, and CLAUDE.md sits one directory up from `docs/API.md`.
-    await emit(OUTPUT_FILE, renderPage('', '[../CLAUDE.md](../CLAUDE.md)'));
+    await emit(OUTPUT_FILE, renderPage('', '[../AGENTS.md](../AGENTS.md)'));
 
     // Docs-site copies. Two edits against the tarball version and both would be wrong to
     // skip: frontmatter, so each page gets its own <title>/<meta description> rather than
     // inheriting the site defaults; and the CLAUDE.md link, which resolves inside the npm
     // tarball but 404s on the site — point it at GitHub instead.
-    const siteClaudeLink = `[CLAUDE.md](${REPO_BLOB}/CLAUDE.md)`;
+    const siteClaudeLink = `[AGENTS.md](${REPO_BLOB}/AGENTS.md)`;
     for (const dir of DOC_LOCALE_DIRS) {
       const copy = API_PAGE_COPY[dir];
       await emit(

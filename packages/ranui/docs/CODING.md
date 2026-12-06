@@ -2,9 +2,9 @@
 
 > The engineering standard for **library code** — written for humans and AI agents.
 > [DESIGN.md](./DESIGN.md) governs what a component looks like; this file governs how it is
-> built. [CLAUDE.md](../CLAUDE.md) is the _reference_ — the canonical component skeleton,
+> built. [REFERENCE.md](./REFERENCE.md) is the _reference_ — the canonical component skeleton,
 > the utility APIs, the per-component notes — and this file is the _rules_ that skeleton
-> exists to satisfy. Where they overlap, CLAUDE.md shows the code; this file says why.
+> exists to satisfy. Where they overlap, REFERENCE.md shows the code; this file says why.
 
 ## How to use this file
 
@@ -16,7 +16,7 @@
 - When a rule does not fit, say so in the pull request rather than quietly bending it.
 
 Conflict resolution order: **user goals → verified evidence → DESIGN.md → this file →
-CLAUDE.md → shipped patterns → general heuristics.**
+REFERENCE.md → shipped patterns → general heuristics.**
 
 ## What is machine-checked
 
@@ -55,7 +55,7 @@ needed identical reposition-on-scroll behaviour.
 
 ## 2. The component skeleton
 
-The full canonical pattern is in [CLAUDE.md](../CLAUDE.md) ("Component Architecture"). The
+The full canonical pattern is in [REFERENCE.md](./REFERENCE.md) ("Component Architecture"). The
 rules it encodes:
 
 - **Extend `RanElement`, register with `defineSSR`.** Never `customElements.define` directly

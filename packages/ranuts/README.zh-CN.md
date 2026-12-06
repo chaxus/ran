@@ -51,11 +51,11 @@ console.log(rgbToHex(1, 2, 3)); // #010203
 
 - [ranuts](https://ran.chaxus.com/cn/ranuts/)
 - [API](./docs/API.md)
-- [维护者与 Agent 参考](./CLAUDE.md)
+- [维护者与 Agent 参考](./AGENTS.md)
 
 ## 参与贡献
 
-[维护者与 Agent 参考](./CLAUDE.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
+[维护者与 Agent 参考](./AGENTS.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
 
 ## 许可证
 

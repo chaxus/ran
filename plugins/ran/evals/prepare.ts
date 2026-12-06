@@ -13,7 +13,7 @@ const guidancePaths = [
   'plugins/ran/skills',
   'plugins/ranui/skills',
   'packages/ranui/docs',
-  'packages/ranui/CLAUDE.md',
+  'packages/ranui/docs/REFERENCE.md',
 ];
 function workingGuidance(folder: string): string[] {
   if (!existsSync(path.join(repo, folder))) return [];

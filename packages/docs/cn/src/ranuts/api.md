@@ -7,7 +7,7 @@ description: 'ranuts 导出的全部符号 — 7 个入口点，共 464 个导�
 
 由 `bin/generate-api-docs.ts`（`npm run doc:api`）自动生成：按入口点列出每一个导出
 符号的签名与一行描述。描述直接提取自源码 JSDoc，因此保持英文。使用指引（该从哪个
-入口导入、运行环境约束、约定）请先阅读 [CLAUDE.md](https://github.com/chaxus/ran/blob/main/packages/ranuts/CLAUDE.md)。
+入口导入、运行环境约束、约定）请先阅读 [AGENTS.md](https://github.com/chaxus/ran/blob/main/packages/ranuts/AGENTS.md)。
 
 请从符号所属的**子路径**导入，例如 `import { debounce } from
 'ranuts/utils'`。根入口 `ranuts` 重新导出 utils + visual 的全部符号。

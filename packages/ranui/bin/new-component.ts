@@ -5,7 +5,7 @@
  *   pnpm -F ranui new:component <kebab-name> [--dry-run] [--root <dir>]
  *
  * Creates `components/<name>/index.ts`, `components/<name>/index.less`, and
- * `test/unit/<name>.contract.test.ts` following `CLAUDE.md` and `docs/CODING.md`.
+ * `test/unit/<name>.contract.test.ts` following `docs/REFERENCE.md` and `docs/CODING.md`.
  */
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';

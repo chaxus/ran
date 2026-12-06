@@ -84,11 +84,11 @@ setTheme('system');
 - [样式与 Token](./docs/style-tokens-public.md)
 - [设计与交互](./docs/DESIGN.md)
 - [DOM 构建器与信号](https://github.com/chaxus/ran/blob/main/packages/ranview/README.md)
-- [维护者与 Agent 参考](./CLAUDE.md)
+- [维护者与 Agent 参考](./docs/REFERENCE.md)
 
 ## 参与贡献
 
-[维护者与 Agent 参考](./CLAUDE.md) · [CODING](./docs/CODING.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
+[维护者与 Agent 参考](./docs/REFERENCE.md) · [CODING](./docs/CODING.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
 
 ## 许可证
 

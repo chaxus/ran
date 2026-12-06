@@ -51,11 +51,11 @@ Das Utility-IIFE stellt `ranuts_utils` bereit, das vollständige `dist/iife/inde
 
 - [ranuts](https://ran.chaxus.com/de/ranuts/)
 - [API](./docs/API.md)
-- [Referenz für Maintainer und Agents](./CLAUDE.md)
+- [Referenz für Maintainer und Agents](./AGENTS.md)
 
 ## Mitwirken
 
-[Referenz für Maintainer und Agents](./CLAUDE.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
+[Referenz für Maintainer und Agents](./AGENTS.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
 
 ## Lizenz
 

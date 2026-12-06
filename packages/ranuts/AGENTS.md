@@ -86,7 +86,7 @@ packages/ranuts/
 │   ├── build.sh              # build (tsc types + vite es/umd)
 │   └── generate-api-docs.ts  # ⭐ doc:api — emits docs/API.md from source + JSDoc
 ├── docs/API.md               # ⭐ generated API reference (do not hand-edit)
-├── CLAUDE.md                 # this file
+├── AGENTS.md                 # this file
 ├── vite.config.ts            # multi-entry es + umd build
 ├── vitest.config.ts          # tests (node env, '@' alias)
 └── package.json              # "exports" map ↔ entry points above
@@ -235,7 +235,7 @@ Semantics you need before writing one:
 uses `requestAnimationFrame` in a browser and a microtask elsewhere.
 
 `<r-conversation>` in ranui is the DOM consumer of all of this — see
-[ranui/CLAUDE.md](../ranui/CLAUDE.md#r-conversation).
+[ranui/docs/REFERENCE.md](../ranui/docs/REFERENCE.md#r-conversation).
 
 ## Following the bottom of a scroller
 

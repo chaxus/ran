@@ -51,11 +51,11 @@ console.log(rgbToHex(1, 2, 3)); // #010203
 
 - [ranuts](https://ran.chaxus.com/ko/ranuts/)
 - [API](./docs/API.md)
-- [유지 관리자와 Agent 참고](./CLAUDE.md)
+- [유지 관리자와 Agent 참고](./AGENTS.md)
 
 ## 기여
 
-[유지 관리자와 Agent 참고](./CLAUDE.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
+[유지 관리자와 Agent 참고](./AGENTS.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
 
 ## 라이선스
 

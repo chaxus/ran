@@ -51,11 +51,11 @@ console.log(rgbToHex(1, 2, 3)); // #010203
 
 - [ranuts](https://ran.chaxus.com/ja/ranuts/)
 - [API](./docs/API.md)
-- [メンテナーと Agent 向け資料](./CLAUDE.md)
+- [メンテナーと Agent 向け資料](./AGENTS.md)
 
 ## 貢献
 
-[メンテナーと Agent 向け資料](./CLAUDE.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
+[メンテナーと Agent 向け資料](./AGENTS.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
 
 ## ライセンス
 

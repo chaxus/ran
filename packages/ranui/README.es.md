@@ -84,11 +84,11 @@ setTheme('system');
 - [Estilos y tokens](./docs/style-tokens-public.md)
 - [Diseño e interacción](./docs/DESIGN.md)
 - [Constructor DOM y señales](https://github.com/chaxus/ran/blob/main/packages/ranview/README.md)
-- [Referencia para mantenedores y agentes](./CLAUDE.md)
+- [Referencia para mantenedores y agentes](./docs/REFERENCE.md)
 
 ## Contribuir
 
-[Referencia para mantenedores y agentes](./CLAUDE.md) · [CODING](./docs/CODING.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
+[Referencia para mantenedores y agentes](./docs/REFERENCE.md) · [CODING](./docs/CODING.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
 
 ## Licencia
 

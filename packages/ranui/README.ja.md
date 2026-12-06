@@ -84,11 +84,11 @@ setTheme('system');
 - [スタイルとトークン](./docs/style-tokens-public.md)
 - [デザインと操作](./docs/DESIGN.md)
 - [DOM ビルダーとシグナル](https://github.com/chaxus/ran/blob/main/packages/ranview/README.md)
-- [メンテナーと Agent 向け資料](./CLAUDE.md)
+- [メンテナーと Agent 向け資料](./docs/REFERENCE.md)
 
 ## 貢献
 
-[メンテナーと Agent 向け資料](./CLAUDE.md) · [CODING](./docs/CODING.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
+[メンテナーと Agent 向け資料](./docs/REFERENCE.md) · [CODING](./docs/CODING.md) · [AGENTS.md](https://github.com/chaxus/ran/blob/main/AGENTS.md)
 
 ## ライセンス
 
