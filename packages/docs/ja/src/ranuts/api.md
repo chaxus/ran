@@ -1,6 +1,6 @@
 ---
 title: ranuts API リファレンス
-description: 'ranuts がエクスポートする全シンボル —— 7 個のエントリーポイント、計 464 件のエクスポートを、シグネチャと説明つきで。'
+description: 'ranuts がエクスポートする全シンボル —— 7 個のエントリーポイント、計 470 件のエクスポートを、シグネチャと説明つきで。'
 ---
 
 # ranuts API（自動生成）
@@ -13,11 +13,11 @@ JSDoc をそのまま取り出したものなので英語のままです。ど�
 そのシンボルを持つ**サブパス**から import してください。たとえば `import { debounce } from
 'ranuts/utils'`。ルートの `ranuts` は utils + visual の面を再エクスポートします。
 
-**464 件のエクスポート**、エントリーポイント 7 個。
+**470 件のエクスポート**、エントリーポイント 7 個。
 
 ## エントリーポイント
 
-- [`ranuts/utils`](#ranuts-utils) — ブラウザ向けおよび汎用のユーティリティ · _ブラウザ + node_ · 373 件のエクスポート
+- [`ranuts/utils`](#ranuts-utils) — ブラウザ向けおよび汎用のユーティリティ · _ブラウザ + node_ · 379 件のエクスポート
 - [`ranuts/sw`](#ranuts-sw) — Service Worker のキャッシュ戦略とプリキャッシュのプロトコル · _service worker のみ_ · 9 件のエクスポート
 - [`ranuts/visual`](#ranuts-visual) — 2D レンダリングエンジン（Canvas / WebGL / WebGPU） · _ブラウザのみ_ · 16 件のエクスポート
 - [`ranuts/i18n`](#ranuts-i18n) — フレームワーク非依存の i18n エンジン（ranuts/utils からも再エクスポート） · _ブラウザ + node_ · 9 件のエクスポート
@@ -146,7 +146,7 @@ import { /* … */ } from 'ranuts/utils';
 - `hue2rgb(p: number, q: number, t: number) => number`
 - `imageRequest(url?: string) => Promise<number>` — Request an image (used to time the network)
 - `indexForOffset(offsets: readonly number[], offset: number) => number` — Binary-search which chunk a global offset falls into — the last index
-- `inflateRaw(data: Uint8Array) => Promise<Uint8Array>` — Decompress raw DEFLATE bytes (no zlib or gzip wrapper) — the form ZIP
+- `inflateRaw(data: Uint8Array, options?: InflateRawOptions) => Promise<Uint8Array>` — Decompress raw DEFLATE bytes (no zlib or gzip wrapper) — the form ZIP
 - `inverseLerp(a: number, b: number, value: number) => number` — Inverse of `lerp` — where `value` sits between `a` and `b`, as 0..1. Returns 0 when `a === b`. Not clamped.
 - `isBrokenChrmChunk(data: Uint8Array) => boolean` — Return true when a `cHRM` chunk has invalid length, out-of-range coordinates,
 - `isBrokenIccpChunk(data: Uint8Array) => boolean` — Return true when an `iCCP` chunk has an empty/missing keyword, unsupported
@@ -214,7 +214,7 @@ import { /* … */ } from 'ranuts/utils';
 - `readFileAsText(blob: Blob, encoding?: string) => Promise<string>` — Read a File / Blob as text
 - `readFileAsUint8Array(blob: Blob) => Promise<Uint8Array<ArrayBuffer>>` — Read a File / Blob as a Uint8Array (pair with checkEncoding / arrayBufferToString for encoding sniffing)
 - `readZipEntries(bytes: Uint8Array) => ZipEntry[]` — Read an archive's central directory. Returns `[]` for anything that is not
-- `readZipEntry(bytes: Uint8Array, entry: string | ZipEntry) => Promise<Uint8Array | null>` — Extract one entry's decompressed bytes. Resolves `null` when the entry is
+- `readZipEntry(bytes: Uint8Array, entry: string | ZipEntry, options?: ReadZipEntryOptions) => Promise<Uint8Array | null>` — Extract one entry's decompressed bytes. Resolves `null` when the entry is
 - `remap(value: number, a1: number, a2: number, b1: number, b2: number) => number` — Linearly remap `value` from range `[a1, a2]` onto `[b1, b2]`. Not clamped (GLSL-style map).
 - `removeClassToElement(element: Element, removeClass: string) => void` — Remove a class from an element
 - `replaceOld(source: any, name: string, replacement: (...args: unknown[]) => unknown, isForced?: boolean) => () => void` — Replace a property on an object, wrapping whatever was there before.
@@ -260,6 +260,7 @@ import { /* … */ } from 'ranuts/utils';
 - `truncate(value: string, options: TruncateOptions | number) => string` — Shorten a string to a maximum length, marking the cut with an ellipsis.
 - `truncateWithMarker(text: string, max: number, marker?: string) => string` — Cut text to `max` characters and mark that it was cut.
 - `useI18n<TDict extends StringValues<TDict> = MessageDict>() => I18nCore<TDict> | null` — The active global instance, or null when none was created. Pass the same
+- `validateZipSafety(bytes: Uint8Array, limits?: ZipSafetyLimits) => ZipEntry[]` — Validate a ZIP archive's container structure against safety limits without
 - `vibrance(color: RGB, amount: number) => RGB` — Vibrance — saturates muted colours more than already-saturated ones. `amount` > 0 boosts, < 0 mutes. Channels in 0..1.
 - `watchMediaQuery(query: string, callback: (matches: boolean) => void) => (() => void)` — Watch a media query. The callback **fires once synchronously with the
 - `whenIdle(callback: () => void, options?: WhenIdleOptions) => (() => void)` — Run a callback while the browser is idle, falling back to setTimeout where
@@ -290,6 +291,7 @@ import { /* … */ } from 'ranuts/utils';
 - `class TOTP`
 - `class WebDB` — A Promise wrapper over IndexedDB. The native API is event-callback and
 - `class WorkerClient` — A worker client with request ids. The request type `Req` is defined by the
+- `class ZipLimitError` — Error thrown when a ZIP archive or entry violates a configured safety limit
 
 ### インターフェース
 
@@ -321,6 +323,7 @@ import { /* … */ } from 'ranuts/utils';
 - `interface IDBCollection` — A store name bound once, values unwrapped, failures folded into the empty case
 - `interface IDBResult` — The uniform result shape of every IndexedDB operation. Every method
 - `interface IDBStoreSchema` — Declarative schema for object stores. `openDataBase` creates the missing
+- `interface InflateRawOptions`
 - `interface JsonStore`
 - `interface LoadScriptOptions`
 - `interface LocalePath`
@@ -339,6 +342,7 @@ import { /* … */ } from 'ranuts/utils';
 - `interface PortBridge` — A point-to-point bridge over MessagePort.
 - `interface PrefetchOptions`
 - `interface RaceGuard`
+- `interface ReadZipEntryOptions`
 - `interface ReportConfig`
 - `interface ResolveLocaleOptions`
 - `interface RewriteZipOptions`
@@ -367,6 +371,7 @@ import { /* … */ } from 'ranuts/utils';
 - `interface WorkerResponseBase` — A response must at least echo the request id so the two can be paired
 - `interface XmlTagMatch` — Quote-aware, regex-free XML tag scanner for lightweight streaming or
 - `interface ZipEntry` — One entry as described by the archive's central directory.
+- `interface ZipSafetyLimits`
 
 ### 型
 
@@ -388,6 +393,7 @@ import { /* … */ } from 'ranuts/utils';
 - `type TextLanguage` — Coarse script bucket: the four writing systems that need different handling, plus
 - `type TranslateParams`
 - `type TruncatePosition` — Which end of the string gets dropped when it is too long.
+- `type ZipSafetyViolationCode` — Machine-readable reason why a ZIP archive or entry was rejected by safety checks.
 
 ### 定数
 
