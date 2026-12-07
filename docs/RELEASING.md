@@ -6,7 +6,7 @@ The publishable set is **ranuts → @alixex/ranview → ranui → @alixex/ranpre
 
 | Package          | Version | npm tag |
 | ---------------- | ------- | ------- |
-| ranuts           | 0.5.7   | latest  |
+| ranuts           | 0.5.8   | latest  |
 | @alixex/ranview  | 0.2.5   | latest  |
 | ranui            | 1.0.0   | latest  |
 | @alixex/ranpress | 0.2.0   | latest  |
@@ -16,7 +16,7 @@ The publishable set is **ranuts → @alixex/ranview → ranui → @alixex/ranpre
 Prepare and publish `@alixex/ranview@0.2.5` and `ranui@0.5.6` together with the Release libraries workflow on `main` (`publish=true`, channel `latest`, `packages=@alixex/ranview,ranui`). ranui's server-rendered elements now replace their Declarative Shadow DOM snapshot on upgrade, and ranview's server DOM gains the `replaceChildren`, `insertBefore` and `children` that path uses, so the two ship together. See the [ranui changelog](../packages/ranui/CHANGELOG.md) for the rest. Install them directly:
 
 ```sh
-npm install ranui@0.5.6 @alixex/ranview@0.2.5 ranuts@0.5.7
+npm install ranui@0.5.6 @alixex/ranview@0.2.5 ranuts@0.5.8
 ```
 
 Bump only the packages that changed. Keep internal dependencies as `workspace:*`: pnpm materializes the exact workspace versions in the archives. A selected package may depend on an already-published companion at that exact version; verification rejects unresolved `workspace:` ranges. Update the lockfile if needed and commit the version/changelog changes before preparing the final artifacts.
