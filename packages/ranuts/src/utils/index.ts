@@ -212,15 +212,24 @@ import type { Deferred, RaceGuard } from './async';
 import {
   ZIP_DEFLATE,
   ZIP_STORED,
+  ZipLimitError,
   createZip,
   crc32,
   inflateRaw,
   readZipEntries,
   readZipEntry,
   rewriteZip,
+  validateZipSafety,
   zipHasEntry,
 } from './zip';
-import type { RewriteZipOptions, ZipEntry } from './zip';
+import type {
+  InflateRawOptions,
+  ReadZipEntryOptions,
+  RewriteZipOptions,
+  ZipEntry,
+  ZipSafetyLimits,
+  ZipSafetyViolationCode,
+} from './zip';
 import { Monitor } from './monitor';
 import { getStatus, status } from './network';
 import { noop } from './noop';
@@ -459,9 +468,11 @@ export {
   inflateRaw,
   readZipEntries,
   readZipEntry,
+  validateZipSafety,
   zipHasEntry,
   rewriteZip,
   createZip,
+  ZipLimitError,
   ZIP_STORED,
   ZIP_DEFLATE,
   arrayBufferToString,
@@ -617,7 +628,11 @@ export type {
   DoubleTapDetector,
   DoubleTapDetectorOptions,
   ZipEntry,
+  InflateRawOptions,
+  ReadZipEntryOptions,
   RewriteZipOptions,
+  ZipSafetyLimits,
+  ZipSafetyViolationCode,
   ResolveLocaleOptions,
   OffsetRange,
   PaginateOptions,

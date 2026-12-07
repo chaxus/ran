@@ -62,6 +62,41 @@ export const crc32 = (data: Uint8Array): number => {
   return (c ^ 0xffffffff) >>> 0;
 };
 
+/** Machine-readable reason why a ZIP archive or entry was rejected by safety checks. */
+export type ZipSafetyViolationCode =
+  | 'invalid-archive'
+  | 'entry-count'
+  | 'entry-size'
+  | 'total-size'
+  | 'compression-ratio'
+  | 'overlapping-entries'
+  | 'truncated-entry'
+  | 'path-traversal'
+  | 'duplicate-entry'
+  | 'decompressed-size';
+
+/**
+ * @description: Error thrown when a ZIP archive or entry violates a configured safety limit
+ * (such as overlapping entries, path traversal, duplicate names, or a decompression byte cap).
+ */
+export class ZipLimitError extends Error {
+  readonly code: ZipSafetyViolationCode;
+
+  constructor(code: ZipSafetyViolationCode, message: string) {
+    super(message);
+    this.name = 'ZipLimitError';
+    this.code = code;
+  }
+}
+
+export interface InflateRawOptions {
+  /**
+   * Hard byte cap on decompressed output. When set, the stream is cancelled as soon as
+   * output crosses this threshold and `ZipLimitError('decompressed-size', ...)` is thrown.
+   */
+  maxBytes?: number;
+}
+
 /**
  * @description: Decompress raw DEFLATE bytes (no zlib or gzip wrapper) — the form ZIP
  * stores entries in — using the platform's `DecompressionStream`.
@@ -71,25 +106,39 @@ export const crc32 = (data: Uint8Array): number => {
  * `TypeError`.
  *
  * @param {Uint8Array} data raw DEFLATE bytes
+ * @param {InflateRawOptions} options optional decompression guard (`maxBytes`)
  * @return {Promise<Uint8Array>} the decompressed bytes
+ * @throws {ZipLimitError} when `maxBytes` is exceeded
  * @throws when `DecompressionStream` is unavailable or the data is corrupt
  */
-export const inflateRaw = async (data: Uint8Array): Promise<Uint8Array> => {
+export const inflateRaw = async (data: Uint8Array, options?: InflateRawOptions): Promise<Uint8Array> => {
   if (typeof DecompressionStream === 'undefined') {
     throw new Error('DecompressionStream is not available in this runtime');
   }
+  const maxBytes = options?.maxBytes;
   const stream = new DecompressionStream('deflate-raw');
   const writer = stream.writable.getWriter();
   const reader = stream.readable.getReader();
   // Not awaited: `write` only resolves once the chunk is consumed, and nothing consumes it
   // until the read loop below starts — awaiting here deadlocks. Errors surface on `read`.
-  void writer.write(data as Uint8Array<ArrayBuffer>);
-  void writer.close();
+  // Swallowing rejections on the writer side prevents unhandled rejections if the reader
+  // cancels early on a `maxBytes` violation.
+  void writer.write(data as Uint8Array<ArrayBuffer>).catch(() => {});
+  void writer.close().catch(() => {});
   const chunks: Uint8Array[] = [];
+  let total = 0;
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;
-    if (value) chunks.push(value);
+    if (value) {
+      total += value.length;
+      if (maxBytes !== undefined && total > maxBytes) {
+        void reader.cancel().catch(() => {});
+        void writer.abort().catch(() => {});
+        throw new ZipLimitError('decompressed-size', `Decompressed size exceeds limit of ${maxBytes} bytes`);
+      }
+      chunks.push(value);
+    }
   }
   return concat(chunks);
 };
@@ -217,33 +266,218 @@ export const readZipEntries = (bytes: Uint8Array): ZipEntry[] => {
 export const zipHasEntry = (bytes: Uint8Array, name: string): boolean =>
   readZipEntries(bytes).some((entry) => entry.name === name);
 
+export interface ReadZipEntryOptions {
+  /**
+   * Hard byte cap on the extracted entry (applies to both STORED and DEFLATE entries).
+   * Throws `ZipLimitError('decompressed-size', ...)` if exceeded.
+   */
+  maxBytes?: number;
+}
+
 /**
  * @description: Extract one entry's decompressed bytes. Resolves `null` when the entry is
  * missing, is a directory, is truncated, or uses a compression method other than STORED
- * and DEFLATE.
+ * and DEFLATE. When `options.maxBytes` is set and exceeded, throws `ZipLimitError`.
  *
  * @param {Uint8Array} bytes the whole archive
  * @param {string | ZipEntry} entry entry name, or an entry from `readZipEntries`
+ * @param {ReadZipEntryOptions} options optional extraction guard (`maxBytes`)
  * @return {Promise<Uint8Array | null>}
+ * @throws {ZipLimitError} when `options.maxBytes` is exceeded
  * @example
  * ```ts
- * const xml = await readZipEntry(docx, 'word/document.xml');
+ * const xml = await readZipEntry(docx, 'word/document.xml', { maxBytes: 16 * 1024 * 1024 });
  * if (xml) parse(new TextDecoder().decode(xml));
  * ```
  */
-export const readZipEntry = async (bytes: Uint8Array, entry: string | ZipEntry): Promise<Uint8Array | null> => {
+export const readZipEntry = async (
+  bytes: Uint8Array,
+  entry: string | ZipEntry,
+  options?: ReadZipEntryOptions,
+): Promise<Uint8Array | null> => {
   const target = typeof entry === 'string' ? readZipEntries(bytes).find((e) => e.name === entry) : entry;
   if (!target || target.directory) return null;
   if (target.dataStart + target.compressedSize > bytes.length) return null;
 
+  const maxBytes = options?.maxBytes;
   const raw = bytes.slice(target.dataStart, target.dataStart + target.compressedSize);
-  if (target.compression === ZIP_STORED) return raw;
+  if (target.compression === ZIP_STORED) {
+    if (maxBytes !== undefined && raw.length > maxBytes) {
+      throw new ZipLimitError(
+        'decompressed-size',
+        `ZIP entry "${target.name}" size (${raw.length} bytes) exceeds limit of ${maxBytes} bytes`,
+      );
+    }
+    return raw;
+  }
   if (target.compression !== ZIP_DEFLATE) return null;
   try {
-    return await inflateRaw(raw);
-  } catch {
+    return await inflateRaw(raw, maxBytes !== undefined ? { maxBytes } : undefined);
+  } catch (error) {
+    if (error instanceof ZipLimitError) {
+      throw new ZipLimitError(
+        error.code,
+        `ZIP entry "${target.name}" decompressed size exceeds limit of ${maxBytes} bytes`,
+      );
+    }
     return null;
   }
+};
+
+export interface ZipSafetyLimits {
+  /** Reject archives with more than this many entries. */
+  maxEntries?: number;
+  /** Reject any entry whose declared uncompressed size exceeds this many bytes. */
+  maxEntryUncompressedSize?: number;
+  /** Reject archives whose sum of declared uncompressed sizes exceeds this many bytes. */
+  maxTotalUncompressedSize?: number;
+  /** Reject any entry whose declared uncompressed/compressed ratio exceeds this value. */
+  maxCompressionRatio?: number;
+  /** Minimum declared uncompressed size before `maxCompressionRatio` is enforced (default: 1 MiB). */
+  minCompressionRatioSize?: number;
+  /** Reject archives whose entry byte spans overlap (non-recursive / quoted-overlap ZIP bomb). Default: `true`. */
+  rejectOverlappingEntries?: boolean;
+  /** Reject entries whose path traverses outside the archive (`..`, leading `/`, `\`, NUL, drive prefix). Default: `true`. */
+  rejectPathTraversal?: boolean;
+  /** Reject archives containing duplicate entry names. Default: `true`. */
+  rejectDuplicateNames?: boolean;
+  /** Reject archives with missing EOCD, truncated central directory, or out-of-bounds entries. Default: `true`. */
+  rejectTruncated?: boolean;
+}
+
+const DEFAULT_MIN_COMPRESSION_RATIO_SIZE = 1024 * 1024;
+
+const isUnsafeZipPath = (name: string): boolean => {
+  if (!name || name.startsWith('/') || name.includes('\\') || name.includes('\0')) return true;
+  if (/^[a-zA-Z]:/.test(name)) return true;
+  return name.split('/').includes('..');
+};
+
+/**
+ * @description: Validate a ZIP archive's container structure against safety limits without
+ * decompressing any entry. Returns the parsed central-directory entries when safe, or
+ * throws `ZipLimitError` naming the exact limit or structural fault that tripped.
+ *
+ * Designed as the container-level preflight before reading untrusted archives (OOXML, EPUB,
+ * ODF): catches quoted-overlap ZIP bombs, declared-size floods, entry-count floods, path
+ * traversal, duplicate names, and truncated records in O(n log n) time. Pair with
+ * `readZipEntry(bytes, entry, { maxBytes })` to also guard against lying central-directory
+ * sizes during inflation.
+ *
+ * @param {Uint8Array} bytes the whole archive
+ * @param {ZipSafetyLimits} limits safety thresholds and structural checks
+ * @return {ZipEntry[]} entries in central-directory order
+ * @throws {ZipLimitError} on the first violated limit or structural fault
+ */
+export const validateZipSafety = (bytes: Uint8Array, limits: ZipSafetyLimits = {}): ZipEntry[] => {
+  const {
+    maxEntries,
+    maxEntryUncompressedSize,
+    maxTotalUncompressedSize,
+    maxCompressionRatio,
+    minCompressionRatioSize = DEFAULT_MIN_COMPRESSION_RATIO_SIZE,
+    rejectOverlappingEntries = true,
+    rejectPathTraversal = true,
+    rejectDuplicateNames = true,
+    rejectTruncated = true,
+  } = limits;
+
+  const eocd = findEocd(bytes);
+  if (eocd === -1) {
+    if (rejectTruncated) {
+      throw new ZipLimitError('invalid-archive', 'Invalid or truncated ZIP archive: end of central directory missing');
+    }
+    return [];
+  }
+
+  const declaredCount = u16(bytes, eocd + 10);
+  if (maxEntries !== undefined && declaredCount > maxEntries) {
+    throw new ZipLimitError('entry-count', `ZIP entry count (${declaredCount}) exceeds limit of ${maxEntries}`);
+  }
+
+  const cdSize = u32(bytes, eocd + 12);
+  const cdOffset = u32(bytes, eocd + 16);
+  if (rejectTruncated && cdOffset + cdSize > bytes.length) {
+    throw new ZipLimitError('truncated-entry', 'ZIP central directory is truncated or out of bounds');
+  }
+
+  const entries = readZipEntries(bytes);
+  if (rejectTruncated && entries.length < declaredCount) {
+    throw new ZipLimitError(
+      'truncated-entry',
+      `ZIP central directory truncated: expected ${declaredCount} entries, found ${entries.length}`,
+    );
+  }
+
+  const seenNames = rejectDuplicateNames ? new Set<string>() : null;
+  const spans: Array<{ start: number; end: number; name: string }> = [];
+  let totalUncompressed = 0;
+
+  for (const entry of entries) {
+    if (rejectPathTraversal && isUnsafeZipPath(entry.name)) {
+      throw new ZipLimitError('path-traversal', `ZIP entry "${entry.name}" contains an unsafe path`);
+    }
+
+    if (seenNames) {
+      if (seenNames.has(entry.name)) {
+        throw new ZipLimitError('duplicate-entry', `ZIP archive contains duplicate entry "${entry.name}"`);
+      }
+      seenNames.add(entry.name);
+    }
+
+    const entryEnd = entry.dataStart + entry.compressedSize;
+    if (rejectTruncated && (entry.localOffset + LOCAL_HEADER_SIZE > bytes.length || entryEnd > bytes.length)) {
+      throw new ZipLimitError('truncated-entry', `ZIP entry "${entry.name}" is truncated or out of bounds`);
+    }
+
+    if (maxEntryUncompressedSize !== undefined && entry.uncompressedSize > maxEntryUncompressedSize) {
+      throw new ZipLimitError(
+        'entry-size',
+        `ZIP entry "${entry.name}" declared uncompressed size (${entry.uncompressedSize} bytes) exceeds limit of ${maxEntryUncompressedSize} bytes`,
+      );
+    }
+
+    totalUncompressed += entry.uncompressedSize;
+    if (maxTotalUncompressedSize !== undefined && totalUncompressed > maxTotalUncompressedSize) {
+      throw new ZipLimitError(
+        'total-size',
+        `ZIP total declared uncompressed size (${totalUncompressed} bytes) exceeds limit of ${maxTotalUncompressedSize} bytes`,
+      );
+    }
+
+    if (
+      maxCompressionRatio !== undefined &&
+      entry.uncompressedSize >= minCompressionRatioSize &&
+      entry.compressedSize > 0 &&
+      entry.uncompressedSize / entry.compressedSize > maxCompressionRatio
+    ) {
+      const ratio = Math.round(entry.uncompressedSize / entry.compressedSize);
+      throw new ZipLimitError(
+        'compression-ratio',
+        `ZIP entry "${entry.name}" compression ratio (${ratio}:1) exceeds limit of ${maxCompressionRatio}:1`,
+      );
+    }
+
+    if (rejectOverlappingEntries) {
+      spans.push({ start: entry.localOffset, end: entryEnd, name: entry.name });
+    }
+  }
+
+  if (rejectOverlappingEntries && spans.length > 1) {
+    spans.sort((a, b) => a.start - b.start || a.end - b.end);
+    for (let i = 1; i < spans.length; i++) {
+      const prev = spans[i - 1]!;
+      const cur = spans[i]!;
+      if (prev.end > cur.start) {
+        throw new ZipLimitError(
+          'overlapping-entries',
+          `ZIP archive contains overlapping entries ("${prev.name}" and "${cur.name}")`,
+        );
+      }
+    }
+  }
+
+  return entries;
 };
 
 export interface RewriteZipOptions {

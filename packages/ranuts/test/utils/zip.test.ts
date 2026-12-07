@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { ZIP_STORED, crc32, createZip, readZipEntries, readZipEntry, rewriteZip, zipHasEntry } from '@/utils/zip';
+import {
+  ZIP_STORED,
+  ZipLimitError,
+  crc32,
+  createZip,
+  inflateRaw,
+  readZipEntries,
+  readZipEntry,
+  rewriteZip,
+  validateZipSafety,
+  zipHasEntry,
+} from '@/utils/zip';
 
 const text = (value: string): Uint8Array => new TextEncoder().encode(value);
 const decode = (value: Uint8Array): string => new TextDecoder().decode(value);
@@ -233,5 +244,132 @@ describe('rewriteZip', () => {
     const out = await rewriteZip(streamed, { inject: [{ name: 'x', data: 'x' }] });
     const outCd = new DataView(out.buffer).getUint32(out.length - 22 + 16, true);
     expect(new DataView(out.buffer).getUint16(outCd + 8, true) & 0x0008).toBe(0);
+  });
+});
+
+describe('bounded inflateRaw / readZipEntry', () => {
+  it('throws ZipLimitError when deflated output exceeds maxBytes (including declared-size lies)', async () => {
+    const payload = 'A'.repeat(64 * 1024);
+    const zip = await deflatedZip('lie.xml', payload);
+    // Tamper with the central directory uncompressedSize so it claims only 10 bytes.
+    const entry = readZipEntries(zip)[0];
+    const tampered = new Uint8Array(zip);
+    new DataView(tampered.buffer).setUint32(entry.centralStart + 24, 10, true);
+    expect(readZipEntries(tampered)[0].uncompressedSize).toBe(10);
+
+    await expect(readZipEntry(tampered, 'lie.xml', { maxBytes: 1024 })).rejects.toMatchObject({
+      name: 'ZipLimitError',
+      code: 'decompressed-size',
+    });
+  });
+
+  it('succeeds when deflated output is within maxBytes', async () => {
+    const payload = 'hello '.repeat(100);
+    const zip = await deflatedZip('ok.xml', payload);
+    const out = await readZipEntry(zip, 'ok.xml', { maxBytes: payload.length });
+    expect(decode(out!)).toBe(payload);
+  });
+
+  it('enforces maxBytes on STORED entries too', async () => {
+    const zip = createZip([{ name: 'big.txt', data: 'x'.repeat(200) }]);
+    await expect(readZipEntry(zip, 'big.txt', { maxBytes: 100 })).rejects.toMatchObject({
+      name: 'ZipLimitError',
+      code: 'decompressed-size',
+    });
+  });
+
+  it('enforces maxBytes directly in inflateRaw', async () => {
+    const zip = await deflatedZip('raw.txt', 'z'.repeat(32 * 1024));
+    const entry = readZipEntries(zip)[0];
+    const compressed = zip.slice(entry.dataStart, entry.dataStart + entry.compressedSize);
+    await expect(inflateRaw(compressed, { maxBytes: 512 })).rejects.toBeInstanceOf(ZipLimitError);
+  });
+});
+
+describe('validateZipSafety', () => {
+  it('returns parsed entries for a clean archive', () => {
+    const zip = createZip([
+      { name: 'word/document.xml', data: '<w:document/>' },
+      { name: '[Content_Types].xml', data: '<Types/>' },
+    ]);
+    const entries = validateZipSafety(zip, {
+      maxEntries: 10,
+      maxEntryUncompressedSize: 1024,
+      maxTotalUncompressedSize: 2048,
+      maxCompressionRatio: 100,
+    });
+    expect(entries.map((e) => e.name)).toEqual(['word/document.xml', '[Content_Types].xml']);
+  });
+
+  it('rejects non-ZIP or truncated archives without EOCD', () => {
+    expect(() => validateZipSafety(text('not a zip'))).toThrowError(ZipLimitError);
+    try {
+      validateZipSafety(text('not a zip'));
+    } catch (error) {
+      expect((error as ZipLimitError).code).toBe('invalid-archive');
+    }
+  });
+
+  it('rejects entry count above maxEntries', () => {
+    const zip = createZip([
+      { name: 'a.txt', data: '1' },
+      { name: 'b.txt', data: '2' },
+      { name: 'c.txt', data: '3' },
+    ]);
+    expect(() => validateZipSafety(zip, { maxEntries: 2 })).toThrowError(
+      expect.objectContaining({ code: 'entry-count' }),
+    );
+  });
+
+  it('rejects overlapping entries (quoted-overlap ZIP bomb)', () => {
+    // Build a 2-entry archive, then point entry 2's localOffset to entry 1's localOffset (0).
+    const zip = new Uint8Array(
+      createZip([
+        { name: 'a.xml', data: 'payload-a' },
+        { name: 'b.xml', data: 'payload-b' },
+      ]),
+    );
+    const entries = readZipEntries(zip);
+    new DataView(zip.buffer).setUint32(entries[1].centralStart + 42, entries[0].localOffset, true);
+
+    expect(() => validateZipSafety(zip)).toThrowError(expect.objectContaining({ code: 'overlapping-entries' }));
+  });
+
+  it('rejects path traversal entries', () => {
+    for (const badName of ['../evil.xml', 'word/../../etc/passwd', '/abs/path.xml', 'win\\path.xml', 'C:drive.xml']) {
+      const zip = createZip([{ name: badName, data: 'x' }]);
+      expect(() => validateZipSafety(zip)).toThrowError(expect.objectContaining({ code: 'path-traversal' }));
+    }
+  });
+
+  it('rejects duplicate entry names', () => {
+    const zip = createZip([
+      { name: 'word/document.xml', data: 'first' },
+      { name: 'word/document.xml', data: 'second' },
+    ]);
+    expect(() => validateZipSafety(zip)).toThrowError(expect.objectContaining({ code: 'duplicate-entry' }));
+  });
+
+  it('rejects declared entry size and total size over limits', () => {
+    const zip = createZip([
+      { name: 'a.txt', data: 'x'.repeat(60) },
+      { name: 'b.txt', data: 'y'.repeat(60) },
+    ]);
+    expect(() => validateZipSafety(zip, { maxEntryUncompressedSize: 50 })).toThrowError(
+      expect.objectContaining({ code: 'entry-size' }),
+    );
+    expect(() => validateZipSafety(zip, { maxEntryUncompressedSize: 100, maxTotalUncompressedSize: 100 })).toThrowError(
+      expect.objectContaining({ code: 'total-size' }),
+    );
+  });
+
+  it('enforces maxCompressionRatio only above minCompressionRatioSize', async () => {
+    const zip = await deflatedZip('dense.xml', ' '.repeat(128 * 1024));
+    // Below default 1 MiB threshold -> allowed.
+    expect(validateZipSafety(zip, { maxCompressionRatio: 100 })).toHaveLength(1);
+    // With lower minCompressionRatioSize -> rejected.
+    expect(() => validateZipSafety(zip, { maxCompressionRatio: 100, minCompressionRatioSize: 64 * 1024 })).toThrowError(
+      expect.objectContaining({ code: 'compression-ratio' }),
+    );
   });
 });
