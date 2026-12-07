@@ -2,6 +2,12 @@
 
 All notable changes to `ranui` will be documented in this file.
 
+## [1.0.1] — 2026-12-07
+
+Published to npm as [ranui@1.0.1](https://www.npmjs.com/package/ranui/v/1.0.1) on the `latest` tag.
+
+- **`ranui/markdown-static` `<r-math>` alignment & `math`/`latex` fences ([#594](https://github.com/chaxus/ran/pull/594)).** Replaced the post-parse `<r-math>` regex with linear-time `marked` block/inline tokenizer extensions aligned with the runtime `<r-math>` contract (`display="block"` by default, `display="inline"` for inline math without interference from `style` attributes, body-text fallback without Markdown mangling, URI-decoded `latex`, `macros`, `wrap`, and `annotate: true` by default). Added built-in ` ```math ` / ` ```latex ` fenced block compilation when `renderMath` is enabled and exported `RenderMathOptions`.
+
 ## [1.0.0] — 2026-12-06
 
 Published to npm as [ranui@1.0.0](https://www.npmjs.com/package/ranui/v/1.0.0) on the `latest` tag.

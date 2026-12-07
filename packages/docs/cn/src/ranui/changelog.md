@@ -9,6 +9,12 @@ description: 'ranui 的变更记录——新增、变更、修复与移除及其
 
 ::: v-pre
 
+## [1.0.1] — 2026-12-07
+
+[ranui@1.0.1](https://www.npmjs.com/package/ranui/v/1.0.1) 已正式发布到 npm 的 `latest` 标签。
+
+- **`ranui/markdown-static` 对齐 `<r-math>` 契约并支持 `math`/`latex` 代码块（[#594](https://github.com/chaxus/ran/pull/594)）。** 将构建后的正则替换改为线性扫描的 `marked` 块级/行内扩展，与运行时 `<r-math>` 契约完全对齐（默认 `display="block"` 独立块级输出，显式 `display="inline"` 为行内且不受 `style` 属性干扰，支持标签正文防 Markdown 转义、URI 解码、`macros`、`wrap` 及默认 `annotate: true`）；`renderMath: true` 时内置支持 ` ```math ` / ` ```latex ` 代码块编译，并导出 `RenderMathOptions`。
+
 ## [1.0.0] — 2026-12-06
 
 [ranui@1.0.0](https://www.npmjs.com/package/ranui/v/1.0.0) 已正式发布到 npm 的 `latest` 标签。
