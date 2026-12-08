@@ -2,11 +2,12 @@ import { SIDEBAR_SCROLL_KEY } from '../../client/sidebar.ts';
 
 export const GTAG = 'https://www.googletagmanager.com/gtag/js?id=G-0MPS5WH1C0';
 
-export const GOOGLE_ANALYSE = `;window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);};gtag('js', new Date());gtag('config', 'G-0MPS5WH1C0');`;
+export const GOOGLE_ANALYSE = `;(function(){if(navigator.webdriver||!/(^|\\.)chaxus\\.com$/.test(location.hostname)||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','G-0MPS5WH1C0');var s=document.createElement('script');s.async=true;s.src='${GTAG}';document.head.appendChild(s);})();`;
 
 export const BD_ANALYSE = `
 ;var _hmt = _hmt || [];
 (function() {
+  if (navigator.webdriver || !/(^|\\.)chaxus\\.com$/.test(location.hostname) || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
   function load() {
     var hm = document.createElement("script");
     hm.async = true;
