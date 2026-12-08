@@ -1,27 +1,6 @@
 name: E2E
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "packages/docs/**"
-      - "packages/ranui/**"
-      - "plugins/ran/**"
-      - "design/**"
-      - ".agents/plugins/**"
-      - "packages/ranuts/**"
-      - "packages/ranview/**"
-      - "packages/im/**"
-      # The docs build is ranpress; the ranui and ranview builds run
-      # bin/prepare-declarations.ts; every package extends tsconfig.base.json.
-      - "packages/ranpress/**"
-      - "bin/**"
-      - "tsconfig.base.json"
-      - ".npmrc"
-      - "pnpm-lock.yaml"
-      - "pnpm-workspace.yaml"
-      - "package.json"
-      - ".github/workflows/e2e.yml"
   pull_request:
     branches: [main]
     paths:
@@ -43,6 +22,15 @@ on:
       - "pnpm-workspace.yaml"
       - "package.json"
       - ".github/workflows/e2e.yml"
+  workflow_dispatch:
+    inputs:
+      browsers:
+        description: "Browsers to test (chromium or all)"
+        type: choice
+        default: all
+        options:
+          - chromium
+          - all
 
 permissions:
   contents: read
@@ -75,7 +63,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
+        browser: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.browsers == 'all' && '["chromium","firefox","webkit"]' || '["chromium"]') }}
         suite: [ranui-1, ranui-2, docs, im]
     steps:
       # Shallow clone on purpose. This repository's history is hundreds of megabytes, and

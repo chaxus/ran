@@ -13,7 +13,6 @@ import { LOCALES, SITE } from './config.ts';
 import {
   BD_ANALYSE,
   GOOGLE_ANALYSE,
-  GTAG,
   OG_IMAGE,
   OG_IMAGE_ALT,
   OG_IMAGE_HEIGHT,
@@ -185,7 +184,6 @@ export const renderDoc = ({ page, head, assets, urls }: RenderDocOptions): strin
 <script>${THEME_BOOTSTRAP}</script>
 <script>${SET_FONT_SIZE}</script>
 <script>${PREVIEW_CODE}</script>
-<script async src="${GTAG}"></script>
 <script>${GOOGLE_ANALYSE}</script>
 <script>${BD_ANALYSE}</script>
 <script>${SERVICE_WORK}</script>
