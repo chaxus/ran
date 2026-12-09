@@ -346,6 +346,8 @@ export class ElementBuilder<T extends HTMLElement = HTMLElement> {
   }
 }
 
+const styleSheetCache = new Map<string, CSSStyleSheet>();
+
 export class ShadowBuilder<T extends HTMLElement = HTMLElement> {
   private root: ShadowRoot;
   private hostEl: T;
@@ -382,8 +384,12 @@ export class ShadowBuilder<T extends HTMLElement = HTMLElement> {
     }
     if (typeof CSSStyleSheet !== 'undefined') {
       try {
-        const sheet = new CSSStyleSheet();
-        sheet.replaceSync(cssText);
+        let sheet = styleSheetCache.get(cssText);
+        if (!sheet || !(sheet instanceof CSSStyleSheet)) {
+          sheet = new CSSStyleSheet();
+          sheet.replaceSync(cssText);
+          styleSheetCache.set(cssText, sheet);
+        }
         this.root.adoptedStyleSheets = [...this.root.adoptedStyleSheets, sheet];
         return this;
       } catch {

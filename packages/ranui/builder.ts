@@ -6,7 +6,7 @@
  * name is written out rather than forwarded wholesale: a star re-export would also carry
  * whatever ranview adds next, quietly widening ranui's public API. Packed-consumer checks verify that these functions and their types remain usable.
  */
-export { isSSR } from '@alixex/ranview';
+export { isSSR, template } from '@alixex/ranview';
 export { EventManager } from '@alixex/ranview';
 export {
   signal,

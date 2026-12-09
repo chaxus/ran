@@ -237,15 +237,132 @@ const createItemScope = <T>(item: T, i: number, render: ForSpec<T>['render']): I
   return { node, index: setIndex, dispose };
 };
 
-/** Reorder `nodes` to sit, in order, immediately after `anchor` — moving only
- *  those out of place (reused nodes keep their identity, hence their state). */
-const placeAfterAnchor = (anchor: ChildNode, nodes: Node[]): void => {
+/** Move an existing child with atomic `moveBefore` when supported, else `insertBefore`. */
+const moveNode = (parent: ParentNode, node: Node, ref: Node | null): void => {
+  if (
+    node.parentNode === parent &&
+    typeof (parent as ParentNode & { moveBefore?: (n: Node, r: Node | null) => void }).moveBefore === 'function'
+  ) {
+    try {
+      (parent as ParentNode & { moveBefore: (n: Node, r: Node | null) => void }).moveBefore(node, ref);
+      return;
+    } catch {
+      // Fall back to insertBefore when moveBefore rejects this node or container.
+    }
+  }
+  parent.insertBefore(node, ref);
+};
+
+/**
+ * Longest Increasing Subsequence indices over `seq` (ignoring `-1` entries for newly inserted nodes).
+ * Returns strictly increasing indices into `seq` whose nodes can stay stationary in the DOM.
+ */
+const getLisIndices = (seq: Int32Array): Int32Array => {
+  const n = seq.length;
+  const tails: number[] = [];
+  const prev = new Int32Array(n);
+  prev.fill(-1);
+
+  for (let i = 0; i < n; i++) {
+    const val = seq[i];
+    if (val < 0) continue;
+    let lo = 0;
+    let hi = tails.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (seq[tails[mid]] < val) lo = mid + 1;
+      else hi = mid;
+    }
+    if (lo > 0) prev[i] = tails[lo - 1];
+    tails[lo] = i;
+  }
+
+  let k = tails.length;
+  const res = new Int32Array(k);
+  let cur = k > 0 ? tails[k - 1] : -1;
+  while (k-- > 0) {
+    res[k] = cur;
+    cur = prev[cur];
+  }
+  return res;
+};
+
+/**
+ * Reconcile `nextNodes` into place immediately after `anchor` using head-tail skipping
+ * and LIS minimal-move reordering (Vue 3 / udomdiff strategy), plus DocumentFragment
+ * batching for empty→populated mounts.
+ */
+const reconcileOrderedNodes = (anchor: ChildNode, prevNodes: Node[], nextNodes: Node[]): void => {
   const parent = anchor.parentNode;
-  if (!parent) return;
-  let ref: ChildNode = anchor;
-  for (const node of nodes) {
-    if (ref.nextSibling !== node) parent.insertBefore(node, ref.nextSibling);
-    ref = node as ChildNode;
+  if (!parent || nextNodes.length === 0) return;
+
+  if (prevNodes.length === 0) {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < nextNodes.length; i++) frag.appendChild(nextNodes[i]);
+    parent.insertBefore(frag, anchor.nextSibling);
+    return;
+  }
+
+  // Capture the stable boundary right after the current keyed region before moving anything.
+  const endRef = prevNodes[prevNodes.length - 1].nextSibling;
+
+  let start = 0;
+  let oldEnd = prevNodes.length - 1;
+  let newEnd = nextNodes.length - 1;
+
+  while (start <= oldEnd && start <= newEnd && prevNodes[start] === nextNodes[start]) start++;
+  while (start <= oldEnd && start <= newEnd && prevNodes[oldEnd] === nextNodes[newEnd]) {
+    oldEnd--;
+    newEnd--;
+  }
+
+  if (start > newEnd) return;
+
+  if (start > oldEnd) {
+    const ref = newEnd + 1 < nextNodes.length ? nextNodes[newEnd + 1] : endRef;
+    if (start === newEnd) {
+      parent.insertBefore(nextNodes[start], ref);
+    } else {
+      const frag = document.createDocumentFragment();
+      for (let i = start; i <= newEnd; i++) frag.appendChild(nextNodes[i]);
+      parent.insertBefore(frag, ref);
+    }
+    return;
+  }
+
+  const oldIndexByNode = new Map<Node, number>();
+  for (let i = start; i <= oldEnd; i++) oldIndexByNode.set(prevNodes[i], i);
+
+  const count = newEnd - start + 1;
+  const seq = new Int32Array(count);
+  let moved = false;
+  let maxOldIdx = -1;
+  for (let i = 0; i < count; i++) {
+    const oldIdx = oldIndexByNode.get(nextNodes[start + i]);
+    if (oldIdx === undefined) {
+      seq[i] = -1;
+    } else {
+      seq[i] = oldIdx;
+      if (oldIdx < maxOldIdx) moved = true;
+      else maxOldIdx = oldIdx;
+    }
+  }
+
+  const lis = moved ? getLisIndices(seq) : null;
+  let lisPtr = lis ? lis.length - 1 : -1;
+
+  for (let i = count - 1; i >= 0; i--) {
+    const node = nextNodes[start + i];
+    const ref = start + i + 1 < nextNodes.length ? nextNodes[start + i + 1] : endRef;
+    if (seq[i] === -1) {
+      parent.insertBefore(node, ref);
+    } else if (moved) {
+      if (lisPtr >= 0 && lis![lisPtr] === i) {
+        lisPtr--;
+      } else {
+        moveNode(parent, node, ref);
+      }
+    }
   }
 };
 
@@ -262,9 +379,11 @@ const mountKeyedList = <T>(parent: Node, spec: ForSpec<T>): void => {
   const anchor = document.createComment('');
   parent.appendChild(anchor);
   let scopes = new Map<string | number, ItemScope>();
+  let prevOrdered: Node[] = [];
   onCleanup(() => {
     for (const scope of scopes.values()) scope.dispose();
     scopes.clear();
+    prevOrdered = [];
   });
 
   createEffect(() => {
@@ -297,12 +416,18 @@ const mountKeyedList = <T>(parent: Node, spec: ForSpec<T>): void => {
     });
 
     // Remove + dispose items no longer present.
+    let removedNodes: Set<Node> | null = null;
     for (const scope of scopes.values()) {
-      scope.node?.parentNode?.removeChild(scope.node);
+      if (scope.node) {
+        scope.node.parentNode?.removeChild(scope.node);
+        (removedNodes ??= new Set()).add(scope.node);
+      }
       scope.dispose();
     }
-    placeAfterAnchor(anchor, ordered);
+    const surviving = removedNodes ? prevOrdered.filter((n) => !removedNodes!.has(n)) : prevOrdered;
+    reconcileOrderedNodes(anchor, surviving, ordered);
     scopes = next;
+    prevOrdered = ordered;
   });
 };
 
@@ -381,9 +506,10 @@ const mountIndexList = <T>(parent: Node, spec: IndexSpec<T>): void => {
 
   createEffect(() => {
     const items = spec.each() ?? [];
+    const prevLen = slots.length;
     // Reuse slot 0..n: update its signal (no-op if unchanged) — node stays put.
     for (let i = 0; i < items.length; i++) {
-      if (i < slots.length) slots[i].setItem(items[i]);
+      if (i < prevLen) slots[i].setItem(items[i]);
       else slots.push(createIndexSlot(items[i], i, spec.render));
     }
     // Trailing slots (list shrank) → remove + dispose.
@@ -393,10 +519,21 @@ const mountIndexList = <T>(parent: Node, spec: IndexSpec<T>): void => {
       slots[i].dispose();
       slots.pop();
     }
-    placeAfterAnchor(
-      anchor,
-      slots.map((s) => s.node).filter((n): n is Node => n != null),
-    );
+    // Newly appended slots → batch-insert right after the last surviving slot (or anchor).
+    if (items.length > prevLen && anchor.parentNode) {
+      let tail: ChildNode = anchor;
+      for (let i = prevLen - 1; i >= 0; i--) {
+        if (slots[i].node) {
+          tail = slots[i].node as ChildNode;
+          break;
+        }
+      }
+      const frag = document.createDocumentFragment();
+      for (let i = prevLen; i < items.length; i++) {
+        if (slots[i].node) frag.appendChild(slots[i].node!);
+      }
+      anchor.parentNode.insertBefore(frag, tail.nextSibling);
+    }
   });
 };
 
