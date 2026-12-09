@@ -110,6 +110,12 @@ codex plugin marketplace add chaxus/ran && codex plugin add ran@ran
 
 Em uma nova sessão, use `/ran:design`, `/ran:ranui` ou `/ran:ranuts` no Claude Code, ou `$design`, `$ranui` ou `$ranuts` no Codex. Para instalar a partir de um clone local, veja o [guia de agentes](https://ran.chaxus.com/pt/agents/); as skills ficam em [plugins/ran](./plugins/ran/).
 
+## Artigos e projetos em produção
+
+- **[Building and Shipping a Native Web Components Library: Architecture, Benchmarks, and Lessons](https://chaxus.com/notes/publishing-web-components-library/)** — decisões de arquitetura, SSR/DSD e benchmarks reproduzíveis por trás de `ranui` e `@alixex/ranview`
+- **[Engineering a Zero-Framework Bilingual Static Site](https://chaxus.com/notes/static-bilingual-craft/)** — como [chaxus.com](https://chaxus.com/) é construído com `ranui` + `ranuts`
+- **Em produção:** [chaxus.com](https://chaxus.com/) · [edit.chaxus.com](https://edit.chaxus.com/) ([ranuts/document](https://github.com/ranuts/document)) · [ranlexer Playground](https://chaxus.github.io/ranlexer/) ([chaxus/ranlexer](https://github.com/chaxus/ranlexer))
+
 ## Como contribuir
 
 Use Node 24 ou superior e a versão do pnpm fixada no `package.json`.

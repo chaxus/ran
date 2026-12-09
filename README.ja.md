@@ -110,6 +110,12 @@ codex plugin marketplace add chaxus/ran && codex plugin add ran@ran
 
 新しいセッションで、Claude Code では `/ran:design`、`/ran:ranui`、`/ran:ranuts` を、Codex では `$design`、`$ranui`、`$ranuts` を使います。ローカルのチェックアウトからインストールする方法は[エージェントガイド](https://ran.chaxus.com/ja/agents/)を、スキル本体は [plugins/ran](./plugins/ran/) を参照してください。
 
+## 関連記事・導入事例
+
+- **[Building and Shipping a Native Web Components Library: Architecture, Benchmarks, and Lessons](https://chaxus.com/notes/publishing-web-components-library/)** — `ranui` と `@alixex/ranview` の設計判断、SSR/DSD、再現可能なベンチマーク
+- **[Engineering a Zero-Framework Bilingual Static Site](https://chaxus.com/notes/static-bilingual-craft/)** — `ranui` + `ranuts` による [chaxus.com](https://chaxus.com/) の構築事例
+- **本番利用:** [chaxus.com](https://chaxus.com/) · [edit.chaxus.com](https://edit.chaxus.com/) ([ranuts/document](https://github.com/ranuts/document)) · [ranlexer Playground](https://chaxus.github.io/ranlexer/) ([chaxus/ranlexer](https://github.com/chaxus/ranlexer))
+
 ## 開発に参加する
 
 Node 24 以上と、`package.json` で固定されている pnpm のバージョンを使います。

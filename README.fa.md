@@ -110,6 +110,12 @@ codex plugin marketplace add chaxus/ran && codex plugin add ran@ran
 
 در یک نشست جدید، در Claude Code از `/ran:design`، `/ran:ranui` یا `/ran:ranuts` و در Codex از `$design`، `$ranui` یا `$ranuts` استفاده کنید. برای نصب از یک کپی محلی [راهنمای عامل‌ها](https://ran.chaxus.com/fa/agents/) را ببینید؛ خود مهارت‌ها در [plugins/ran](./plugins/ran/) هستند.
 
+## مقالات و پروژه‌های واقعی
+
+- **[Building and Shipping a Native Web Components Library: Architecture, Benchmarks, and Lessons](https://chaxus.com/notes/publishing-web-components-library/)** — تصمیم‌های معماری، SSR/DSD و بنچمارک‌های قابل تکرار پشت `ranui` و `@alixex/ranview`
+- **[Engineering a Zero-Framework Bilingual Static Site](https://chaxus.com/notes/static-bilingual-craft/)** — نحوه ساخت [chaxus.com](https://chaxus.com/) با `ranui` و `ranuts`
+- **در حال استفاده در محیط واقعی:** [chaxus.com](https://chaxus.com/) · [edit.chaxus.com](https://edit.chaxus.com/) ([ranuts/document](https://github.com/ranuts/document)) · [ranlexer Playground](https://chaxus.github.io/ranlexer/) ([chaxus/ranlexer](https://github.com/chaxus/ranlexer))
+
 ## مشارکت
 
 از Node 24 یا بالاتر و نسخهٔ pnpm ثابت‌شده در `package.json` استفاده کنید.
