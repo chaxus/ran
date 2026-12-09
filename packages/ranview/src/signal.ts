@@ -35,9 +35,13 @@ export interface SignalOptions<T> {
   equals?: (prev: T, next: T) => boolean;
 }
 
+type ObserverSlot = Computation | Set<Computation> | null;
+type SourceSlot = SourceLike | Set<SourceLike> | null;
+
 /** Anything a computation can subscribe to (a signal, or a memo). */
 interface SourceLike {
-  observers: Set<Computation>;
+  /** Single observer inline; upgrades to a Set only when 2+ observers subscribe. */
+  observers: ObserverSlot;
 }
 
 /** Staleness of a computation. CLEAN → up to date; CHECK → a memo source may
@@ -50,14 +54,14 @@ type State = typeof CLEAN | typeof CHECK | typeof DIRTY;
 /** An effect or a memo — a node that runs a function and tracks its reads. */
 interface Computation extends Owner {
   fn: () => unknown;
-  /** Sources (signals / memos) read during the last run. */
-  sources: Set<SourceLike>;
+  /** Sources (signals / memos) read during the last run (inline when <= 1). */
+  sources: SourceSlot;
   isEffect: boolean;
   running: boolean;
   disposed: boolean;
   state: State;
   // Memo-only fields:
-  observers: Set<Computation>; // downstream that read this memo
+  observers: ObserverSlot; // downstream that read this memo
   value: unknown;
   equals: (a: unknown, b: unknown) => boolean; // gates observer notification
 }
@@ -94,7 +98,7 @@ let flushing = false;
  */
 export function signal<T>(initial: T, options?: SignalOptions<T>): [Getter<T>, Setter<T>] {
   const equals = options?.equals ?? Object.is;
-  const node: SourceLike & { value: T } = { value: initial, observers: new Set() };
+  const node: SourceLike & { value: T } = { value: initial, observers: null };
 
   const get: Getter<T> = () => {
     track(node);
@@ -106,7 +110,7 @@ export function signal<T>(initial: T, options?: SignalOptions<T>): [Getter<T>, S
     if (equals(node.value, value)) return;
     node.value = value;
     // markStale only flags/schedules — it never mutates node.observers mid-loop.
-    for (const observer of node.observers) markStale(observer, DIRTY);
+    notifyObservers(node, DIRTY);
     if (batchDepth === 0) flush();
   };
 
@@ -243,18 +247,69 @@ function makeComputation(
 ): Computation {
   return {
     fn,
-    sources: new Set(),
+    sources: null,
     isEffect,
     running: false,
     disposed: false,
     state: DIRTY, // never run yet
-    observers: new Set(),
+    observers: null,
     value: undefined,
     equals: equals ?? Object.is,
     owned: [],
     cleanups: [],
     owner: currentOwner,
   };
+}
+
+function addObserver(source: SourceLike, observer: Computation): void {
+  const cur = source.observers;
+  if (cur === null) {
+    source.observers = observer;
+  } else if (cur === observer) {
+    return;
+  } else if (cur instanceof Set) {
+    cur.add(observer);
+  } else {
+    source.observers = new Set([cur, observer]);
+  }
+}
+
+function removeObserver(source: SourceLike, observer: Computation): void {
+  const cur = source.observers;
+  if (cur === observer) {
+    source.observers = null;
+  } else if (cur instanceof Set) {
+    cur.delete(observer);
+  }
+}
+
+function notifyObservers(source: SourceLike, state: State): void {
+  const cur = source.observers;
+  if (cur === null) return;
+  if (cur instanceof Set) {
+    for (const observer of cur) markStale(observer, state);
+  } else {
+    markStale(cur, state);
+  }
+}
+
+function hasObservers(source: SourceLike): boolean {
+  const cur = source.observers;
+  if (cur === null) return false;
+  return cur instanceof Set ? cur.size > 0 : true;
+}
+
+function addSource(node: Computation, source: SourceLike): void {
+  const cur = node.sources;
+  if (cur === null) {
+    node.sources = source;
+  } else if (cur === source) {
+    return;
+  } else if (cur instanceof Set) {
+    cur.add(source);
+  } else {
+    node.sources = new Set([cur, source]);
+  }
 }
 
 /** Attach a computation to the current owner so it is disposed with the scope. */
@@ -264,8 +319,8 @@ function adopt(node: Computation): void {
 
 function track(source: SourceLike): void {
   if (currentObserver) {
-    currentObserver.sources.add(source);
-    source.observers.add(currentObserver);
+    addSource(currentObserver, source);
+    addObserver(source, currentObserver);
   }
 }
 
@@ -286,7 +341,7 @@ function markStale(node: Computation, state: State): void {
   } else if (wasClean) {
     // A clean memo becoming stale: its observers are now "maybe dirty".
     // Recursion touches each observer's own observers, never this node's.
-    for (const observer of node.observers) markStale(observer, CHECK);
+    notifyObservers(node, CHECK);
   }
 }
 
@@ -319,8 +374,13 @@ function updateIfNecessary(node: Computation): void {
   if (node.disposed || node.state === CLEAN) return;
   if (node.state === CHECK) {
     // Refreshing a source recomputes only that memo; it never mutates node.sources.
-    for (const source of node.sources) {
-      if ('fn' in source) updateIfNecessary(source as Computation); // only memos have `fn`
+    const srcs = node.sources;
+    if (srcs instanceof Set) {
+      for (const source of srcs) {
+        if ('fn' in source) updateIfNecessary(source as Computation); // only memos have `fn`
+      }
+    } else if (srcs !== null && 'fn' in srcs) {
+      updateIfNecessary(srcs as Computation);
     }
   }
   if (node.state === DIRTY) runComputation(node);
@@ -354,8 +414,8 @@ function runComputation(node: Computation): void {
       // empty-observer case also means `equals` never sees the initial `undefined`
       // sentinel (the first run always precedes any observer). markStale only
       // flags/schedules — it never mutates node.observers here.
-      if (node.observers.size > 0 && !node.equals(prev, result)) {
-        for (const observer of node.observers) markStale(observer, DIRTY);
+      if (hasObservers(node) && !node.equals(prev, result)) {
+        notifyObservers(node, DIRTY);
       }
     }
   } finally {
@@ -373,15 +433,21 @@ function cleanNode(node: Computation): void {
   for (const cleanup of node.cleanups) cleanup();
   node.cleanups.length = 0;
 
-  for (const source of node.sources) source.observers.delete(node);
-  node.sources.clear();
+  const srcs = node.sources;
+  if (srcs instanceof Set) {
+    for (const source of srcs) removeObserver(source, node);
+    srcs.clear();
+  } else if (srcs !== null) {
+    removeObserver(srcs, node);
+  }
+  node.sources = null;
 }
 
 function disposeComputation(node: Computation): void {
   if (node.disposed) return;
   node.disposed = true;
   cleanNode(node);
-  node.observers.clear();
+  node.observers = null;
 }
 
 function disposeOwner(owner: Owner): void {
