@@ -17,6 +17,7 @@
 // equal to ranview's.
 export {
   isSSR,
+  template,
   EventManager,
   signal,
   createEffect,
