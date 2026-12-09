@@ -1,4 +1,5 @@
 export { isSSR } from './env';
+export { template } from './template';
 export { EventManager } from './events';
 export {
   signal,

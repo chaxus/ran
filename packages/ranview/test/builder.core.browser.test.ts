@@ -6,6 +6,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { createRef, ElementBuilder, ShadowBuilder, For, Index, Show, Switch, Match } from '../src/core.ts';
 import { createRoot, signal } from '../src/signal.ts';
+import { template } from '../src/template.ts';
 
 // ---------------------------------------------------------------------------
 // createRef
@@ -412,6 +413,66 @@ describe('For — keyed list', () => {
     expect(el.querySelectorAll('li').length).toBe(1); // list effect gone
     expect(itemEffectRuns).toBe(1);
   });
+
+  it('reorders a long-distance swap with LIS minimal DOM moves (2 moves instead of N-3)', () => {
+    createRoot(() => {
+      const initial = Array.from({ length: 100 }, (_, id) => ({ id }));
+      const [rows, setRows] = signal(initial);
+      const el = new ElementBuilder('ul')
+        .children(
+          For({ each: () => rows(), key: (r) => r.id, render: (r) => new ElementBuilder('li').text(`${r.id}`) }),
+        )
+        .build();
+      const origNodes = [...el.querySelectorAll('li')];
+      const insertSpy = vi.spyOn(el, 'insertBefore');
+      const next = initial.slice();
+      const tmp = next[1];
+      next[1] = next[98];
+      next[98] = tmp;
+      setRows(next);
+      const after = [...el.querySelectorAll('li')];
+      expect(after.map((n) => n.textContent)).toEqual(next.map((r) => `${r.id}`));
+      expect(after[1]).toBe(origNodes[98]);
+      expect(after[98]).toBe(origNodes[1]);
+      expect(insertSpy.mock.calls.length).toBeLessThanOrEqual(2);
+    });
+  });
+
+  it('keeps trailing static siblings anchored across mixed insert, remove, and reorder', () => {
+    createRoot(() => {
+      const [rows, setRows] = signal([{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }]);
+      const el = new ElementBuilder('ul')
+        .children(
+          For({ each: () => rows(), key: (r) => r.id, render: (r) => new ElementBuilder('li').text(r.id) }),
+          new ElementBuilder('li').class('tail').text('TAIL'),
+        )
+        .build();
+      setRows([{ id: 'd' }, { id: 'x' }, { id: 'b' }, { id: 'y' }, { id: 'a' }]);
+      expect([...el.querySelectorAll('li')].map((n) => n.textContent)).toEqual(['d', 'x', 'b', 'y', 'a', 'TAIL']);
+      setRows([]);
+      expect([...el.querySelectorAll('li')].map((n) => n.textContent)).toEqual(['TAIL']);
+      setRows([{ id: 'z' }]);
+      expect([...el.querySelectorAll('li')].map((n) => n.textContent)).toEqual(['z', 'TAIL']);
+    });
+  });
+});
+
+describe('template()', () => {
+  it('parses once and returns independent cloned subtrees', () => {
+    const makeRow = template<HTMLLIElement>('<li><span class="label"></span></li>');
+    const a = makeRow();
+    const b = makeRow();
+    expect(a).not.toBe(b);
+    expect(a.tagName).toBe('LI');
+    expect(a.firstElementChild?.className).toBe('label');
+    a.firstElementChild!.textContent = 'one';
+    expect(b.firstElementChild!.textContent).toBe('');
+  });
+
+  it('throws on empty markup with no root element', () => {
+    const empty = template('   ');
+    expect(() => empty()).toThrow(/root HTML element/);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -531,6 +592,15 @@ describe('ShadowBuilder — css()', () => {
     const hasAdopted = (shadow.adoptedStyleSheets?.length ?? 0) > 0;
     const hasStyleTag = !!shadow.querySelector('style');
     expect(hasAdopted || hasStyleTag).toBe(true);
+  });
+
+  it('reuses the same cached CSSStyleSheet instance for identical cssText', () => {
+    const css = ':host { display: inline-flex; gap: 4px; }';
+    const a = new ElementBuilder('div').shadow({ mode: 'open' }).css(css).done().shadow;
+    const b = new ElementBuilder('div').shadow({ mode: 'open' }).css(css).done().shadow;
+    if ((a.adoptedStyleSheets?.length ?? 0) > 0 && (b.adoptedStyleSheets?.length ?? 0) > 0) {
+      expect(a.adoptedStyleSheets[0]).toBe(b.adoptedStyleSheets[0]);
+    }
   });
 
   it('falls back to <style> tag when CSSStyleSheet is unavailable', () => {
