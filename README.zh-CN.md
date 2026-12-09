@@ -111,6 +111,12 @@ codex plugin marketplace add chaxus/ran && codex plugin add ran@ran
 
 新开一个会话后，在 Claude Code 里用 `/ran:design`、`/ran:ranui` 或 `/ran:ranuts`，在 Codex 里用 `$design`、`$ranui` 或 `$ranuts`。想从本地仓库安装，看 [Agent 指南](https://ran.chaxus.com/cn/agents/)；技能本身在 [plugins/ran](./plugins/ran/)。
 
+## 相关文章与实战项目
+
+- **[零框架发布原生 Web Components 组件库：架构取舍、性能基准与踩坑复盘](https://chaxus.com/cn/notes/publishing-web-components-library/)** — `ranui` 与 `@alixex/ranview` 背后的设计权衡、DSD 服务端渲染与可复现基准测试
+- **[零框架双语静态站的工程细节：排印、原生交互与 Lighthouse 100](https://chaxus.com/cn/notes/static-bilingual-craft/)** — [chaxus.com](https://chaxus.com/cn/) 基于 `ranui` + `ranuts` 的落地实践
+- **真实下游站点：** [chaxus.com](https://chaxus.com/cn/) · [edit.chaxus.com](https://edit.chaxus.com/)（[ranuts/document](https://github.com/ranuts/document)）· [ranlexer 在线演练场](https://chaxus.github.io/ranlexer/)（[chaxus/ranlexer](https://github.com/chaxus/ranlexer)）
+
 ## 参与开发
 
 需要 Node 24 及以上，pnpm 版本以 `package.json` 里固定的为准。
