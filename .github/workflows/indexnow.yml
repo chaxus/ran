@@ -1,0 +1,41 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/docs/**"
+      - ".github/workflows/indexnow.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Wait for Cloudflare Pages propagation
+        if: github.event_name == 'push'
+        run: sleep 90
+
+      - name: Submit sitemap URLs to IndexNow
+        continue-on-error: true
+        run: |
+          node -e '
+            (async () => {
+              const xml = await fetch("https://ran.chaxus.com/sitemap.xml").then(r => r.text());
+              const urls = [...new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim()).filter(u => u.startsWith("https://ran.chaxus.com/")))];
+              const res = await fetch("https://api.indexnow.org/indexnow", {
+                method: "POST",
+                headers: { "Content-Type": "application/json; charset=utf-8" },
+                body: JSON.stringify({ host: "ran.chaxus.com", key: "57e2c30833be5a7b4e41e9289a4fbae1", keyLocation: "https://ran.chaxus.com/57e2c30833be5a7b4e41e9289a4fbae1.txt", urlList: urls })
+              });
+              console.log("IndexNow:", urls.length, "URLs, HTTP", res.status);
+            })();
+          '
