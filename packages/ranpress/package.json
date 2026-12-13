@@ -54,9 +54,9 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "marked": "18.4.0",
+    "marked": "18.4.1",
     "minisearch": "7.2.0",
-    "shiki": "4.6.0"
+    "shiki": "4.6.1"
   },
   "peerDependencies": {
     "vite": ">=7.0.0"
