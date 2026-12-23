@@ -20,3 +20,12 @@ test('pull_request_target workflows group concurrency by pull request', () => {
     assert.match(group, /github\.event\.pull_request\.number/, `${name}: concurrency group ${group}`);
   }
 });
+
+test('CI workflow keeps macos-latest off PRs and bounds the pre-flight changes job', () => {
+  const ci = workflows.find(({ name }) => name === 'ci.yml');
+  assert.ok(ci, 'expected .github/workflows/ci.yml');
+  assert.match(ci.text, /changes:\s*\n[\s\S]*?timeout-minutes:\s*\d+/);
+  assert.match(ci.text, /needs:\s*\[changes\]/);
+  assert.match(ci.text, /needs\.changes\.outputs\.code == 'true'/);
+  assert.match(ci.text, /fromJSON\(needs\.changes\.outputs\.matrix\)/);
+});

@@ -42,9 +42,11 @@ on:
       # bin/lint.sh checks every relative link in the repository's Markdown, not only
       # the files under packages/.
       - "**/*.md"
+  workflow_dispatch:
 
 permissions:
   contents: read
+  pull-requests: read
 
 # Pushing a fixup three times in a row used to start three complete pipelines —
 # build-test alone is four os/node combinations — and all three ran to completion.
@@ -55,6 +57,44 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Fast pre-flight (~5s, no checkout) that decides:
+  # 1. Whether any non-Markdown file changed on a PR — pure docs/changelog PRs still run
+  #    `Lint & Type-check` (Markdown links, Prettier, changelog gate) but skip the heavy
+  #    multi-OS `Build&Test` matrix.
+  # 2. Which OS/Node matrix `build-test` should run — PRs run Ubuntu (Node 24 + 26) and
+  #    Windows (Node 26) so scarce `macos-latest` runner queues (15m cancellations with zero
+  #    steps started) never block PRs; `push` to `main` and `workflow_dispatch` run the full
+  #    3-OS matrix including `macos-latest`.
+  changes:
+    if: github.repository == 'chaxus/ran'
+    runs-on: ubuntu-latest
+    name: "Classify changes"
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.classify.outputs.code }}
+      matrix: ${{ steps.classify.outputs.matrix }}
+    steps:
+      - name: Determine changed scope and OS matrix
+        id: classify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            FILES=$(gh api "repos/${REPO}/pulls/${PR_NUMBER}/files" --paginate --jq '.[].filename' || echo "__fallback__")
+            if printf '%s\n' "$FILES" | grep -qv '\.md$'; then
+              echo "code=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "code=false" >> "$GITHUB_OUTPUT"
+            fi
+            echo 'matrix=[{"os":"ubuntu-latest","node_version":24},{"os":"ubuntu-latest","node_version":26},{"os":"windows-latest","node_version":26}]' >> "$GITHUB_OUTPUT"
+          else
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            echo 'matrix=[{"os":"ubuntu-latest","node_version":24},{"os":"ubuntu-latest","node_version":26},{"os":"windows-latest","node_version":26},{"os":"macos-latest","node_version":26}]' >> "$GITHUB_OUTPUT"
+          fi
+
   lint:
     if: github.repository == 'chaxus/ran'
     runs-on: ubuntu-latest
@@ -108,18 +148,13 @@ jobs:
         run: pnpm run lint
 
   build-test:
-    if: github.repository == 'chaxus/ran'
+    needs: [changes]
+    if: github.repository == 'chaxus/ran' && (github.event_name != 'pull_request' || needs.changes.outputs.code == 'true')
     timeout-minutes: 30
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest]
-        node_version: [24, 26]
-        include:
-          - os: macos-latest
-            node_version: 26
-          - os: windows-latest
-            node_version: 26
+        include: ${{ fromJSON(needs.changes.outputs.matrix) }}
       fail-fast: false
     name: "Build&Test: node-${{ matrix.node_version }}, ${{ matrix.os }}"
     steps:
