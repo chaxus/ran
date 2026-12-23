@@ -61,9 +61,10 @@ const SYNC_VARIANTS: Record<string, LoadingVariant> = {
 
 // 其余动画按需动态 import —— 每个 variant（JS + 自身 CSS）单独 code-split，
 // 只有真正用到 `name` 才会下载。新增动画只需在 variants/ 下加目录，无需改本表。
-const variantLoaders = import.meta.glob<LoadingVariant>('./variants/*/index.ts', {
-  import: 'default',
-});
+const variantLoaders = import.meta.glob<LoadingVariant>(
+  ['./variants/*/index.ts', '!./variants/circle/index.ts', '!./variants/dot/index.ts'],
+  { import: 'default' },
+);
 const LOADERS: Record<string, () => Promise<LoadingVariant>> = {};
 for (const [filePath, loader] of Object.entries(variantLoaders)) {
   const match = /\/variants\/([^/]+)\/index\.ts$/.exec(filePath);

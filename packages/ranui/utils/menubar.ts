@@ -271,7 +271,6 @@ export const mountMenubarHandoff = (options: MenubarHandoffOptions): (() => void
   const SHELL_PAD = 4;
   let hoverTarget: HTMLElement | null = null;
   let hoverSettleTimer: number | undefined;
-  let hoverGen = 0;
 
   const ensureHoverInClip = (): void => {
     if (hover.parentNode !== clip) clip.prepend(hover);
@@ -381,14 +380,12 @@ export const mountMenubarHandoff = (options: MenubarHandoffOptions): (() => void
 
   const syncHoverToLayer = (layer: HTMLElement): void => {
     window.clearTimeout(hoverSettleTimer);
-    hoverGen += 1;
     const selected = layer.querySelector<HTMLElement>(`.${VIEWPORT_CLASS}__option[aria-selected="true"]`);
     if (selected?.isConnected) placeHover(selected);
     else hideHover();
   };
 
   const hideViewport = (): void => {
-    hoverGen += 1;
     document.documentElement.removeAttribute(VIEWPORT_ATTR);
     setShellBox(0, 0, 0, 0, 0, true);
     hideHover();

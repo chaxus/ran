@@ -305,7 +305,6 @@ class HandoffTransaction {
   oncomplete: (() => void) | null = null;
   onerror: (() => void) | null = null;
   onabort: (() => void) | null = null;
-  private pending = 0;
   constructor(private rows: Map<string, unknown>) {
     // Settle once the synchronous body of the caller has queued its requests.
     queueMicrotask(() => queueMicrotask(() => this.oncomplete?.()));
@@ -319,11 +318,9 @@ class HandoffTransaction {
     return {
       get: (key: string) => {
         const request: { result: unknown; onsuccess: (() => void) | null } = { result: undefined, onsuccess: null };
-        this.pending++;
         queueMicrotask(() => {
           request.result = rows.get(key);
           request.onsuccess?.();
-          this.pending--;
         });
         return request;
       },

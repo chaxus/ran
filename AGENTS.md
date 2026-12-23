@@ -38,6 +38,8 @@ The local scope below does not weaken the complete repository CI gates:
   root CI runs `pnpm verify:design` across its configured packages. Static gates do not prove layout or keyboard behaviour.
 - Library behaviour: follow [CODING's verification checklist](packages/ranui/docs/CODING.md#checklist-before-opening-a-pull-request),
   including relevant unit, integration, SSR and real-browser checks. Regenerate API/token docs from source.
+- **Changelogs required (exhaustive / 事无巨细):** every meaningful change needs a detailed [changelogs/](changelogs/README.md) entry (format in `changelogs/README.md`: Context, Thinking and evaluation options table with Chosen/Rejected/Deferred, file-level Approach, every pitfall in Problems and fixes, Verification commands/numbers, Leftovers) plus an index row in `changelogs/README.md`. One-line summaries are not done.
+- **Never put privacy or security material in changelogs:** no API tokens, OAuth client secrets/private keys, passwords, personal emails, account/user IDs, raw cookies, private console fields, or local machine absolute paths (`/Users/<name>/...`). OK: public URLs, cookie **names**, config paths, secret _slot_ names. Never paste secret values.
 
 Public ranui guidance has English and Chinese entry points under `packages/docs/src/ranui/`
 and `packages/docs/cn/src/ranui/`. Link to canonical owners instead of duplicating long rules.
