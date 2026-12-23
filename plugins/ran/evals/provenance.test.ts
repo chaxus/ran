@@ -22,7 +22,6 @@ test('changing workspace source exports invalidates runtime even when dist is un
       'repo/packages/ranui/utils/component.ts',
       'repo/packages/ranui/theme/tokens.css',
       'repo/packages/ranui/fonts/font.woff2',
-      'repo/packages/ranui/base.css',
       'repo/packages/ranui/style.ts',
       'repo/packages/ranuts/dist/index.js',
       'repo/packages/ranview/dist/index.js',

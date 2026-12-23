@@ -9,9 +9,9 @@ The source links below require a repository checkout; this file is not shipped i
 
 The light/dark system has one source for each layer:
 
-1. [theme/tokens.less](../theme/tokens.less): base palettes, semantic roles and foundation values.
-2. [theme/dark.less](../theme/dark.less): dark base palettes plus explicit semantic/shadow overrides.
-3. Component LESS: component override points with semantic/foundation fallbacks.
+1. [theme/tokens.css](../theme/tokens.css): base palettes, semantic roles and foundation values.
+2. [theme/dark.css](../theme/dark.css): dark base palettes plus explicit semantic/shadow overrides.
+3. Component CSS: component override points with semantic/foundation fallbacks.
 4. [utils/theme.ts](../utils/theme.ts): theme preference, root attributes and inline token updates.
 
 CSS custom properties inherit across Shadow DOM; document selectors do not cross it.
@@ -38,7 +38,7 @@ than the shared box-shadow ring. Check the component contract instead of assumin
 control consumes the same token.
 
 The default secondary button has an elevated surface and semantic text/border. Its primary
-variant in [components/button/index.less](../components/button/index.less) uses:
+variant in [components/button/index.css](../components/button/index.css) uses:
 
 ```css
 :host([type='primary']) .ran-btn-content {
@@ -57,8 +57,8 @@ replacement stylesheet. Keep component-specific details in source and generated 
 import 'ranui/style';
 ```
 
-The entry loads [theme/index.less](../theme/index.less), including tokens and dark rules.
-The dark mixin changes base palettes **and** explicit elevated-surface, primary hover/active
+The entry loads [theme/index.css](../theme/index.css), including tokens and dark rules.
+The dark rules change base palettes **and** explicit elevated-surface, primary hover/active
 and shadow values. It is not a base-palette-only transformation.
 
 Choose one root theme authority and keep other conventions synchronized:
@@ -72,7 +72,7 @@ Choose one root theme authority and keep other conventions synchronized:
 Alternatively, the legacy `theme="dark"` attribute or `.dark` class on the root is supported.
 The system media query applies dark values unless the root has `data-ran-theme="light"`,
 `theme="light"` or `.light`. An explicit dark selector can still match a contradictory root;
-do not combine conflicting class and attribute values. Exact selectors live in dark.less.
+do not combine conflicting class and attribute values. Exact selectors live in dark.css.
 These built-in selectors target `:root`; arbitrary nested targets do not create a complete
 independent light/dark theme automatically.
 

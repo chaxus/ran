@@ -22,12 +22,6 @@ export async function serve(dir: string, port = 0) {
         '@': packageDir,
       },
     },
-    css: {
-      preprocessorMaxWorkers: 0,
-      preprocessorOptions: {
-        less: { javascriptEnabled: true, additionalData: `@import "${path.join(packageDir, 'base.css')}";` },
-      },
-    },
     plugins: [
       {
         name: 'eval-index',
