@@ -70,7 +70,6 @@ type EventItem = {
 };
 
 export declare class SHook {
-  private _events;
   constructor();
   tap: (eventName: EventName, eventItem: EventItem | Callback) => void;
   call: (eventName: EventName, ...args: Array<unknown>) => void;
