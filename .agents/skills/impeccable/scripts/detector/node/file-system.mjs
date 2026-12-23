@@ -24,7 +24,7 @@ const SCANNABLE_EXTENSIONS = new Set([
   '.htm',
   '.css',
   '.scss',
-  '.less',
+  '.css',
   '.jsx',
   '.tsx',
   '.js',

@@ -1,5 +1,5 @@
 import { getPixelRatio, roundRectByArc, watchMediaQuery } from 'ranuts/utils';
-import radarCss from './index.less?inline';
+import radarCss from './index.css?inline';
 import { createRef, Div, RanElement, View } from '@/utils/index';
 import {
   ensureShadowRoot,

@@ -49,7 +49,7 @@ import {
   setStringAttribute,
   syncSheetAttribute,
 } from '@/utils/component';
-import playerCss from './index.less?inline';
+import playerCss from './index.css?inline';
 import { defineSSR } from '@/utils/ssr-registry';
 import { uiText } from '@/utils/ui-text';
 import { playerText } from './text';

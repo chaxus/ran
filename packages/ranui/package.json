@@ -219,7 +219,7 @@
   },
   "sideEffects": [
     "*.css",
-    "*.less",
+    "*.css",
     "./components/**/*.ts",
     "./components/**/*.js",
     "./dist/**/*.css",
@@ -531,7 +531,6 @@
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "jsdom": "catalog:",
-    "less": "catalog:",
     "rollup-plugin-visualizer": "7.3.0",
     "terser": "catalog:",
     "tsx": "catalog:",

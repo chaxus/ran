@@ -1,4 +1,4 @@
-import contentCss from './index.less?inline';
+import contentCss from './index.css?inline';
 import { Slot } from '@/utils/builder';
 import { RanElement } from '@/utils/index';
 import { defineSSR } from '@/utils/ssr-registry';

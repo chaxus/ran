@@ -13,8 +13,8 @@ import {
   shadowPart,
   syncSheetAttribute,
 } from '@/utils/component';
-import colorPickerCss from './index.less?inline';
-import panelCss from './panel.less?inline';
+import colorPickerCss from './index.css?inline';
+import panelCss from './panel.css?inline';
 import { isActivationKey, sliderStepFromKeydown } from '@/utils/a11y';
 import { uiText } from '@/utils/ui-text';
 import { colorpickerText } from './text';

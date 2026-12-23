@@ -1,4 +1,4 @@
-import messageCss from './index.less?inline';
+import messageCss from './index.css?inline';
 import checkCircleFill from '@/assets/icons/check-circle-fill.svg?raw';
 import closeCircleFill from '@/assets/icons/close-circle-fill.svg?raw';
 import infoCircleFill from '@/assets/icons/info-circle-fill.svg?raw';

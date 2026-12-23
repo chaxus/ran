@@ -4,7 +4,7 @@
 // reference across every component instance, so a thousand instances still hold one parsed
 // result. Where they are unsupported, fall back to injecting a <style> tag.
 //
-//   import css from './index.less?inline';
+//   import css from './index.css?inline';
 //   import { adoptStyles } from 'ranuts/utils';
 //
 //   constructor() {

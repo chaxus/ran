@@ -120,7 +120,7 @@ async function findComponentUnitDirs(baseDir: string): Promise<string[]> {
   const dirs = new Set<string>();
   for (const file of files) {
     const base = path.basename(file);
-    if (base === 'index.ts' || base === 'index.less') {
+    if (base === 'index.ts' || base === 'index.css') {
       dirs.add(path.dirname(file));
     }
   }
@@ -346,7 +346,7 @@ async function main(): Promise<void> {
       parts: new Set<string>(),
     };
 
-    const lessFile = path.join(dir, 'index.less');
+    const lessFile = path.join(dir, 'index.css');
     const tsFile = path.join(dir, 'index.ts');
 
     if (await exists(lessFile)) {

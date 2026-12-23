@@ -1,4 +1,4 @@
-import modalCss from './index.less?inline';
+import modalCss from './index.css?inline';
 import { uiText } from '@/utils/ui-text';
 import { modalText } from './text';
 import closeIcon from '@/assets/icons/close.svg?raw';

@@ -1,4 +1,4 @@
-import surfaceSwitchCss from './index.less?inline';
+import surfaceSwitchCss from './index.css?inline';
 import { EventManager, View } from '@/utils/builder';
 import { RanElement } from '@/utils/index';
 import {

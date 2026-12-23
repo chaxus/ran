@@ -6,7 +6,7 @@ import { LOCALES } from '../build/langs/locales.ts';
 import { renderDesignIllustrations, designIllustrationFiles } from '../build/design-illustrations.ts';
 import { mountDesignIllustrations } from '../client/design-illustrations.ts';
 
-const source = readFileSync(resolve(import.meta.dirname, '../../ranui/theme/tokens.less'), 'utf8');
+const source = readFileSync(resolve(import.meta.dirname, '../../ranui/theme/tokens.css'), 'utf8');
 const px = (name: string): number => Number(new RegExp(`${name}:\\s*(\\d+)px`).exec(source)![1]);
 const rootLocale = LOCALES.find((locale) => !locale.dir)!;
 afterEach(() => {
@@ -212,10 +212,10 @@ it('keeps captions and geometry aligned with changed source tokens and ignores c
         .replace('--ran-radius-md: 12px', '--ran-radius-md: 16px')
         .replace('--ran-size-1: 16px', '--ran-size-1: 18px')
         .replace('--ran-size-7: 32px', '--ran-size-7: 34px') + '\n/* --ran-radius-lg: 99px; */';
-    writeFileSync(join(dir, 'ranui/theme/tokens.less'), modified);
+    writeFileSync(join(dir, 'ranui/theme/tokens.css'), modified);
     writeFileSync(
-      join(dir, 'ranui/theme/dark.less'),
-      readFileSync(resolve(import.meta.dirname, '../../ranui/theme/dark.less'), 'utf8') +
+      join(dir, 'ranui/theme/dark.css'),
+      readFileSync(resolve(import.meta.dirname, '../../ranui/theme/dark.css'), 'utf8') +
         '\n--ran-color-link: var(--ran-blue-900);',
     );
     const script = `import {renderDesignIllustrations,designIllustrationFiles} from ${JSON.stringify(pathToFileURL(join(dir, 'docs/build/design-illustrations.ts')).href)}; import {ROOT_LOCALE} from ${JSON.stringify(pathToFileURL(join(dir, 'docs/build/langs/locales.ts')).href)}; console.log(JSON.stringify([renderDesignIllustrations(ROOT_LOCALE),designIllustrationFiles()[0][1]]));`;

@@ -12,7 +12,7 @@ import {
   shadowPart,
   syncSheetAttribute,
 } from '@/utils/component';
-import checkboxCss from './index.less?inline';
+import checkboxCss from './index.css?inline';
 import { defineSSR } from '@/utils/ssr-registry';
 import { uiText } from '@/utils/ui-text';
 import { checkboxText } from './text';

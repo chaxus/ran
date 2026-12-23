@@ -1,5 +1,5 @@
 import { currentDevice } from 'ranuts/utils';
-import buttonCss from './index.less?inline';
+import buttonCss from './index.css?inline';
 import { Div, Slot, createRef, EventManager, View } from '@/utils/builder';
 import { RanElement } from '@/utils/ssr';
 import { isDisabled } from '@/utils/dom';
@@ -155,7 +155,7 @@ export class Button extends RanElement {
    * re-enabled it). Frameworks reach the element through the property, not the attribute
    * (React always, Vue for any key that exists on the element), so they all hit that path.
    *
-   * The getter mirrors the selector in `index.less` exactly: anything other than the
+   * The getter mirrors the selector in `index.css` exactly: anything other than the
    * string `false` means the ripple is on.
    */
   get effect(): boolean {

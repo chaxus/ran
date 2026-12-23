@@ -1,1 +1,1 @@
-import './theme/index.less';
+import './theme/index.css';

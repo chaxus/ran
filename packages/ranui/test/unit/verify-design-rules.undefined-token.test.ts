@@ -15,10 +15,10 @@ afterEach(() => rmSync(root, { recursive: true, force: true }));
 function verify(css: string): { status: number | null; output: string } {
   root = mkdtempSync(join(tmpdir(), 'ran-verify-design-'));
   mkdirSync(join(root, 'styles'));
-  writeFileSync(join(root, 'tokens.less'), ':root {\n  --ran-space-3: 12px;\n  --ran-space-4: 16px;\n}\n');
+  writeFileSync(join(root, 'tokens.css'), ':root {\n  --ran-space-3: 12px;\n  --ran-space-4: 16px;\n}\n');
   writeFileSync(join(root, 'baseline.json'), EMPTY_BASELINE);
   writeFileSync(join(root, 'styles/site.css'), css);
-  const run = spawnSync(TSX, [VERIFY, '--roots', 'styles', '--tokens', 'tokens.less', '--baseline', 'baseline.json'], {
+  const run = spawnSync(TSX, [VERIFY, '--roots', 'styles', '--tokens', 'tokens.css', '--baseline', 'baseline.json'], {
     cwd: root,
     encoding: 'utf8',
     shell: process.platform === 'win32',

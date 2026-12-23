@@ -10,7 +10,6 @@ catalog:
   '@types/node': 26.6.12
   '@vitest/coverage-v8': 4.1.12
   jsdom: 30.1.3
-  less: 4.9.1
   terser: 5.51.4
   tsx: 4.23.16
   typescript: 7.0.2
@@ -25,8 +24,6 @@ overrides:
   nanoid: 3.3.18
   # Keep jsdom's undici dependency on a patched release within its major version.
   'undici@8': 8.12.2
-  # less pulls probe-image-size 7.3.x (SVG ReDoS) and <=7.4.0 (EXIF sub-IFD fan-out DoS).
-  probe-image-size: 7.5.0
   # Protect build/test source-map consumers against malicious indexed offsets.
   source-map-js: 1.2.2
   # Mermaid still requests vulnerable KaTeX 0.16.x; patch its formula renderer.

@@ -1,4 +1,4 @@
-import componentCss from './index.less?inline';
+import componentCss from './index.css?inline';
 import { ButtonBuilder, createRef, Div, EventManager, Slot } from '@/utils/builder';
 import { RanElement } from '@/utils/index';
 import {

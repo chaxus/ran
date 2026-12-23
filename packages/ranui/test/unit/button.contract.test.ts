@@ -318,7 +318,7 @@ describe('r-button contract', () => {
  */
 describe('r-button host shape', () => {
   const source = readFileSync(
-    resolve(dirname(fileURLToPath(import.meta.url)), '../../components/button/index.less'),
+    resolve(dirname(fileURLToPath(import.meta.url)), '../../components/button/index.css'),
     'utf8',
   );
 

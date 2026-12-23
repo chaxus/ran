@@ -14,8 +14,8 @@ const declarations = (file: string): Map<string, string> =>
         .matchAll(/^\s*(--ran-[\w-]+):\s*([^;]+);/gm),
     ].map((match) => [match[1], match[2].trim()]),
   );
-const light = declarations('tokens.less');
-const dark = declarations('dark.less');
+const light = declarations('tokens.css');
+const dark = declarations('dark.css');
 const px = (name: string): number => {
   const value = light.get(name);
   if (!value || !/^\d+px$/.test(value)) throw new Error(`Diagram needs a foundation pixel token: ${name}`);

@@ -20,7 +20,7 @@ function focusableRole<T extends HTMLElement>(
 }
 
 /**
- * `<r-icon>` sizes its inner `<svg>` in `1em` by default (`components/icon/index.less`) —
+ * `<r-icon>` sizes its inner `<svg>` in `1em` by default (`components/icon/index.css`) —
  * it does **not** grow to fill a parent box just because that box has a pixel width. Passing
  * `sizeVar` (the same `--ran-player-*-width` custom property the icon's own button div uses)
  * into the `size` attribute makes `<r-icon>` set that value as an inline CSS width/height on

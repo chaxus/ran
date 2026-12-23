@@ -66,11 +66,11 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 
 ## `button`
 
-- Tokens: 77
+- Tokens: 86
 - Parts: 2
 
 ### Tokens
-<!-- layers: semantic: 16 · skin: 2 · component: 49 · internal: 10 -->
+<!-- layers: semantic: 17 · skin: 2 · component: 49 · internal: 18 -->
 - `--ran-btn-active-background`
 - `--ran-btn-active-border-color`
 - `--ran-btn-active-scale`
@@ -139,13 +139,22 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 - `--ran-radius-full`
 - `--ran-radius-sm`
 - `--ran-red-700`
+- `--ran-shadow-elevated`
 - `--ran-size-7`
 - `--ran-skin-font-family`
 - `--ran-skin-raised-shadow`
 - `--ran-space-1`
 - `--ran-space-2`
 - `--ran-space-4`
+- `--ran-surface-glass-blur`
 - `--ran-surface-glass-border`
+- `--ran-surface-glass-brightness`
+- `--ran-surface-glass-fill`
+- `--ran-surface-glass-saturate`
+- `--ran-surface-glass-shadow`
+- `--ran-surface-glass-solid-fallback`
+- `--ran-surface-glass-solid-shadow`
+- `--ran-surface-glass-specular`
 - `--ran-text-button-size`
 - `--ran-text-button-weight`
 
@@ -155,11 +164,11 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 
 ## `card`
 
-- Tokens: 30
+- Tokens: 39
 - Parts: 7
 
 ### Tokens
-<!-- layers: semantic: 7 · skin: 1 · internal: 22 -->
+<!-- layers: semantic: 7 · skin: 1 · internal: 31 -->
 - `--ran-card-background`
 - `--ran-card-border-color`
 - `--ran-card-description-color`
@@ -185,6 +194,15 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 - `--ran-skin-border-style`
 - `--ran-space-1`
 - `--ran-space-4`
+- `--ran-surface-glass-blur`
+- `--ran-surface-glass-border`
+- `--ran-surface-glass-brightness`
+- `--ran-surface-glass-fill`
+- `--ran-surface-glass-saturate`
+- `--ran-surface-glass-shadow`
+- `--ran-surface-glass-solid-fallback`
+- `--ran-surface-glass-solid-shadow`
+- `--ran-surface-glass-specular`
 - `--ran-text-copy-2`
 - `--ran-text-copy-weight`
 - `--ran-text-heading-4`
@@ -202,11 +220,11 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 
 ## `checkbox`
 
-- Tokens: 53
+- Tokens: 54
 - Parts: 5
 
 ### Tokens
-<!-- layers: semantic: 11 · skin: 1 · component: 36 · internal: 5 -->
+<!-- layers: semantic: 12 · skin: 1 · component: 36 · internal: 5 -->
 - `--ran-checkbox-border-radius`
 - `--ran-checkbox-checked-background-color`
 - `--ran-checkbox-checked-background-image`
@@ -253,6 +271,7 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 - `--ran-color-text`
 - `--ran-color-text-disabled`
 - `--ran-focus-ring`
+- `--ran-font-family`
 - `--ran-gray-700`
 - `--ran-motion-duration-base`
 - `--ran-motion-ease-standard`
@@ -392,11 +411,11 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 
 ## `dropdown`
 
-- Tokens: 36
+- Tokens: 46
 - Parts: 1
 
 ### Tokens
-<!-- layers: semantic: 10 · skin: 1 · component: 20 · internal: 5 -->
+<!-- layers: semantic: 11 · skin: 1 · component: 20 · internal: 14 -->
 - `--ran-color-bg-elevated`
 - `--ran-color-border`
 - `--ran-color-text`
@@ -427,9 +446,19 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 - `--ran-select-option-hover-transition`
 - `--ran-shadow-elevated`
 - `--ran-shadow-menu`
+- `--ran-shadow-modal`
 - `--ran-skin-font-family`
 - `--ran-space-1`
+- `--ran-surface-glass-brightness`
 - `--ran-surface-glass-hover`
+- `--ran-surface-glass-overlay-blur`
+- `--ran-surface-glass-overlay-border`
+- `--ran-surface-glass-overlay-fill`
+- `--ran-surface-glass-overlay-shadow`
+- `--ran-surface-glass-overlay-solid-fallback`
+- `--ran-surface-glass-overlay-solid-shadow`
+- `--ran-surface-glass-overlay-specular`
+- `--ran-surface-glass-saturate`
 - `--ran-text-label-1`
 - `--ran-text-label-weight`
 - `--ran-z-dropdown`
@@ -526,11 +555,11 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 
 ## `input`
 
-- Tokens: 89
+- Tokens: 99
 - Parts: 4
 
 ### Tokens
-<!-- layers: semantic: 14 · skin: 1 · component: 62 · internal: 12 -->
+<!-- layers: semantic: 15 · skin: 1 · component: 62 · internal: 21 -->
 - `--ran-color-bg-elevated`
 - `--ran-color-bg-subtle`
 - `--ran-color-border`
@@ -608,6 +637,7 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 - `--ran-input-transition`
 - `--ran-input-warning-border-color`
 - `--ran-radius-sm`
+- `--ran-shadow-elevated`
 - `--ran-size-1`
 - `--ran-size-6`
 - `--ran-size-7`
@@ -615,6 +645,15 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 - `--ran-space-1`
 - `--ran-space-3`
 - `--ran-space-8`
+- `--ran-surface-glass-blur`
+- `--ran-surface-glass-border`
+- `--ran-surface-glass-brightness`
+- `--ran-surface-glass-fill`
+- `--ran-surface-glass-saturate`
+- `--ran-surface-glass-shadow`
+- `--ran-surface-glass-solid-fallback`
+- `--ran-surface-glass-solid-shadow`
+- `--ran-surface-glass-specular`
 - `--ran-text-copy-2`
 - `--ran-text-copy-weight`
 - `--ran-text-label-1`
@@ -1203,11 +1242,11 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 
 ## `message`
 
-- Tokens: 61
+- Tokens: 71
 - Parts: 0
 
 ### Tokens
-<!-- layers: semantic: 12 · component: 43 · internal: 6 -->
+<!-- layers: semantic: 13 · component: 43 · internal: 15 -->
 - `--ran-color-bg`
 - `--ran-color-bg-elevated`
 - `--ran-color-border`
@@ -1263,9 +1302,19 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 - `--ran-motion-ease-standard`
 - `--ran-radius-md`
 - `--ran-shadow-menu`
+- `--ran-shadow-modal`
 - `--ran-space-2`
 - `--ran-space-3`
 - `--ran-space-4`
+- `--ran-surface-glass-brightness`
+- `--ran-surface-glass-overlay-blur`
+- `--ran-surface-glass-overlay-border`
+- `--ran-surface-glass-overlay-fill`
+- `--ran-surface-glass-overlay-shadow`
+- `--ran-surface-glass-overlay-solid-fallback`
+- `--ran-surface-glass-overlay-solid-shadow`
+- `--ran-surface-glass-overlay-specular`
+- `--ran-surface-glass-saturate`
 - `--ran-text-copy-2`
 - `--ran-text-copy-weight`
 - `--ran-z-message`
@@ -1275,11 +1324,11 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 
 ## `modal`
 
-- Tokens: 56
+- Tokens: 65
 - Parts: 8
 
 ### Tokens
-<!-- layers: semantic: 15 · component: 29 · internal: 12 -->
+<!-- layers: semantic: 15 · component: 29 · internal: 21 -->
 - `--ran-color-bg-elevated`
 - `--ran-color-bg-hover`
 - `--ran-color-border`
@@ -1330,6 +1379,15 @@ a regra de nomenclatura é `--ran-{component}-{element}[-{state}]-{property}`.
 - `--ran-space-2`
 - `--ran-space-3`
 - `--ran-space-4`
+- `--ran-surface-glass-brightness`
+- `--ran-surface-glass-overlay-blur`
+- `--ran-surface-glass-overlay-border`
+- `--ran-surface-glass-overlay-fill`
+- `--ran-surface-glass-overlay-shadow`
+- `--ran-surface-glass-overlay-solid-fallback`
+- `--ran-surface-glass-overlay-solid-shadow`
+- `--ran-surface-glass-overlay-specular`
+- `--ran-surface-glass-saturate`
 - `--ran-text-button-size`
 - `--ran-text-button-weight`
 - `--ran-text-heading-4`

@@ -1,4 +1,4 @@
-import cardCss from './index.less?inline';
+import cardCss from './index.css?inline';
 import { createRef, Div, Slot } from '@/utils/builder';
 import { RanElement } from '@/utils/index';
 import {

@@ -14,7 +14,7 @@ describe('ranui new-component scaffolder', () => {
     expect(plan.className).toBe('StatusPill');
     expect(plan.files.map((f) => f.relativePath)).toEqual([
       'components/status-pill/index.ts',
-      'components/status-pill/index.less',
+      'components/status-pill/index.css',
       'test/unit/status-pill.contract.test.ts',
     ]);
     expect(plan.files[0]!.content).toContain("defineSSR('r-status-pill', StatusPill)");
@@ -36,7 +36,7 @@ describe('ranui new-component scaffolder', () => {
       expect(readFileSync(join(dir, 'components/chip/index.ts'), 'utf8')).toContain(
         'export class Chip extends RanElement',
       );
-      expect(existsSync(join(dir, 'components/chip/index.less'))).toBe(true);
+      expect(existsSync(join(dir, 'components/chip/index.css'))).toBe(true);
       expect(existsSync(join(dir, 'test/unit/chip.contract.test.ts'))).toBe(true);
 
       expect(() => writeComponentScaffold('chip', { root: dir })).toThrow(/already exists/);

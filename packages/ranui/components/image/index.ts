@@ -7,7 +7,7 @@ import {
   setStringAttribute,
   syncSheetAttribute,
 } from '@/utils/component';
-import imageCss from './index.less?inline';
+import imageCss from './index.css?inline';
 import { defineSSR } from '@/utils/ssr-registry';
 
 export class ImageElement extends RanElement {

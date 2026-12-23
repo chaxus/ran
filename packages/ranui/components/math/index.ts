@@ -13,7 +13,7 @@ import {
 // r-icon's own name-driven lazy loading, no local registration. The heavy bits (temml,
 // fonts) stay lazy below.
 import '@/components/icon';
-import mathCss from './index.less?inline';
+import mathCss from './index.css?inline';
 // Temml's MathML stylesheet, trimmed & self-contained. Shipped alongside the component
 // styles so the native <math> output is spaced/positioned correctly inside the (closed)
 // shadow root.

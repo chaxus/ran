@@ -15,7 +15,7 @@ For product positioning and website ownership, start with [PRODUCT.md](PRODUCT.m
 | Process logs, release notes, and changelogs                                             | [changelogs/README.md](changelogs/README.md) (6-section process log; run `pnpm -F ranui doc:changelog` when updating `packages/ranui/CHANGELOG*.md`) |
 | Product website visual identity                                                         | [root DESIGN.md](DESIGN.md), scoped to that surface                                                                                                  |
 
-`packages/ranui/theme/tokens.less` and `packages/ranui/theme/dark.less` own foundation tokens. Product semantic aliases may derive from them;
+`packages/ranui/theme/tokens.css` and `packages/ranui/theme/dark.css` own foundation tokens. Product semantic aliases may derive from them;
 do not create a parallel palette or copy one application's dimensions into library defaults.
 The index routes decisions; workflow recipes describe host responsibilities, not extra ranui APIs.
 

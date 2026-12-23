@@ -1,4 +1,4 @@
-import componentCss from './index.less?inline';
+import componentCss from './index.css?inline';
 import { createRef, Div, Span, View } from '@/utils/builder';
 import { RanElement } from '@/utils/index';
 // The bar is an `<r-progress>`, so this entry registers that element too. Imported for the

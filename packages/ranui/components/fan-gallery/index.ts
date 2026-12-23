@@ -1,4 +1,4 @@
-import componentCss from './index.less?inline';
+import componentCss from './index.css?inline';
 import { observeEntry, prefersReducedMotion, spring, stagger } from 'ranuts/utils';
 import { Div, Slot } from '@/utils/builder';
 import { RanElement } from '@/utils/index';

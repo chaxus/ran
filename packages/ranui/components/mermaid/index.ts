@@ -12,7 +12,7 @@ import {
 // Registers <r-icon>; the toolbar's <r-icon name="copy"> etc. resolve their SVG via
 // r-icon's own name-driven lazy loading (assets/icons/*.svg), no local registration.
 import '@/components/icon';
-import mermaidCss from './index.less?inline';
+import mermaidCss from './index.css?inline';
 import { defineSSR } from '@/utils/ssr-registry';
 import { observeDocumentTheme, resolveDocumentTheme, THEME_SIGNAL_ATTRIBUTES } from '@/utils/theme';
 import { downloadBlob, watchMediaQuery } from 'ranuts/utils';

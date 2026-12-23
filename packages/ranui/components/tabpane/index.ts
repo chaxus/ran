@@ -6,7 +6,7 @@
 // subpath exports (see package.json `exports`), so renaming either directory
 // would break real consumers' import paths. If you're looking for `<r-tab>`,
 // you're in the right file; if you're looking for `<r-tabs>`, see `../tab/`.
-import tabPaneCss from './index.less?inline';
+import tabPaneCss from './index.css?inline';
 import { Slot, EventManager } from '@/utils/builder';
 import { RanElement } from '@/utils/index';
 import { ensureShadowRoot, mountShadowTree, setStringAttribute, syncSheetAttribute } from '@/utils/component';

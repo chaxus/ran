@@ -1,4 +1,4 @@
-import scratchCss from './index.less?inline';
+import scratchCss from './index.css?inline';
 import { Div, EventManager, Slot, View } from '@/utils/builder';
 import { RanElement, isDisabled } from '@/utils/index';
 import { defineSSR } from '@/utils/ssr-registry';

@@ -16,8 +16,8 @@ import { describe, expect, it, beforeEach } from 'vitest';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = resolve(__filename, '..');
 
-const PROGRESS_LESS = readFileSync(resolve(__dirname, '../../components/progress/index.less'), 'utf-8');
-const SKELETON_LESS = readFileSync(resolve(__dirname, '../../components/skeleton/index.less'), 'utf-8');
+const PROGRESS_LESS = readFileSync(resolve(__dirname, '../../components/progress/index.css'), 'utf-8');
+const SKELETON_LESS = readFileSync(resolve(__dirname, '../../components/skeleton/index.css'), 'utf-8');
 
 // Register all components under test
 import '@/components/button';
