@@ -19,7 +19,7 @@ dist
 test-results/
 playwright-report/
 /playwright/.cache/
-# jscpd
+# reports
 report
 # tesseract
 *.traineddata
