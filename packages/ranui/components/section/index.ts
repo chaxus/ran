@@ -1,4 +1,4 @@
-import sectionCss from './index.less?inline';
+import sectionCss from './index.css?inline';
 import { createRef, Div, EventManager, Slot } from '@/utils/builder';
 import { RanElement } from '@/utils/index';
 import {

@@ -18,7 +18,7 @@ export function runtimeHash(dir: string) {
       treeHash(path.join(dir, 'surface')),
       hash(readFileSync(path.join(dir, 'runtime.js'))),
       ...['components/button', 'utils', 'theme'].map((p) => treeHash(path.join(repo, 'packages/ranui', p))),
-      ...['base.less', 'style.ts'].map((p) => hash(readFileSync(path.join(repo, 'packages/ranui', p)))),
+      ...['base.css', 'style.ts'].map((p) => hash(readFileSync(path.join(repo, 'packages/ranui', p)))),
       treeHash(path.join(repo, 'packages/ranui/fonts')),
       ...['packages/ranuts/dist', 'packages/ranview/dist', 'packages/ranview/src'].map((p) =>
         existsSync(path.join(repo, p)) ? treeHash(path.join(repo, p)) : 'missing:' + p,
@@ -80,7 +80,7 @@ export async function capture(dir: string, name = 'final', viewport?: ViewportSi
         'ranui/components/button/**',
         'ranui/utils/**',
         'ranui/theme/**',
-        'ranui/base.less',
+        'ranui/base.css',
         'ranui/style.ts',
         'ranui/fonts/**',
         'ranuts/dist/**',

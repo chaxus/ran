@@ -6,7 +6,7 @@
 // 不该跟着通用实现一起下沉到 ranuts。
 //
 // 使用方式：
-//   import css from './index.less?inline';
+//   import css from './index.css?inline';
 //   import { adoptStyles } from '@/utils/style';
 //
 //   constructor() {

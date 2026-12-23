@@ -1,4 +1,4 @@
-import iconCss from './index.less?inline';
+import iconCss from './index.css?inline';
 import { RanElement } from '@/utils/ssr';
 import { Div, EventManager, View } from '@/utils/builder';
 import { defineSSR } from '@/utils/ssr-registry';

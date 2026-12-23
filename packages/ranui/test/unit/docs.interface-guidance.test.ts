@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 const RANUI = resolve(__dirname, '../..');
 const read = (file: string): string => readFileSync(resolve(RANUI, file), 'utf8');
-const declared = new Set([...read('theme/tokens.less').matchAll(/(--ran-[\w-]+)\s*:/g)].map((match) => match[1]));
+const declared = new Set([...read('theme/tokens.css').matchAll(/(--ran-[\w-]+)\s*:/g)].map((match) => match[1]));
 const references = (text: string): string[] => [
   ...new Set([...text.matchAll(/--ran-[\w-]+/g)].map((match) => match[0])),
 ];

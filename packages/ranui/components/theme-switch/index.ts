@@ -1,4 +1,4 @@
-import themeSwitchCss from './index.less?inline';
+import themeSwitchCss from './index.css?inline';
 import { EventManager, View } from '@/utils/builder';
 import { RanElement } from '@/utils/index';
 import {

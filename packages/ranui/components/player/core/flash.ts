@@ -4,7 +4,7 @@
  * already needed, extracted so a second caller (the remote-playback-failure
  * notice in `core/chrome.ts`) doesn't hand-roll its own copy of the same
  * three lines. Position is caller-supplied via `className` (one of the
- * `ran-player-gesture-flash-{left,right,center}` modifiers in `index.less`)
+ * `ran-player-gesture-flash-{left,right,center}` modifiers in `index.css`)
  * since different callers anchor the message differently — seek flashes sit
  * over the half of the video that was tapped, a general notice sits centered.
  */

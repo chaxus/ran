@@ -1,4 +1,4 @@
-import less from './index.less?inline';
+import less from './index.css?inline';
 import { createRef, Div, Slot } from '@/utils/builder';
 import { RanElement, isDisabled } from '@/utils/index';
 import { defineSSR } from '@/utils/ssr-registry';

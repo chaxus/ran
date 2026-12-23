@@ -47,7 +47,7 @@ test('normalizes ESM aliases, exports, side effects and dynamic types without co
       'export type Literal = "@/not-an-import";',
       'export type External = import("node:fs").Stats;',
       'import "./theme.css";',
-      'import "@/theme.less?inline";',
+      'import "@/theme.css?inline";',
       'declare module "@/components/*" { const component: unknown; export default component; }',
       '//# sourceMappingURL=index.d.ts.map',
     ].join('\n'),
@@ -65,7 +65,7 @@ test('normalizes ESM aliases, exports, side effects and dynamic types without co
   assert.match(esm, /Literal = "@\/not-an-import"/);
   assert.match(esm, /import\("node:fs"\)/);
   assert.match(esm, /import "\.\/theme\.css"/);
-  assert.match(esm, /import "@\/theme\.less\?inline"/);
+  assert.match(esm, /import "@\/theme\.css\?inline"/);
   assert.match(esm, /declare module "@\/components\/\*"/);
   assert.match(esm, /sourceMappingURL=index\.d\.ts\.map/);
   assert.equal(existsSync(join(root, 'dist/cjs-types')), false);

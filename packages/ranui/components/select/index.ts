@@ -1,5 +1,5 @@
 import { isMobile, range } from 'ranuts/utils';
-import selectCss from './index.less?inline';
+import selectCss from './index.css?inline';
 import chevronDownIcon from '@/assets/icons/chevron-down.svg?raw';
 import { RanElement, isDisabled } from '@/utils/index';
 import '@/components/select/option';

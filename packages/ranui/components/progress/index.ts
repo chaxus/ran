@@ -1,5 +1,5 @@
 import { range } from 'ranuts/utils';
-import progressCss from './index.less?inline';
+import progressCss from './index.css?inline';
 import { createRef, Div, EventManager, RanElement } from '@/utils/index';
 import {
   ensureShadowRoot,

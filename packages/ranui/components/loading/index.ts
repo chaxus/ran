@@ -1,4 +1,4 @@
-import loadingCss from './index.less?inline';
+import loadingCss from './index.css?inline';
 import { uiText } from '@/utils/ui-text';
 import { loadingText } from './text';
 import { RanElement } from '@/utils/index';

@@ -1,4 +1,4 @@
-import skeletonCss from './index.less?inline';
+import skeletonCss from './index.css?inline';
 import { Div } from '@/utils/builder';
 import {
   ensureShadowRoot,

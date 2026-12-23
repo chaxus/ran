@@ -25,7 +25,7 @@ export async function serve(dir: string, port = 0) {
     css: {
       preprocessorMaxWorkers: 0,
       preprocessorOptions: {
-        less: { javascriptEnabled: true, additionalData: `@import "${path.join(packageDir, 'base.less')}";` },
+        less: { javascriptEnabled: true, additionalData: `@import "${path.join(packageDir, 'base.css')}";` },
       },
     },
     plugins: [

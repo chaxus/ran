@@ -5,7 +5,7 @@
 // and `ranui/tabpane` are both public npm subpath exports; renaming either would
 // break real consumers' import paths.
 import { isDisabled, RanElement } from '@/utils/index';
-import tabCss from './index.less?inline';
+import tabCss from './index.css?inline';
 // The headers are r-buttons; a per-component import must register them too.
 import '@/components/button';
 import { createRef, Div, EventManager, Slot, View } from '@/utils/builder';

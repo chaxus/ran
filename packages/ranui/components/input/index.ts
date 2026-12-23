@@ -11,7 +11,7 @@ import {
   shadowPart,
   syncSheetAttribute,
 } from '@/utils/component';
-import inputCss from './index.less?inline';
+import inputCss from './index.css?inline';
 import { defineSSR, getSSRConstructor } from '@/utils/ssr-registry';
 import { uiText } from '@/utils/ui-text';
 import { inputText } from './text';

@@ -9,7 +9,7 @@ import { expect, it } from 'vitest';
  * off the excused line and the baseline (already cleared) fails closed.
  */
 it('keeps every chromatic literal in the color picker panel on an excused line', () => {
-  const source = readFileSync(resolve(__dirname, '../../components/colorpicker/panel.less'), 'utf8');
+  const source = readFileSync(resolve(__dirname, '../../components/colorpicker/panel.css'), 'utf8');
   const raw = source.split('\n');
   const stripped = source
     .replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '))

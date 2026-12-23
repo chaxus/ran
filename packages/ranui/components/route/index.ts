@@ -1,4 +1,4 @@
-import routeCss from './index.less?inline';
+import routeCss from './index.css?inline';
 import { EventManager, Slot, createRoot, onCleanup, isSSR } from '@/utils/builder';
 import { RanElement } from '@/utils/index';
 import {

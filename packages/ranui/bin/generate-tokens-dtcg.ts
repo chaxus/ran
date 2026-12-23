@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pkgRoot = resolve(here, '..');
-const tokensLessPath = resolve(pkgRoot, 'theme/tokens.less');
+const tokensLessPath = resolve(pkgRoot, 'theme/tokens.css');
 const dtcgOutPath = resolve(pkgRoot, 'tokens.json');
 const quickrefOutPath = resolve(pkgRoot, 'docs/TOKENS_QUICKREF.md');
 

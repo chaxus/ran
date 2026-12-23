@@ -9,7 +9,7 @@ import {
   shadowPart,
   syncSheetAttribute,
 } from '@/utils/component';
-import dropdownCss from './index.less?inline';
+import dropdownCss from './index.css?inline';
 import { defineSSR } from '@/utils/ssr-registry';
 
 export enum ARROW_TYPE {

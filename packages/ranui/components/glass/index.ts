@@ -1,4 +1,4 @@
-import glassCss from './index.less?inline';
+import glassCss from './index.css?inline';
 import { createRef, Div, EventManager, Slot } from '@/utils/builder';
 import { RanElement } from '@/utils/index';
 import {

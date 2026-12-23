@@ -1,4 +1,4 @@
-import linkCss from './index.less?inline';
+import linkCss from './index.css?inline';
 import { EventManager } from '@/utils/builder';
 import { RanElement } from '@/utils/index';
 import {

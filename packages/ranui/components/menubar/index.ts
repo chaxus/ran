@@ -1,4 +1,4 @@
-import menubarCss from './index.less?inline';
+import menubarCss from './index.css?inline';
 import { EventManager, Slot, View } from '@/utils/builder';
 import { RanElement } from '@/utils/index';
 import {

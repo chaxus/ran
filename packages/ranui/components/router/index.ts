@@ -1,4 +1,4 @@
-import routerCss from './index.less?inline';
+import routerCss from './index.css?inline';
 import { EventManager, Slot } from '@/utils/builder';
 import { RanElement } from '@/utils/index';
 import {

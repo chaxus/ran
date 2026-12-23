@@ -141,10 +141,10 @@ function excused(raw: string[], line: number, rule: string): boolean {
  * Stylesheet extensions these rules read.
  *
  * `.css` is here because the sites built on this design system are written in plain CSS.
- * Keying the rules to `.less` alone is what let a consumer invent its own spacing values
+ * Keying the rules to `.css` alone is what let a consumer invent its own spacing values
  * and raw colours while the library they came from was checked on every commit.
  */
-const STYLESHEETS = ['.less', '.css'];
+const STYLESHEETS = ['.css', '.css'];
 
 const COLOUR = /#[0-9a-fA-F]{3,8}\b|\brgba?\([^()]*\)|\bhsla?\([^()]*\)/g;
 /** `var(--token, fallback)`; the fallback may nest one level of parentheses. */
@@ -175,7 +175,7 @@ function lines(source: string): string[] {
 }
 
 /** Global design tokens, as declared by the theme. */
-const THEME_TOKENS = path.resolve(ROOT, flag('tokens', path.join('theme', 'tokens.less')));
+const THEME_TOKENS = path.resolve(ROOT, flag('tokens', path.join('theme', 'tokens.css')));
 
 /**
  * Every `--ran-*` custom property the theme defines.
@@ -319,8 +319,8 @@ const RULES: Rule[] = [
   {
     id: 'undefined-token-fallback',
     summary: 'a component token falls back to a `--ran-*` token the theme never defines',
-    fix: "Point the fallback at a token that exists — `grep -- '--ran-color-' theme/tokens.less` lists them. A `var()` naming an undeclared property resolves to nothing at all: the declaration is dropped and the element silently keeps whatever it inherited, which for a colour is usually the body text colour and looks almost right.",
-    extensions: ['.less', '.css'],
+    fix: "Point the fallback at a token that exists — `grep -- '--ran-color-' theme/tokens.css` lists them. A `var()` naming an undeclared property resolves to nothing at all: the declaration is dropped and the element silently keeps whatever it inherited, which for a colour is usually the body text colour and looks almost right.",
+    extensions: ['.css', '.css'],
     // A consumer's `--roots` joins the library's own directories.
     roots: [...new Set(['components', 'demo', 'theme', ...DEFAULT_ROOTS])],
     scan(source, file) {

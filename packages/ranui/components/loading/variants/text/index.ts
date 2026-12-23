@@ -1,4 +1,4 @@
-import css from './index.less?inline';
+import css from './index.css?inline';
 import { Div, Span } from '@/utils/builder';
 import type { LoadingVariant } from '../../types';
 

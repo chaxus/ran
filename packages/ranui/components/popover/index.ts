@@ -18,7 +18,7 @@ import {
   shadowPart,
   syncSheetAttribute,
 } from '@/utils/component';
-import popoverCss from './index.less?inline';
+import popoverCss from './index.css?inline';
 import { defineSSR } from '@/utils/ssr-registry';
 import { FloatingController, floatingPanelsWithin, dismissFloatingPanelWithin } from '@/utils/floating';
 import type { Placement, PlacementSide } from '@/utils/placement';

@@ -4,7 +4,7 @@
  * Usage:
  *   pnpm -F ranui new:component <kebab-name> [--dry-run] [--root <dir>]
  *
- * Creates `components/<name>/index.ts`, `components/<name>/index.less`, and
+ * Creates `components/<name>/index.ts`, `components/<name>/index.css`, and
  * `test/unit/<name>.contract.test.ts` following `docs/REFERENCE.md` and `docs/CODING.md`.
  */
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -41,7 +41,7 @@ export const planComponentScaffold = (rawName: string): ScaffoldResult => {
   const tag = `r-${name}`;
   const className = toPascalCase(name);
 
-  const indexTs = `import componentCss from './index.less?inline';
+  const indexTs = `import componentCss from './index.css?inline';
 import { createRef, Div, EventManager, Slot } from '@/utils/builder';
 import { RanElement } from '@/utils/ssr';
 import { ensureShadowRoot, shadowPart, syncSheetAttribute } from '@/utils/component';
@@ -118,7 +118,7 @@ describe('<${tag}>', () => {
     className,
     files: [
       { relativePath: `components/${name}/index.ts`, content: indexTs },
-      { relativePath: `components/${name}/index.less`, content: indexLess },
+      { relativePath: `components/${name}/index.css`, content: indexLess },
       { relativePath: `test/unit/${name}.contract.test.ts`, content: testTs },
     ],
   };

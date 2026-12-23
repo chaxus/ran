@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
-declare module '*.less';
-declare module '*.less?inline';
+declare module '*.css';
+declare module '*.css?inline';
 declare module '*.css?inline';
 declare module '*.woff2?inline';
 declare module '*.ts';

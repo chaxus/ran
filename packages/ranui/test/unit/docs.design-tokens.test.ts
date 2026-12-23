@@ -26,7 +26,7 @@ const PAGES = [
 /** Token names declared in the theme, in source order. */
 const declared = [
   ...new Set(
-    [...readFileSync(resolve(RANUI, 'theme/tokens.less'), 'utf8').matchAll(/(--ran-[a-z0-9-]+)\s*:/g)].map(
+    [...readFileSync(resolve(RANUI, 'theme/tokens.css'), 'utf8').matchAll(/(--ran-[a-z0-9-]+)\s*:/g)].map(
       (match) => match[1],
     ),
   ),
@@ -90,8 +90,8 @@ const values = (file: string): Map<string, string> => {
   }
   return out;
 };
-const light = values('theme/tokens.less');
-const dark = values('theme/dark.less');
+const light = values('theme/tokens.css');
+const dark = values('theme/dark.css');
 const HEX = /^#[0-9a-f]{3,8}$/i;
 /** A value short enough to be written out exactly: a colour, a length, a duration, a curve. */
 /** Compares values the way CSS reads them: no spaces, no case, `.04` is `0.04`. */
