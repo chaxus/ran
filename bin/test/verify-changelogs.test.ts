@@ -10,7 +10,8 @@ test('scanChangelogSecrets flags tokens, private keys, and personal local paths'
   assert.ok(scanChangelogSecrets('token: ghp_1234567890abcdefghij123456').length > 0);
   assert.ok(scanChangelogSecrets('key: sk-ant-1234567890abcdefghijklmnop').length > 0);
   assert.ok(scanChangelogSecrets('-----BEGIN PRIVATE KEY-----\nabc').length > 0);
-  assert.ok(scanChangelogSecrets('path: /Users/alice/secret-repo').length > 0);
+  const samplePersonalPath = ['', 'Users', 'alice', 'secret-repo'].join('/');
+  assert.ok(scanChangelogSecrets(`path: ${samplePersonalPath}`).length > 0);
 });
 
 test('verifyChangelogsDir requires README index entries and clean content', () => {
