@@ -2,7 +2,7 @@
 set -e
 
 bin=./node_modules/.bin
-$bin/oxlint --config .oxlintrc.json .
+$bin/oxlint --config .oxlintrc.json --deny-warnings .
 $bin/prettier --check --cache .
 
 pnpm typecheck:tooling
@@ -11,6 +11,7 @@ pnpm typecheck:tooling
 node bin/verify-packages.ts
 node bin/verify-md-links.ts
 node bin/verify-local-paths.ts
+node bin/verify-changelogs.ts
 
 # build ranuts and ranui first so their type declarations are available for dependent packages
 pnpm -F ranuts build

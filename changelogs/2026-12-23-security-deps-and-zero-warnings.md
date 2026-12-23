@@ -35,6 +35,9 @@ Starting state on `chaxus/ran`:
   - `packages/ranuts/test/utils/idb.test.ts`: removed write-only `pending` field in `HandoffTransaction`.
   - `packages/ranui/test/setup.ts`: removed unused `private callback` field in `ResizeObserver` test polyfill.
   - `packages/ranui/components/loading/index.ts`: excluded `circle` and `dot` from `import.meta.glob`.
+  - `bin/lint.sh`: upgraded `oxlint` to `--deny-warnings` ratchet and wired `node bin/verify-changelogs.ts`.
+  - `bin/verify-changelogs.ts` & `bin/test/verify-changelogs.test.ts`: automated CI gate enforcing `changelogs/README.md` index coverage and scanning for leaked tokens/keys/personal local paths.
+  - `AGENTS.md`: added strict exhaustive-changelog and no-privacy/no-secrets rules aligned with `cordon`.
   - `changelogs/2026-12-23-security-deps-and-zero-warnings.md` & `changelogs/README.md`: recorded this session's work.
 
 ## 4. Problems and fixes
