@@ -32,6 +32,7 @@ paths, secret slot names. Never paste secret values.
 
 | Date       | File                                                                                             | One-liner                                                                                                              |
 | ---------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-23 | [2026-12-23-optimize-ci-matrix-and-filters.md](./2026-12-23-optimize-ci-matrix-and-filters.md)   | Gate `macos-latest` to `push`/`workflow_dispatch` and skip `build-test` on Markdown-only PRs                           |
 | 2026-12-23 | [2026-12-23-migrate-less-to-native-css.md](./2026-12-23-migrate-less-to-native-css.md)           | Migrate all 90 `.less` stylesheets to native CSS, remove `less` + `probe-image-size` chain (0 CVEs, 18 fewer packages) |
 | 2026-12-23 | [2026-12-23-security-deps-and-zero-warnings.md](./2026-12-23-security-deps-and-zero-warnings.md) | Clear all 4 security advisories, drop `jscpd`/`.jscpd.json`, consolidate `catalog:`, zero `oxlint` & build warnings    |
 | 2026-12-06 | [2026-12-06-security-and-polish.md](./2026-12-06-security-and-polish.md)                         | Resolve all 6 security alerts, fix CI gates, cut install size >37%, split `ranui` `pure`/`chunks`, 8-locale docs       |
