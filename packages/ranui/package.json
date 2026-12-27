@@ -547,9 +547,9 @@
     "marked": "catalog:",
     "ranuts": "workspace:*",
     "@alixex/ranview": "workspace:*",
-    "remend": "1.5.2",
+    "remend": "1.5.3",
     "shiki": "catalog:",
-    "@shikijs/langs": "4.6.1",
+    "@shikijs/langs": "4.8.2",
     "temml": "0.14.1"
   }
 }
